@@ -1,0 +1,1298 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>线性代数技巧方法全集 · 修订版</title><style>
+:root{
+  --bg:#080b10;--bg2:#0d1219;--panel:#121a24;--panel2:#17212d;--border:#273344;
+  --ink:#edf1f7;--muted:#95a2b5;--accent:#d9b46a;--accent2:#7dd3fc;--warn:#ff8a8a;
+  --ok:#7ee2a8;--font:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 520px at 10% -8%,rgba(217,180,106,.13),transparent 60%),var(--bg);color:var(--ink);font-family:var(--font);line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1480px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 18px 60px;border-right:1px solid var(--border);background:rgba(8,11,16,.92)}
+nav h2{font-size:13px;letter-spacing:.14em;color:var(--accent);margin:0 0 16px}
+nav a{display:block;color:var(--muted);font-size:12.5px;padding:5px 8px;border-radius:6px}
+nav a:hover{background:var(--panel);color:var(--ink);text-decoration:none}
+nav a.lv3{padding-left:22px;font-size:11.5px;color:#79879b}
+main{padding:42px clamp(20px,5vw,72px) 100px;min-width:0}
+.hero{border-bottom:1px solid var(--border);padding-bottom:28px;margin-bottom:36px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.16em;color:var(--accent);border:1px solid rgba(217,180,106,.35);background:rgba(217,180,106,.10);border-radius:999px;padding:4px 12px}
+h1{font-size:clamp(32px,5vw,58px);line-height:1.12;margin:18px 0 10px;letter-spacing:-.04em}
+h2{font-size:27px;margin:56px 0 18px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07);letter-spacing:-.02em}
+h3{font-size:20px;margin:34px 0 12px;color:#f2e3c2}
+h4{font-size:16px;margin:22px 0 8px;color:var(--accent2)}
+p{margin:10px 0}
+ul,ol{padding-left:22px;margin:10px 0}
+li{margin:5px 0}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent2);background:rgba(125,211,252,.08);padding:1px 5px;border-radius:4px;font-size:.94em}
+strong{color:#fff3d8}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13.5px}
+th,td{border:1px solid var(--border);padding:9px 11px;vertical-align:top;text-align:left}
+th{background:var(--panel2);color:var(--accent);font-weight:650}
+tr:nth-child(even) td{background:rgba(255,255,255,.018)}
+.note{border-left:3px solid var(--accent);background:rgba(217,180,106,.07);padding:11px 15px;margin:16px 0;border-radius:0 10px 10px 0;color:#e7dcc5}
+.warn{border-left-color:var(--warn);background:rgba(255,138,138,.07);color:#ffd7d7}
+.ok{border-left-color:var(--ok);background:rgba(126,226,168,.07);color:#d2f6df}
+.qa{border:1px solid var(--border);border-radius:12px;background:var(--panel);margin:14px 0;overflow:hidden}
+.qa summary{cursor:pointer;padding:12px 16px;font-weight:650;color:#f2e3c2;list-style:none}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:before{content:"Q  ";color:var(--accent)}
+.qa[open] summary{border-bottom:1px solid var(--border)}
+.qa .body{padding:4px 16px 14px;font-size:14.2px}
+.svgbox{border:1px solid var(--border);border-radius:14px;background:var(--panel);padding:14px;margin:18px 0;overflow:auto}
+.svgbox svg{display:block;width:100%;height:auto}
+.formula{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:rgba(255,255,255,.035);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:12px 0;color:#f4e6c5;overflow-x:auto;white-space:nowrap}
+.foot{margin-top:70px;padding-top:20px;border-top:1px solid var(--border);color:var(--muted);font-size:12.5px}
+.progress{position:fixed;left:0;top:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:99;width:0}
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr}
+  nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:16px}
+  nav a{display:inline-block;margin:2px}
+  main{padding:28px 18px 70px}
+}
+@media print{nav,.progress{display:none}body{background:#fff;color:#111}.layout{display:block}main{padding:0}h2{page-break-before:auto}table{font-size:11px}}
+</style></head><body>
+<div class="progress" id="pg"></div>
+<div class="layout"><nav><h2>目录 · 修订版</h2><a class="lv2" href="#一条贯穿全书的主线">一条贯穿全书的主线</a>
+<a class="lv2" href="#0-1-列向量是什么">0.1 列向量是什么</a>
+<a class="lv2" href="#0-2-线性组合与张成">0.2 线性组合与张成</a>
+<a class="lv2" href="#0-3-矩阵的两个视角-最重要的思维切换">0.3 矩阵的两个视角（最重要的思维切换）</a>
+<a class="lv2" href="#0-4-秩的一句话定义">0.4 秩的一句话定义</a>
+<a class="lv2" href="#0-5-符号对照">0.5 符号对照</a>
+<a class="lv2" href="#0-6-其余术语在哪一节">0.6 其余术语在哪一节</a>
+<a class="lv2" href="#1-1-b-站-主力">1.1 B 站（主力）</a>
+<a class="lv2" href="#1-2-抖音与-github">1.2 抖音与 GitHub</a>
+<a class="lv2" href="#2-0-这一章的地位">2.0 这一章的地位</a>
+<a class="lv2" href="#2-1-行列式的三个身份">2.1 行列式的三个身份</a>
+<a class="lv2" href="#2-2-六条性质的正确用法">2.2 六条性质的正确用法</a>
+<a class="lv2" href="#2-3-十二种计算方法-按识别信号索引">2.3 十二种计算方法（按识别信号索引）</a>
+<a class="lv3" href="#方法一-化三角形法-占-70-的题">方法一：化三角形法（★★★，占 70% 的题）</a>
+<a class="lv3" href="#方法二-造零-降阶展开">方法二：造零 + 降阶展开（★★★）</a>
+<a class="lv3" href="#方法三-特殊形状直接套公式">方法三：特殊形状直接套公式（★★）</a>
+<a class="lv3" href="#方法四-范德蒙德行列式">方法四：范德蒙德行列式（★★）</a>
+<a class="lv3" href="#方法五-爪型">方法五：爪型（★★）</a>
+<a class="lv3" href="#方法六-各行-列-之和相等">方法六：各行（列）之和相等（★★）</a>
+<a class="lv3" href="#方法七-加边法">方法七：加边法（★★）</a>
+<a class="lv3" href="#方法八-递推法">方法八：递推法（★★）</a>
+<a class="lv3" href="#方法九-拆项法">方法九：拆项法（★）</a>
+<a class="lv3" href="#方法十-归纳法">方法十：归纳法（★）</a>
+<a class="lv3" href="#方法十一-抽象行列式的五大公式">方法十一：抽象行列式的五大公式（★★★）</a>
+<a class="lv3" href="#方法十二-特征值法">方法十二：特征值法（★★）</a>
+<a class="lv2" href="#2-4-本章易错清单">2.4 本章易错清单</a>
+<a class="lv2" href="#2-5-本章关系网">2.5 本章关系网</a>
+<a class="lv2" href="#3-0-这一章的地位">3.0 这一章的地位</a>
+<a class="lv2" href="#3-1-矩阵乘法的真相">3.1 矩阵乘法的真相</a>
+<a class="lv2" href="#3-2-转置与方阵行列式">3.2 转置与方阵行列式</a>
+<a class="lv2" href="#3-3-求逆的五种方法">3.3 求逆的五种方法</a>
+<a class="lv3" href="#方法一-二阶速记公式">方法一：二阶速记公式（★★★）</a>
+<a class="lv3" href="#方法二-伴随矩阵法">方法二：伴随矩阵法（★★）</a>
+<a class="lv3" href="#方法三-初等行变换-3-阶以上首选">方法三：初等行变换（★★★，3 阶以上首选）</a>
+<a class="lv3" href="#方法四-分块求逆">方法四：分块求逆（★★）</a>
+<a class="lv3" href="#方法五-定义法-证明题">方法五：定义法（证明题）</a>
+<a class="lv2" href="#3-4-伴随矩阵的五大公式">3.4 伴随矩阵的五大公式（★★★）</a>
+<a class="lv2" href="#3-5-矩阵的幂">3.5 矩阵的幂（★★）</a>
+<a class="lv3" href="#情形一-秩-1-矩阵">情形一：秩 1 矩阵</a>
+<a class="lv3" href="#情形二-可对角化">情形二：可对角化</a>
+<a class="lv3" href="#情形三-二项式展开">情形三：二项式展开</a>
+<a class="lv2" href="#3-6-本章易错清单">3.6 本章易错清单</a>
+<a class="lv2" href="#4-0-这一章的地位">4.0 这一章的地位</a>
+<a class="lv2" href="#4-1-三种初等变换与初等矩阵">4.1 三种初等变换与初等矩阵</a>
+<a class="lv2" href="#4-2-秩-四种等价定义">4.2 秩：四种等价定义（★★★）</a>
+<a class="lv2" href="#4-3-求秩的标准流程">4.3 求秩的标准流程（★★★）</a>
+<a class="lv2" href="#4-4-秩的不等式全集">4.4 秩的不等式全集（★★★）</a>
+<a class="lv2" href="#4-5-方程组解的判定">4.5 方程组解的判定（★★★）</a>
+<a class="lv2" href="#4-6-解方程组的六步流程">4.6 解方程组的六步流程（★★★）</a>
+<a class="lv3" href="#含参数讨论的标准题型-已修正原书错误">含参数讨论的标准题型（已修正原书错误）</a>
+<a class="lv2" href="#4-7-基础解系的求法">4.7 基础解系的求法（★★★）</a>
+<a class="lv3" href="#例题-已修正原书错误">例题（已修正原书错误）</a>
+<a class="lv2" href="#4-8-非齐次通解结构">4.8 非齐次通解结构（★★★）</a>
+<a class="lv2" href="#4-9-克拉默法则">4.9 克拉默法则（★）</a>
+<a class="lv2" href="#4-10-本章易错清单">4.10 本章易错清单</a>
+<a class="lv2" href="#5-0-这一章的地位">5.0 这一章的地位</a>
+<a class="lv2" href="#5-1-线性相关的本质">5.1 线性相关的本质</a>
+<a class="lv2" href="#5-2-判定方法-按速度排序">5.2 判定方法（按速度排序）</a>
+<a class="lv2" href="#5-3-证线性无关的定义法-万能模板">5.3 证线性无关的定义法（万能模板，★★★）</a>
+<a class="lv3" href="#例题-已补缺失前提">例题（已补缺失前提）</a>
+<a class="lv2" href="#5-4-极大无关组与向量组的秩">5.4 极大无关组与向量组的秩（★★★）</a>
+<a class="lv2" href="#5-5-向量组等价">5.5 向量组等价（★★）</a>
+<a class="lv2" href="#5-6-这章的五个必背结论-已修正原书错误">5.6 这章的五个必背结论（★★★，已修正原书错误）</a>
+<a class="lv2" href="#5-7-本章易错清单">5.7 本章易错清单</a>
+<a class="lv2" href="#6-0-这一章的地位">6.0 这一章的地位</a>
+<a class="lv2" href="#6-1-特征值与特征向量-几何本质-已修正原书表述">6.1 特征值与特征向量：几何本质（已修正原书表述）</a>
+<a class="lv2" href="#6-2-计算流程">6.2 计算流程（★★★）</a>
+<a class="lv2" href="#6-3-两个必用的验算">6.3 两个必用的验算（★★★）</a>
+<a class="lv2" href="#6-4-特征值的运算性质">6.4 特征值的运算性质（★★★）</a>
+<a class="lv2" href="#6-5-相似的定义与判定">6.5 相似的定义与判定</a>
+<a class="lv2" href="#6-6-可对角化的判定">6.6 可对角化的判定（★★★）</a>
+<a class="lv2" href="#6-7-实对称矩阵的三大定理">6.7 实对称矩阵的三大定理（★★★）</a>
+<a class="lv2" href="#6-8-施密特正交化-已修正单位化公式">6.8 施密特正交化（★★，已修正单位化公式）</a>
+<a class="lv2" href="#6-9-二次型的矩阵写法">6.9 二次型的矩阵写法（★★★）</a>
+<a class="lv2" href="#6-10-化标准形-两种方法">6.10 化标准形：两种方法（★★★）</a>
+<a class="lv3" href="#方法一-正交变换法-六步-最标准">方法一：正交变换法（六步，最标准）</a>
+<a class="lv3" href="#方法二-配方法-快-但结果不唯一">方法二：配方法（快，但结果不唯一）</a>
+<a class="lv2" href="#6-11-正定性的判定">6.11 正定性的判定（★★★）</a>
+<a class="lv2" href="#6-12-相似-合同-等价-三个概念的区别">6.12 相似、合同、等价：三个概念的区别（★★★）</a>
+<a class="lv2" href="#6-13-本章易错清单">6.13 本章易错清单</a>
+<a class="lv2" href="#7-1-线性空间">7.1 线性空间</a>
+<a class="lv2" href="#7-2-基-维数-坐标">7.2 基、维数、坐标</a>
+<a class="lv2" href="#7-3-过渡矩阵与坐标变换">7.3 过渡矩阵与坐标变换（★★）</a>
+<a class="lv2" href="#7-4-线性变换的矩阵表示">7.4 线性变换的矩阵表示</a>
+<a class="lv2" href="#7-5-本章必背">7.5 本章必背</a>
+<a class="lv2" href="#模板一-证线性无关">模板一：证线性无关</a>
+<a class="lv2" href="#模板二-证可逆">模板二：证可逆</a>
+<a class="lv2" href="#模板三-证秩相等">模板三：证秩相等</a>
+<a class="lv2" href="#模板四-证正定-已修正原书错误">模板四：证正定（已修正原书错误）</a>
+<a class="lv2" href="#模板五-证相似-合同">模板五：证相似/合同</a>
+<a class="lv2" href="#模板六-反例法">模板六：反例法</a>
+<a class="lv2" href="#必须能默写的-12-条">必须能默写的 12 条</a>
+<a class="lv2" href="#三道必须亲手算一遍的题">三道必须亲手算一遍的题</a>
+<a class="lv2" href="#时间分配建议-120-分钟卷">时间分配建议（120 分钟卷）</a>
+<a class="lv2" href="#11-1-特殊值代入法">11.1 特殊值代入法（★★★）</a>
+<a class="lv2" href="#11-2-反例法">11.2 反例法（★★★）</a>
+<a class="lv2" href="#11-3-等价链速推法">11.3 等价链速推法（★★★）</a>
+<a class="lv2" href="#11-4-必要条件排除法">11.4 必要条件排除法（★★）</a>
+<a class="lv2" href="#11-5-量纲-阶数估算法">11.5 量纲／阶数估算法（★★）</a>
+<a class="lv2" href="#12-1-分块矩阵打洞法">12.1 分块矩阵打洞法（★★★）</a>
+<a class="lv2" href="#12-2-秩-1-扰动-sherman-morrison-woodbury">12.2 秩 1 扰动：Sherman-Morrison-Woodbury（★★★）</a>
+<a class="lv2" href="#12-3-循环矩阵与单位根">12.3 循环矩阵与单位根（★★）</a>
+<a class="lv2" href="#12-4-三对角与递推的完整解法">12.4 三对角与递推的完整解法（★★）</a>
+<a class="lv2" href="#12-5-特征值估计-gershgorin-圆盘">12.5 特征值估计：Gershgorin 圆盘（★★）</a>
+<a class="lv2" href="#12-6-cayley-hamilton-定理">12.6 Cayley-Hamilton 定理（★★★）</a>
+<a class="lv2" href="#12-7-特殊矩阵的完整档案">12.7 特殊矩阵的完整档案（★★★）</a>
+<a class="lv2" href="#12-8-矩阵方程-ax-xb-c">12.8 矩阵方程 AX−XB=C（★★）</a>
+<a class="lv2" href="#12-9-迹的四个用法">12.9 迹的四个用法（★★★）</a>
+<a class="lv2" href="#12-10-行列式求导与-jacobi-公式">12.10 行列式求导与 Jacobi 公式（★）</a>
+<a class="lv2" href="#12-11-最小多项式">12.11 最小多项式（★）</a>
+<a class="lv2" href="#13-1-先看清楚这场考试">13.1 先看清楚这场考试</a>
+<a class="lv2" href="#13-2-竞赛和期末的差别">13.2 竞赛和期末的差别</a>
+<a class="lv2" href="#13-3-竞赛五类核心题型">13.3 竞赛五类核心题型</a>
+<a class="lv3" href="#类型一-抽象行列式与矩阵等式">类型一：抽象行列式与矩阵等式</a>
+<a class="lv3" href="#类型二-秩的等式与不等式">类型二：秩的等式与不等式</a>
+<a class="lv3" href="#类型三-特征值与迹的联动">类型三：特征值与迹的联动</a>
+<a class="lv3" href="#类型四-正定与惯性的抽象论证">类型四：正定与惯性的抽象论证</a>
+<a class="lv3" href="#类型五-构造反例">类型五：构造反例</a>
+<a class="lv2" href="#13-4-竞赛三条通用策略">13.4 竞赛三条通用策略</a>
+<a class="lv2" href="#14-1-github-进阶仓库">14.1 GitHub 进阶仓库</a>
+<a class="lv2" href="#14-2-竞赛教材-纸质">14.2 竞赛教材（纸质）</a>
+<a class="lv2" href="#14-3-视频补充">14.3 视频补充</a>
+<a class="lv2" href="#a-1-用户已指出并已在本版确认修复的-9-处">A.1 用户已指出并已在本版确认修复的 9 处</a>
+<a class="lv2" href="#a-2-系统复查新发现的-10-处">A.2 系统复查新发现的 10 处</a></nav>
+<main><header class="hero"><span class="tag">REVISED EDITION · 2026-12-02</span>
+<h1>线性代数技巧方法全集</h1>
+<p>同济《工程数学·线性代数》第七版 · 六章全覆盖 · 期末冲刺 + 竞赛拔高</p>
+<p>本版为系统校订版：修正原书 9 处已知错误与 10 处新发现错误，补写提问集中处与第五、六章之后的解释。</p>
+</header>
+<h1 id="修订说明">修订说明</h1>
+<p>这份文档不是重抄一遍原书，而是在保留原有结构与方法索引的前提下，做三件事：</p>
+<ol>
+<li><strong>纠错</strong>：修正已知 9 处错误，并补查发现 10 处新问题，共 19 处；每一处都写进附录 A 的修改记录。</li>
+<li><strong>补前提</strong>：凡是出现 <code>A^{-1}</code>、<code>det(A)</code>、<code>adj(A)</code>、特征值倒数的位置，明确写出“可逆”“非零”“分母不为零”等条件。</li>
+<li><strong>补解释</strong>：提问集中的 19 个问题做成可展开问答；第五、六章之后凡“一笔带过”的地方补上动机、推导、例子和几何图像。</li>
+</ol>
+<div class="note warn">阅读方法：先看第零部分，再按目录跳到自己的薄弱章节。不要从第一页顺读到底——这份文档是“按识别信号取用”的工具书。</div>
+<h2 id="一条贯穿全书的主线">一条贯穿全书的主线</h2>
+<p><code>Ax=b</code>（解方程） → <code>r(A)</code>（秩） → <code>dim N(A)=n−r(A)</code>（解空间维数） → 线性相关（同一件事的另一种说法）。</p>
+<p>你学的每个概念，都是这条链上某一环的另一种语言。第九部分给出完整关系网。</p>
+<h1 id="第零部分-术语速查-读之前先看这一页">第零部分　术语速查（读之前先看这一页）</h1>
+<h2 id="0-1-列向量是什么">0.1 列向量是什么</h2>
+<p><strong>列向量</strong>就是竖着写的一列数：</p>
+<p><code>α = (a₁, a₂, …, aₙ)ᵀ</code></p>
+<p><strong>行向量</strong>是横着写的一行数：</p>
+<p><code>β = (b₁, b₂, …, bₙ)</code></p>
+<p>同一条数据，朝向不同。转置就是把竖的掰成横的：<code>αᵀ=(a₁,…,aₙ)</code>。</p>
+<p>为什么教材默认用竖的：矩阵乘法 <code>Aα</code> 要求右因子是竖的——<code>m×n</code> 只能乘 <code>n×1</code>。行列式里的“列向量”、方程组里的“解向量”，默认都是竖的。</p>
+<p>几何上，<code>n</code> 维列向量是从原点出发的一根箭头，箭头尖的坐标就是这列数。</p>
+<ul>
+<li><code>(3,2)ᵀ</code> 是平面上指向 <code>(3,2)</code> 的箭头。</li>
+<li><code>(1,1,1)ᵀ</code> 是空间中指向 <code>(1,1,1)</code> 的箭头，即从原点穿出立方体的体对角线。</li>
+</ul>
+<p><strong>矩阵的列向量</strong>：把矩阵竖着切成一条一条。</p>
+<p><code>A = [[1,2],[4,5]] = (α₁, α₂)</code>，其中 <code>α₁=(1,4)ᵀ</code>，<code>α₂=(2,5)ᵀ</code>。</p>
+<p>这一步是理解秩的关键：<code>r(A)</code> 数的是“这几根箭头里，真正独立的方向有几根”。若 <code>α₃=2α₂−α₁</code>，第三根就是前两根拼出来的，不贡献新方向。</p>
+<details class="qa"><summary>问题 1：列向量到底是什么？为什么要竖着写？</summary><div class="body">
+<p>列向量就是一组有顺序的数，竖排只是书写约定。写成竖排的根本原因是矩阵乘法的形状规则：<code>(m×n)(n×1)=(m×1)</code>。如果写成行向量，就要放到左边变成 <code>(1×m)(m×n)=(1×n)</code>。教材统一用列向量，是为了让 <code>Ax=b</code> 里的 <code>x</code>、<code>b</code> 与 <code>A</code> 的列自然对齐。</p>
+<p>几何上，列向量不是“一列数字”这么贫乏的东西，它表示空间里的一根箭头。坐标是这根箭头的地址；长度、方向、夹角都由这些坐标算出来。</p>
+</div></details>
+<h2 id="0-2-线性组合与张成">0.2 线性组合与张成</h2>
+<p><code>k₁α₁+k₂α₂+⋯+kₛαₛ</code> 叫这组向量的一个<strong>线性组合</strong>：每根箭头按自己的系数伸缩，再首尾相接。</p>
+<p>所有可能的线性组合堆成的集合，叫这组向量<strong>张成的空间</strong>。</p>
+<ul>
+<li>两根不共线的箭头，怎么组合都跳不出它们所在的平面，所以“张成一个平面”。</li>
+<li>三根不共面的箭头能到达三维空间任何一点，所以“张成整个 ℝ³”。</li>
+</ul>
+<h2 id="0-3-矩阵的两个视角-最重要的思维切换">0.3 矩阵的两个视角（最重要的思维切换）</h2>
+<table><thead><tr><th>视角</th><th>怎么读</th><th>用在哪</th></tr></thead><tbody>
+<tr><td>行视角</td><td>每一行是一个方程</td><td>解方程组、初等行变换</td></tr>
+<tr><td>列视角</td><td>每一列是一根箭头</td><td>秩、线性相关、解的结构</td></tr>
+</tbody></table>
+<p>同一个矩阵，从行看是“一堆约束”，从列看是“一堆箭头”。整门课的大量困难，都来自该换视角时没换。</p>
+<h2 id="0-4-秩的一句话定义">0.4 秩的一句话定义</h2>
+<p><strong>秩 = 矩阵里“真正独立的方向”有几个。</strong></p>
+<p>三种等价读法（后面反复用）：</p>
+<ul>
+<li>行阶梯形里非零行的行数——怎么算。</li>
+<li>列向量张成空间的维数——什么意思。</li>
+<li>最高阶非零子式的阶数——怎么证。</li>
+</ul>
+<h2 id="0-5-符号对照">0.5 符号对照</h2>
+<table><thead><tr><th>本文写法</th><th>教材写法</th><th>名称</th><th>含义与前提</th></tr></thead><tbody>
+<tr><td><code>det(A)</code></td><td>`</td><td>A</td><td>`</td><td>行列式</td><td>方阵对应的一个数，几何上是体积放大率</td></tr>
+<tr><td><code>adj(A)</code></td><td><code>A*</code></td><td>伴随矩阵</td><td>由代数余子式转置拼成，满足 <code>adj(A)A=det(A)E</code></td></tr>
+<tr><td><code>A⁻¹</code></td><td>同</td><td>逆矩阵</td><td>满足 <code>AA⁻¹=E</code>，存在条件是 <code>A</code> 可逆，即 <code>det(A)≠0</code></td></tr>
+<tr><td><code>Aᵀ</code></td><td>同</td><td>转置</td><td>行列互换</td></tr>
+<tr><td><code>Aᵏ</code></td><td>同</td><td>矩阵的幂</td><td><code>k</code> 个 <code>A</code> 连乘；<code>A</code> 必须是方阵。<code>A⁰=E</code>，负次幂要求 <code>A</code> 可逆</td></tr>
+<tr><td><code>E</code></td><td>同</td><td>单位矩阵</td><td>对角线全为 1，其余为 0</td></tr>
+<tr><td><code>O</code></td><td>同</td><td>零矩阵</td><td>所有元素为 0</td></tr>
+<tr><td><code>r(A)</code></td><td>同</td><td>秩</td><td>矩阵里独立方向的个数</td></tr>
+<tr><td><code>tr(A)</code></td><td>同</td><td>迹</td><td>主对角线元素之和</td></tr>
+<tr><td><code>‖α‖</code></td><td>同</td><td>向量长度（范数）</td><td><code>√(αᵀα)</code>；<strong>不是行列式</strong></td></tr>
+</tbody></table>
+<div class="note warn">原书把 <code>|·|</code> 一律当作行列式，导致施密特正交化里把模长误写成行列式。本版统一用 <code>det(A)</code> 表示行列式，用 <code>‖α‖</code> 表示向量长度。</div>
+<details class="qa"><summary>问题 5：det、adj、Aᵀ、A⁻¹、Aᵏ 分别是什么？</summary><div class="body">
+<p><code>det(A)</code> 是方阵的行列式，一个数；<code>adj(A)</code> 是伴随矩阵，由代数余子式转置得到；<code>Aᵀ</code> 是转置，行列互换；<code>A⁻¹</code> 是逆矩阵，只有 <code>det(A)≠0</code> 时存在；<code>Aᵏ</code> 是矩阵幂，<code>A</code> 必须是方阵，<code>A⁰=E</code>，<code>A⁻ᵏ=(A⁻¹)ᵏ</code> 要求 <code>A</code> 可逆。</p>
+<p>它们不是五个孤立符号，而是一组互补工具：行列式判可逆，伴随矩阵给出求逆公式，转置连接行列与行，逆矩阵描述“撤销变换”，幂描述“反复做同一变换”。</p>
+</div></details>
+<details class="qa"><summary>问题 6：r(A)、tr(A)、Aᵏ 分别是什么？</summary><div class="body">
+<p><code>r(A)</code> 是秩，等于独立方向数；<code>tr(A)</code> 是迹，等于主对角线元素之和，也等于特征值之和；<code>Aᵏ</code> 是 <code>k</code> 个 <code>A</code> 相乘，常用于递推、马尔可夫链和 Cayley-Hamilton 降次。</p>
+</div></details>
+<details class="qa"><summary>问题 9：Aⁿ 有 0 次幂吗？有负次幂吗？</summary><div class="body">
+<p>有。约定 <code>A⁰=E</code>，前提是 <code>A</code> 为方阵。负次幂 <code>A⁻ᵏ=(A⁻¹)ᵏ</code>，前提是 <code>A</code> 可逆；若 <code>A</code> 不可逆，负次幂没有意义。矩阵幂满足 <code>AᵐAⁿ=Aᵐ⁺ⁿ</code> 和 <code>(Aᵐ)ⁿ=Aᵐⁿ</code>，但不满足一般交换律下的二项式展开——只有 <code>AB=BA</code> 时才有 <code>(A+B)ⁿ=ΣC(n,k)Aⁿ⁻ᵏBᵏ</code>。</p>
+</div></details>
+<h2 id="0-6-其余术语在哪一节">0.6 其余术语在哪一节</h2>
+<table><thead><tr><th>术语</th><th>讲解位置</th></tr></thead><tbody>
+<tr><td>线性无关／线性相关</td><td>第五部分 5.1</td></tr>
+<tr><td>极大无关组</td><td>5.4</td></tr>
+<tr><td>特征值／特征向量</td><td>第六部分 6.1</td></tr>
+<tr><td>相似</td><td>6.5</td></tr>
+<tr><td>可对角化</td><td>6.6</td></tr>
+<tr><td>二次型</td><td>6.9</td></tr>
+<tr><td>正定／惯性指数</td><td>6.10–6.11</td></tr>
+<tr><td>合同</td><td>6.12</td></tr>
+<tr><td>基／维数／坐标</td><td>第七部分 7.2</td></tr>
+<tr><td>过渡矩阵</td><td>7.3</td></tr>
+</tbody></table>
+<h1 id="第一部分-平台资源清单">第一部分　平台资源清单</h1>
+<p>以下资源来自公开检索结果，作者与课程名称已核对，链接未逐一实测可访问。</p>
+<h2 id="1-1-b-站-主力">1.1 B 站（主力）</h2>
+<table><thead><tr><th>资源</th><th>特点</th><th>适合</th></tr></thead><tbody>
+<tr><td>宋浩《线性代数》3.0 版</td><td>39 集、约 57 小时，全程板书，与同济教材章节对应</td><td>零基础跟课</td></tr>
+<tr><td>李永乐线代全程班</td><td>考研体系，知识框架与口诀化总结</td><td>建立体系、刷题型</td></tr>
+<tr><td>陈汉「线代 4 小时急救」</td><td>4 小时串框架 + 真题</td><td>考前一周</td></tr>
+<tr><td>马同学图解数学</td><td>数形结合、几何动画</td><td>建立几何直觉</td></tr>
+<tr><td>delta 哥</td><td>高数线代速成、期末卷讲解</td><td>期末冲刺</td></tr>
+<tr><td>3Blue1Brown《线性代数的本质》</td><td>15 集动画，讲“矩阵是空间变换”</td><td>想看透本质</td></tr>
+</tbody></table>
+<p>用法建议：宋浩看概念，李永乐看题型，3B1B 补直觉。不要三线并行——选一个主线跟完。</p>
+<h2 id="1-2-抖音与-github">1.2 抖音与 GitHub</h2>
+<p>抖音适合碎片时间刷某个点，不适合系统学习——短视频天然会砍掉推导过程。GitHub 笔记仓库（jasonren0403/linear-algebra-note、yizhen20133868/MIT-Linear-Algebra-Notes、datawhalechina/leela-notes、xiesp/IntroductionToLinearAlgebra-Chinese-note、w19996/Miao-A-SongHao-Linear-Algebra-Notes）质量参差，用来对照思路可以，用来替代推导不行。</p>
+<div class="note ok">一句真话：本课程课件 + 同济教材 + 这份文档，已经足够。看得越多、练得越少，是期末挂科最经典的路径。</div>
+<h1 id="第二部分-第一章-行列式">第二部分　第一章　行列式</h1>
+<h2 id="2-0-这一章的地位">2.0 这一章的地位</h2>
+<p>行列式在期末卷面上通常只占 10–15 分，但它是全书的计算工具：求逆要用它、判可逆要用它、判特征值要用它、判正定要用它。目标不是“会算”，而是“算得快、算得对”。</p>
+<h2 id="2-1-行列式的三个身份">2.1 行列式的三个身份</h2>
+<table><thead><tr><th>视角</th><th>内容</th></tr></thead><tbody>
+<tr><td>几何</td><td><code>n</code> 阶行列式 = <code>n</code> 个列向量张成的 <code>n</code> 维平行体的有向体积</td></tr>
+<tr><td>代数</td><td>对每一行都线性、反对称、且 <code>det(E)=1</code> 的唯一函数</td></tr>
+<tr><td>变换</td><td><code>det(A)</code> 是体积放大率；<code>det(A)=0</code> 表示有维度被压成 0</td></tr>
+</tbody></table>
+<p>一句话：行列式是“压扁检测器”。<code>det(A)=0</code> 就是压扁了。</p>
+<div class="svgbox"><svg viewBox="0 0 680 190" xmlns="http://www.w3.org/2000/svg">
+<text x="18" y="24" fill="#d9b46a" font-size="14">图 1-1　行列式是面积放大率</text>
+<g stroke="#39506b" stroke-width="1"><path d="M30 45H190M30 80H190M30 115H190M30 150H190M60 40V155M95 40V155M130 40V155M165 40V155"/></g>
+<rect x="60" y="80" width="35" height="35" fill="none" stroke="#7dd3fc" stroke-width="2"/>
+<text x="66" y="75" fill="#7dd3fc" font-size="12">单位正方形 面积 1</text>
+<g transform="translate(250,45)" stroke="#39506b" stroke-width="1"><path d="M0 0L120 60M40 -20L160 40M80 -40L200 20M120 -60L240 0M0 60L120 120M0 120L120 180"/></g>
+<polygon points="290,125 350,65 410,125 350,185" fill="rgba(217,180,106,.15)" stroke="#d9b46a" stroke-width="2"/>
+<text x="292" y="112" fill="#d9b46a" font-size="12">A 把它拉成平行四边形，面积 = |det(A)|</text>
+<text x="430" y="115" fill="#95a2b5" font-size="12">负号表示翻面（有向体积）</text>
+</svg></div>
+<h2 id="2-2-六条性质的正确用法">2.2 六条性质的正确用法</h2>
+<p>教材列 6 条；真正要动手用的只有 3 条。</p>
+<table><thead><tr><th>性质</th><th>操作</th><th>效果</th><th>几何</th></tr></thead><tbody>
+<tr><td>换行变号</td><td><code>rᵢ↔rⱼ</code></td><td><code>D→−D</code></td><td>翻面</td></tr>
+<tr><td>倍乘提系数</td><td><code>rᵢ×k</code></td><td><code>D→kD</code></td><td>单向拉伸 <code>k</code> 倍</td></tr>
+<tr><td>倍加不变</td><td><code>rⱼ+k rᵢ</code></td><td><code>D</code> 不变</td><td>剪切，底和高不变</td></tr>
+</tbody></table>
+<p>三条辅助性质（已按原书修订版补齐编号与列宽）：</p>
+<table><thead><tr><th>编号</th><th>内容</th><th>几何意义</th><th>用途</th></tr></thead><tbody>
+<tr><td>1</td><td>转置不变：<code>det(A)=det(Aᵀ)</code></td><td>同一平行体换种写法，体积不变</td><td>哪边零多按哪边</td></tr>
+<tr><td>2</td><td>两行成比例则 <code>D=0</code></td><td>一根箭头被另一根吸收，维度塌陷</td><td>一眼看出答案是 0</td></tr>
+<tr><td>3</td><td>拆项：某行元素都是两数之和，可拆成两个行列式</td><td>体积沿某一方向线性</td><td>特殊结构题</td></tr>
+</tbody></table>
+<details class="qa"><summary>问题 2：三条辅助性质的几何意义是什么？</summary><div class="body">
+<p><strong>转置不变</strong>：行列式算的是同一组列向量张成的体积。转置把“列”改写成“行”，只是描述方式变了，平行体没变。就像同一块地，用东西南北描述和用南北东西描述，面积不会变。</p>
+<p><strong>成比例为零</strong>：两行成比例意味着两根箭头共线，平行体被压成一张纸甚至一条线，体积为 0。这是“压扁检测器”的直接体现。</p>
+<p><strong>拆项</strong>：行列式对每一行都是线性的。若第 `i` 行每个元素都是 `bⱼ+cⱼ`，相当于把那一根箭头写成两根箭头之和；体积随这根箭头线性拆分，所以行列式可拆成两个。**必须整行都能拆**，只拆一部分元素不行。</p>
+</div></details>
+<div class="note warn">常见错误：只有某一行部分元素是两数之和就拆分——错。必须整行每个元素都能拆。</div>
+<h2 id="2-3-十二种计算方法-按识别信号索引">2.3 十二种计算方法（按识别信号索引）</h2>
+<h3 id="方法一-化三角形法-占-70-的题">方法一：化三角形法（★★★，占 70% 的题）</h3>
+<p>识别信号：纯数字，无明显特殊结构。动作：用倍加把主对角线下方清零，然后对角线相乘。</p>
+<p>选主元三原则：</p>
+<ol>
+<li>第一列有 <code>±1</code> → 直接用，绝不换行。</li>
+<li>没有 <code>±1</code> → 找能整除其他元素的，换到主元位。</li>
+<li>都没有 → 先做一次倍加“造”出 1，或两行相减降低数值。</li>
+</ol>
+<div class="note warn">两个高频失误：用了换行却忘记变号；用了倍乘化简却没把系数乘回去。</div>
+<h3 id="方法二-造零-降阶展开">方法二：造零 + 降阶展开（★★★）</h3>
+<p>识别信号：某行/某列有大量 0，或能轻易造出大量 0。动作：先倍加造零，再按该行（列）展开。</p>
+<p><code>D = Σⱼ aᵢⱼ Aᵢⱼ</code>，其中 <code>Aᵢⱼ=(−1)^{i+j} Mᵢⱼ</code>，符号是棋盘格，左上角为正。</p>
+<p>什么时候必须用展开而不是化三角：含参数 <code>λ,a</code> 时化三角容易产生分式；某行整行为 0；4 阶以上但零很多。</p>
+<h3 id="方法三-特殊形状直接套公式">方法三：特殊形状直接套公式（★★）</h3>
+<table><thead><tr><th>形状</th><th>结果</th></tr></thead><tbody>
+<tr><td>上/下三角、对角</td><td>主对角线相乘</td></tr>
+<tr><td>副对角线三角</td><td><code>(−1)^{n(n−1)/2}</code> × 副对角线相乘</td></tr>
+<tr><td>分块上（下）三角 <code>[[A,C],[O,B]]</code></td><td><code>det(A)·det(B)</code></td></tr>
+<tr><td>分块对角</td><td><code>det(A)·det(B)</code></td></tr>
+</tbody></table>
+<div class="note warn">副对角线符号极易漏：<code>n=2</code> 为 <code>−1</code>，<code>n=3</code> 为 <code>−1</code>，<code>n=4</code> 为 <code>+1</code>。</div>
+<h3 id="方法四-范德蒙德行列式">方法四：范德蒙德行列式（★★）</h3>
+<p>识别信号：某一行（列）全是 1，其余各行是某个数的 1 次、2 次……幂。</p>
+<p><code>Vₙ = ∏_{1≤j&lt;i≤n}(xᵢ−xⱼ)</code></p>
+<p>结果必须是<strong>大下标减小下标</strong>的连乘，符号不要反。变形识别：可能先提公因子，或取转置。</p>
+<h3 id="方法五-爪型">方法五：爪型（★★）</h3>
+<p>识别信号：只有第一行、第一列、主对角线非零。要求主对角线元素 <code>aᵢ≠0</code>。</p>
+<p>动作：用主对角线元素把第一列的 <code>cᵢ</code> 消掉，化三角。</p>
+<p><code>Dₙ = (a₁ − Σ_{i=2}^n bᵢcᵢ/aᵢ) · ∏_{i=2}^n aᵢ</code></p>
+<h3 id="方法六-各行-列-之和相等">方法六：各行（列）之和相等（★★）</h3>
+<p>识别信号：每行元素和相同。动作：把所有列加到第一列 → 提出公因子 → 用第一行消元。</p>
+<p>经典结果（对角线 <code>a</code>，其余 <code>b</code>）：</p>
+<p><code>det = [a+(n−1)b]·(a−b)^{n−1}</code></p>
+<h3 id="方法七-加边法">方法七：加边法（★★）</h3>
+<p>识别信号：除对角线外，各行元素相同或成倍数；要求 <code>aᵢ≠0</code>。加一行一列，构成 <code>n+1</code> 阶，但值不变。</p>
+<p>典型结果（对角线 <code>1+aᵢ</code>，其余全 1）：</p>
+<p><code>Dₙ = a₁a₂⋯aₙ·(1+Σ1/aᵢ)</code></p>
+<h3 id="方法八-递推法">方法八：递推法（★★）</h3>
+<p>识别信号：三对角，或 <code>Dₙ</code> 与 <code>Dₙ₋₁</code> 结构相同只差阶数。</p>
+<p>三对角标准递推：<code>Dₙ = aDₙ₋₁ − bcDₙ₋₂</code>。</p>
+<p>特征方程是 <strong><code>λ² − aλ + bc = 0</code></strong>，不是 <code>λ²−aλ−bc=0</code>（原书此处符号错误，已修正）。</p>
+<p>若两根 <code>α≠β</code>：<code>Dₙ=(α^{n+1}−β^{n+1})/(α−β)</code>；若重根 <code>λ</code>：<code>Dₙ=(n+1)λⁿ</code>。</p>
+<h3 id="方法九-拆项法">方法九：拆项法（★）</h3>
+<p>识别信号：某行元素明显是两组数之和，拆开后有一组为 0 或极易算。典型用于 <code>det(A+B)</code> 型抽象题。</p>
+<h3 id="方法十-归纳法">方法十：归纳法（★）</h3>
+<p>算 <code>D₁,D₂,D₃</code> → 猜 <code>Dₙ</code> → 数学归纳法证明。</p>
+<h3 id="方法十一-抽象行列式的五大公式">方法十一：抽象行列式的五大公式（★★★）</h3>
+<table><thead><tr><th>公式</th><th>条件</th></tr></thead><tbody>
+<tr><td><code>det(kA)=kⁿ det(A)</code></td><td><code>A</code> 为 <code>n</code> 阶；是 <code>kⁿ</code> 不是 <code>k</code></td></tr>
+<tr><td><code>det(AB)=det(A)det(B)</code></td><td>同阶方阵</td></tr>
+<tr><td><code>det(Aᵀ)=det(A)</code></td><td>恒成立</td></tr>
+<tr><td><code>det(A⁻¹)=1/det(A)</code></td><td><strong>A 可逆</strong></td></tr>
+<tr><td><code>det(adj(A))=det(A)^{n−1}</code></td><td><code>A</code> 为 <code>n</code> 阶；是 <code>n−1</code> 次</td></tr>
+<tr><td><code>det(Aᵏ)=det(A)ᵏ</code></td><td><code>A</code> 为方阵</td></tr>
+</tbody></table>
+<details class="qa"><summary>问题 3：抽象行列式“方法十一”到底在干什么？“强行写成 A(E+kA⁻¹)”是什么意思？</summary><div class="body">
+<p>所谓“强行”，不是碰运气凑数，而是<strong>恒等变形</strong>：为了用上已知的 <code>det(A)</code>，主动把 <code>A+kE</code> 改写成 <code>A(E+kA⁻¹)</code>。</p>
+<p>验证：<code>A(E+kA⁻¹)=AE+kAA⁻¹=A+kE</code>。只要 <code>A</code> 可逆，这个等式严格成立，所以取行列式得到 <code>det(A+kE)=det(A)·det(E+kA⁻¹)</code>。好处是括号里只剩 <code>E</code> 和 <code>A⁻¹</code>，若 <code>A⁻¹</code> 的信息已知就好算了。</p>
+<p>若 <code>A</code> 不可逆，<code>A⁻¹</code> 不存在，不能这么写。此时改走两条路：提出 <code>k</code>，得 <code>det(A+kE)=kⁿdet(E+k⁻¹A)</code>（要求 <code>k≠0</code>）；或者用特征值 <code>det(A+kE)=∏(λᵢ+k)</code>。</p>
+</div></details>
+<details class="qa"><summary>问题 4：“强行”到底是什么意思？</summary><div class="body">
+<p>“强行”就是**有目的地插入单位矩阵或可逆因子**，在不改变原式的前提下把它变成能用公式的形状。常见三种：</p>
+<ul><li><code>A+kE = A(E+kA⁻¹)</code>：提出 <code>A</code>，要求 <code>A</code> 可逆。</li><li><code>A = E+A−E</code>：拆出单位阵，便于用 <code>det(E+秩1矩阵)</code>。</li><li><code>AB=A+B ⇔ (A−E)(B−E)=E</code>：配凑出可逆关系。</li></ul>
+<p>判断是否“强行”成功，只需把右边乘回去看是否等于左边。能乘回去就是恒等变形，不能就是凑数。</p>
+</div></details>
+<details class="qa"><summary>问题 7：伴随矩阵 A*（adj A）是什么？</summary><div class="body">
+<p><code>adj(A)</code> 的第 <code>(i,j)</code> 元是 <code>A</code> 删去第 <code>j</code> 行第 <code>i</code> 列后的代数余子式 <code>Aᵢⱼ</code>。注意下标转置：先算余子式，再转置。</p>
+<p>它的核心价值只有一个公式：<code>adj(A)A=Aadj(A)=det(A)E</code>。当 <code>det(A)≠0</code> 时，立刻得到 <code>A⁻¹=adj(A)/det(A)</code>；当 <code>det(A)=0</code> 时，这个公式不能用，但 <code>adj(A)A=O</code> 仍可用于秩的讨论。</p>
+</div></details>
+<p>例：已知 <code>det(A)=2</code>，<code>A</code> 为 3 阶，求 <code>det(2adj(A)−3A⁻¹)</code>。</p>
+<p>因为 <code>A</code> 可逆，<code>adj(A)=det(A)A⁻¹=2A⁻¹</code>，所以</p>
+<p><code>2adj(A)−3A⁻¹ = 4A⁻¹−3A⁻¹ = A⁻¹</code></p>
+<p>故 <code>det(2adj(A)−3A⁻¹)=det(A⁻¹)=1/2</code>。</p>
+<h3 id="方法十二-特征值法">方法十二：特征值法（★★）</h3>
+<p><code>det(A)=λ₁λ₂⋯λₙ</code>。识别信号：题目给特征值，或给 <code>A²=A</code> 这类多项式关系。</p>
+<p>例：<code>A</code> 为 3 阶，<code>A²=A</code>，<code>r(A)=1</code>，求 <code>det(A+2E)</code>。幂等矩阵特征值只能是 0 或 1；<code>r(A)=1</code> 说明 1 是单根、0 是二重根，所以 <code>A+2E</code> 的特征值为 3,2,2，故 <code>det(A+2E)=12</code>。</p>
+<h2 id="2-4-本章易错清单">2.4 本章易错清单</h2>
+<table><thead><tr><th>#</th><th>错误</th><th>正解</th></tr></thead><tbody>
+<tr><td>1</td><td>换行后忘记变号</td><td>换一次记一个 <code>−1</code>，最后乘回去</td></tr>
+<tr><td>2</td><td><code>det(kA)=k det(A)</code></td><td><code>det(kA)=kⁿdet(A)</code></td></tr>
+<tr><td>3</td><td><code>det(A+B)=det(A)+det(B)</code></td><td>无此公式，只有拆行才成立</td></tr>
+<tr><td>4</td><td><code>det(adj(A))=det(A)</code></td><td><code>det(adj(A))=det(A)^{n−1}</code></td></tr>
+<tr><td>5</td><td>副对角线符号漏掉</td><td>先数阶数再定 <code>(−1)^{n(n−1)/2}</code></td></tr>
+<tr><td>6</td><td>范德蒙德写成 <code>(xⱼ−xᵢ)</code></td><td>必须是 <code>(xᵢ−xⱼ)</code>，<code>i&gt;j</code></td></tr>
+<tr><td>7</td><td>4 阶用对角线法则</td><td>对角线法则只对 2、3 阶有效</td></tr>
+<tr><td>8</td><td>拆分时只拆部分元素</td><td>必须整行（列）都拆</td></tr>
+</tbody></table>
+<h2 id="2-5-本章关系网">2.5 本章关系网</h2>
+<div class="svgbox"><svg viewBox="0 0 680 110" xmlns="http://www.w3.org/2000/svg">
+<text x="16" y="22" fill="#d9b46a" font-size="14">图 1-2　第一章概念关系网</text>
+<rect x="20" y="38" width="120" height="42" rx="8" fill="#17212d" stroke="#273344"/><text x="34" y="64" fill="#edf1f7" font-size="12">数字行列式</text>
+<path d="M145 59H205" stroke="#7dd3fc" stroke-width="2"/><polygon points="205,59 197,55 197,63" fill="#7dd3fc"/>
+<rect x="210" y="38" width="130" height="42" rx="8" fill="#17212d" stroke="#273344"/><text x="224" y="64" fill="#edf1f7" font-size="12">三条核心性质</text>
+<path d="M345 59H405" stroke="#7dd3fc" stroke-width="2"/><polygon points="405,59 397,55 397,63" fill="#7dd3fc"/>
+<rect x="410" y="38" width="130" height="42" rx="8" fill="#17212d" stroke="#273344"/><text x="424" y="64" fill="#edf1f7" font-size="12">化三角 / 造零</text>
+<path d="M545 59H600" stroke="#d9b46a" stroke-width="2"/><polygon points="600,59 592,55 592,63" fill="#d9b46a"/>
+<text x="606" y="64" fill="#d9b46a" font-size="12">det=0 ?</text>
+</svg></div>
+<h1 id="第三部分-第二章-矩阵及其运算">第三部分　第二章　矩阵及其运算</h1>
+<h2 id="3-0-这一章的地位">3.0 这一章的地位</h2>
+<p>矩阵是整门课的主角。行列式是它的一个数值特征，秩是它的一个整数特征，方程组是它的一个应用场景。</p>
+<p>核心转变：从“矩阵是一张表”升级为“矩阵是一个线性变换”。做到这一步，后面全部内容都会变简单。</p>
+<div class="svgbox"><svg viewBox="0 0 680 210" xmlns="http://www.w3.org/2000/svg">
+<text x="16" y="22" fill="#d9b46a" font-size="14">图 2-1　矩阵就是把网格揉一下（已修正原书射线式网格）</text>
+<g stroke="#39506b" stroke-width="1"><path d="M20 50H190M20 85H190M20 120H190M20 155H190M50 40V170M85 40V170M120 40V170M155 40V170"/></g>
+<rect x="50" y="85" width="35" height="35" fill="none" stroke="#7dd3fc" stroke-width="2"/>
+<text x="28" y="188" fill="#7dd3fc" font-size="12">标准网格 · 单位正方形</text>
+<g transform="translate(250,40)" stroke="#39506b" stroke-width="1"><path d="M0 30L170 80M40 10L210 60M80 -10L250 40M120 -30L290 20M20 100L190 150M40 170L210 220"/></g>
+<polygon points="270,125 310,65 380,95 340,155" fill="rgba(217,180,106,.15)" stroke="#d9b46a" stroke-width="2"/>
+<text x="272" y="188" fill="#d9b46a" font-size="12">A 作用后 · 网格线仍平行等距，但整体倾斜</text>
+<text x="470" y="105" fill="#95a2b5" font-size="12">A 的第一列记录 x 轴去向，</text>
+<text x="470" y="128" fill="#95a2b5" font-size="12">第二列记录 y 轴去向。</text>
+</svg></div>
+<h2 id="3-1-矩阵乘法的真相">3.1 矩阵乘法的真相</h2>
+<p><code>(AB)ᵢⱼ</code> 等于 <code>A</code> 的第 <code>i</code> 行与 <code>B</code> 的第 <code>j</code> 列对应相乘再相加：<code>Σₖ aᵢₖ bₖⱼ</code>。</p>
+<p>几何解释：<code>B</code> 的第 <code>j</code> 列是“第 <code>j</code> 个基向量被送到哪”，<code>A</code> 的第 <code>i</code> 行是“取第 <code>i</code> 个坐标”。合起来就是先做 <code>B</code> 再做 <code>A</code>。所以 <code>AB</code> 读作“先 B 后 A”，从右往左执行。</p>
+<p>三条必须记住的“没有”：</p>
+<table><thead><tr><th>你以为有</th><th>实际</th></tr></thead><tbody>
+<tr><td><code>AB=BA</code></td><td>一般不等</td></tr>
+<tr><td><code>AB=O ⇒ A=O 或 B=O</code></td><td>不成立（零因子）</td></tr>
+<tr><td><code>AB=AC ⇒ B=C</code></td><td>不成立（消去律失效）</td></tr>
+</tbody></table>
+<p>这三条失效的唯一原因：矩阵可能“压扁”（不可逆）。一旦 <code>A</code> 可逆，三条全部恢复。一句话：<strong>可逆 = 有消去律</strong>。</p>
+<h2 id="3-2-转置与方阵行列式">3.2 转置与方阵行列式</h2>
+<table><thead><tr><th>公式</th><th>备注</th></tr></thead><tbody>
+<tr><td><code>(Aᵀ)ᵀ=A</code></td><td>—</td></tr>
+<tr><td><code>(A+B)ᵀ=Aᵀ+Bᵀ</code></td><td>—</td></tr>
+<tr><td><code>(AB)ᵀ=BᵀAᵀ</code></td><td>顺序反转</td></tr>
+<tr><td><code>(kA)ᵀ=kAᵀ</code></td><td>—</td></tr>
+<tr><td><code>det(Aᵀ)=det(A)</code></td><td>方阵</td></tr>
+<tr><td><code>det(AB)=det(A)det(B)</code></td><td>同阶方阵</td></tr>
+<tr><td><code>det(kA)=kⁿdet(A)</code></td><td><code>n</code> 阶</td></tr>
+</tbody></table>
+<p><code> (AB)ᵀ=BᵀAᵀ</code> 与 <code>(AB)⁻¹=B⁻¹A⁻¹</code> 是同一个道理：“撤销”要倒着来。</p>
+<h2 id="3-3-求逆的五种方法">3.3 求逆的五种方法</h2>
+<h3 id="方法一-二阶速记公式">方法一：二阶速记公式（★★★）</h3>
+<p>若 <code>A=[[a,b],[c,d]]</code> 且 <code>ad−bc≠0</code>，则</p>
+<p><code>A⁻¹ = 1/(ad−bc) · [[d,−b],[−c,a]]</code></p>
+<p>主对角线对调，副对角线变号，整体除以行列式。</p>
+<h3 id="方法二-伴随矩阵法">方法二：伴随矩阵法（★★）</h3>
+<p><code>A⁻¹ = adj(A)/det(A)</code>，前提是 <code>det(A)≠0</code>。</p>
+<p>四步：算 <code>det(A)</code> → 算代数余子式 → 乘符号 → 转置 → 除以 <code>det(A)</code>。</p>
+<div class="note warn">最大的坑：<code>adj(A)</code> 必须转置。验算方法：算完立刻验 <code>A·adj(A)=det(A)E</code>。</div>
+<h3 id="方法三-初等行变换-3-阶以上首选">方法三：初等行变换（★★★，3 阶以上首选）</h3>
+<p><code>(A|E) → 只做行变换 → (E|A⁻¹)</code></p>
+<p>为什么只能用行变换：<code>(A|E)</code> 是横排，行贯通两段、列不贯通。行变换 <code>P(A|E)=(PA|PE)</code>，当 <code>PA=E</code> 时 <code>P=A⁻¹</code> 自动落到右块。</p>
+<h3 id="方法四-分块求逆">方法四：分块求逆（★★）</h3>
+<p>以下三式都要求相应子块可逆（原书已补前提，本版再次强调）：</p>
+<p><code>[[A,O],[O,B]]⁻¹ = [[A⁻¹,O],[O,B⁻¹]]</code></p>
+<p><code>[[A,O],[C,B]]⁻¹ = [[A⁻¹,O],[−B⁻¹CA⁻¹,B⁻¹]]</code></p>
+<p><code>[[A,C],[O,B]]⁻¹ = [[A⁻¹,−A⁻¹CB⁻¹],[O,B⁻¹]]</code></p>
+<p>副对角线分块 <code>[[O,A],[B,O]]⁻¹=[[O,B⁻¹],[A⁻¹,O]]</code>（位置也对调）。</p>
+<details class="qa"><summary>问题 8：分块求逆（方法四）为什么长成这样？怎么记？</summary><div class="body">
+<p>把 <code>[[A,O],[C,B]]</code> 的逆设成 <code>[[X,O],[Y,Z]]</code>，直接乘：</p>
+<p><code>[[A,O],[C,B]][[X,O],[Y,Z]] = [[AX,O],[CY+BZ,BZ]] = [[E,O],[O,E]]</code>。</p>
+<p>于是 <code>AX=E ⇒ X=A⁻¹</code>；<code>BZ=E ⇒ Z=B⁻¹</code>；<code>CY+BZ=O ⇒ CY=−E ⇒ Y=−B⁻¹CA⁻¹</code>。不需要死记，现场推三行即可。关键是 <code>A,B</code> 都必须可逆。</p>
+</div></details>
+<h3 id="方法五-定义法-证明题">方法五：定义法（证明题）</h3>
+<p>要证 <code>B=A⁻¹</code>，只需验 <code>AB=E</code> 或 <code>BA=E</code> 之一。理由：若 <code>AB=E</code>，则 <code>det(A)det(B)=1</code>，故 <code>det(A)≠0</code>，<code>A⁻¹</code> 存在，从而 <code>B=A⁻¹</code>。</p>
+<h2 id="3-4-伴随矩阵的五大公式">3.4 伴随矩阵的五大公式（★★★）</h2>
+<table><thead><tr><th>公式</th><th>说明</th></tr></thead><tbody>
+<tr><td><code>Aadj(A)=adj(A)A=det(A)E</code></td><td>定义性结论</td></tr>
+<tr><td><code>adj(A)=det(A)A⁻¹</code></td><td><strong>A 可逆</strong></td></tr>
+<tr><td><code>det(adj(A))=det(A)^{n−1}</code></td><td>不是 <code>det(A)</code></td></tr>
+<tr><td><code>adj(adj(A))=det(A)^{n−2}A</code></td><td><code>n≥2</code></td></tr>
+<tr><td><code>adj(kA)=k^{n−1}adj(A)</code></td><td>—</td></tr>
+<tr><td><code>(adj(A))ᵀ=adj(Aᵀ)</code></td><td>—</td></tr>
+<tr><td><code>adj(AB)=adj(B)adj(A)</code></td><td>顺序反转</td></tr>
+</tbody></table>
+<p><code>r(adj(A))</code> 三种情况（选择题高频）：</p>
+<p><code>r(A)=n ⇒ r(adj(A))=n</code>；<code>r(A)=n−1 ⇒ r(adj(A))=1</code>；<code>r(A)&lt;n−1 ⇒ r(adj(A))=0</code>。</p>
+<p>记忆法：<code>adj(A)</code> 的元素是 <code>n−1</code> 阶子式。<code>r(A)=n−1</code> 时至少有一个 <code>n−1</code> 阶子式非零，但所有 <code>n</code> 阶子式（即 <code>det(A)</code>）为 0，所以 <code>adj(A)≠O</code> 而 <code>Aadj(A)=O</code>，故 <code>r(adj(A))≤n−r(A)=1</code>，于是 <code>r(adj(A))=1</code>。</p>
+<h2 id="3-5-矩阵的幂">3.5 矩阵的幂（★★）</h2>
+<h3 id="情形一-秩-1-矩阵">情形一：秩 1 矩阵</h3>
+<p>若 <code>A=αβᵀ</code>（列乘行），记 <code>k=βᵀα=tr(A)</code>（一个数），则</p>
+<p><code>Aⁿ = k^{n−1}A</code></p>
+<p>识别信号：每行成比例。</p>
+<p>例：<code>A=[[1,2],[2,4]]=(1,2)ᵀ(1,2)</code>，<code>k=1·1+2·2=5</code>，故 <code>Aⁿ=5^{n−1}A</code>。</p>
+<details class="qa"><summary>问题 17：α、β 是什么？为什么秩 1 矩阵能写成 αβᵀ？</summary><div class="body">
+<p><code>α</code> 是列向量，<code>βᵀ</code> 是行向量。外积 <code>αβᵀ</code> 得到一个矩阵，其第 <code>(i,j)</code> 元是 <code>αᵢβⱼ</code>。每一列都是 <code>βⱼα</code>，也就是说所有列都是 <code>α</code> 的倍数，所以秩至多为 1；只要 <code>α,β≠0</code>，秩恰好为 1。</p>
+<p>为什么幂这么好算：<code>A²=(αβᵀ)(αβᵀ)=α(βᵀα)βᵀ=kA</code>。归纳即得 <code>Aⁿ=k^{n−1}A</code>。这里 <code>βᵀα</code> 是一个数，等于 <code>tr(A)</code>。</p>
+</div></details>
+<h3 id="情形二-可对角化">情形二：可对角化</h3>
+<p><code>A=PΛP⁻¹ ⇒ Aⁿ=PΛⁿP⁻¹</code>。几何上：换到特征向量坐标系后，变换只是沿各轴伸缩，做 <code>n</code> 次就是把每个伸缩倍数取 <code>n</code> 次幂，再换回来。</p>
+<h3 id="情形三-二项式展开">情形三：二项式展开</h3>
+<p>若 <code>AB=BA</code>，则 <code>(A+B)ⁿ=ΣC(n,k)A^{n−k}Bᵏ</code>。</p>
+<p>典型：<code>A=λE+N</code>，其中 <code>Nᵐ=O</code>，展开只有前 <code>m</code> 项。</p>
+<p>例：<code>A=[[1,1],[0,1]]=E+N</code>，<code>N=[[0,1],[0,0]]</code>，<code>N²=O</code>，故 <code>Aⁿ=E+nN=[[1,n],[0,1]]</code>。</p>
+<div class="note ok">验算方法：算出 <code>Aⁿ</code> 后，代 <code>n=1</code> 验证是否等于 <code>A</code>，代 <code>n=2</code> 验证是否等于 <code>A²</code>。两步能抓住 90% 的错误。</div>
+<h2 id="3-6-本章易错清单">3.6 本章易错清单</h2>
+<table><thead><tr><th>#</th><th>错误</th><th>正解</th></tr></thead><tbody>
+<tr><td>1</td><td><code>(AB)ᵀ=AᵀBᵀ</code></td><td><code>BᵀAᵀ</code></td></tr>
+<tr><td>2</td><td><code>(AB)⁻¹=A⁻¹B⁻¹</code></td><td><code>B⁻¹A⁻¹</code></td></tr>
+<tr><td>3</td><td><code>adj(A)</code> 不转置</td><td>必须转置</td></tr>
+<tr><td>4</td><td><code>det(adj(A))=det(A)</code></td><td><code>det(A)^{n−1}</code></td></tr>
+<tr><td>5</td><td>二阶求逆漏 <code>1/(ad−bc)</code></td><td>分母不能省</td></tr>
+<tr><td>6</td><td>认为 <code>A²=O⇒A=O</code></td><td>反例 <code>[[0,1],[0,0]]</code></td></tr>
+<tr><td>7</td><td><code>(A+B)²=A²+2AB+B²</code></td><td>只有 <code>AB=BA</code> 时才成立</td></tr>
+<tr><td>8</td><td>求逆时混用列变换</td><td>`(A</td><td>E)` 只能行变换</td></tr>
+</tbody></table>
+<h1 id="第四部分-第三章-初等变换与线性方程组">第四部分　第三章　初等变换与线性方程组</h1>
+<h2 id="4-0-这一章的地位">4.0 这一章的地位</h2>
+<p>这是全书的分水岭。前两章是“工具”，这一章开始回答“为什么”。期末卷面上，方程组必定有一道大题，秩必定出现在选择/填空里。</p>
+<h2 id="4-1-三种初等变换与初等矩阵">4.1 三种初等变换与初等矩阵</h2>
+<table><thead><tr><th>变换</th><th>记号</th><th>对应初等矩阵</th><th>逆</th></tr></thead><tbody>
+<tr><td>换行</td><td><code>rᵢ↔rⱼ</code></td><td><code>E(i,j)</code></td><td>自身</td></tr>
+<tr><td>倍乘</td><td><code>rᵢ×k (k≠0)</code></td><td><code>E(i(k))</code></td><td><code>E(i(1/k))</code></td></tr>
+<tr><td>倍加</td><td><code>rⱼ+k rᵢ</code></td><td><code>E(i,j(k))</code></td><td><code>E(i,j(−k))</code></td></tr>
+</tbody></table>
+<p>核心定理：左乘 = 行变换，右乘 = 列变换。推论：<code>A</code> 可逆 ⇔ <code>A</code> 可写成若干初等矩阵的乘积。</p>
+<h2 id="4-2-秩-四种等价定义">4.2 秩：四种等价定义（★★★）</h2>
+<table><thead><tr><th>定义</th><th>表述</th><th>用途</th></tr></thead><tbody>
+<tr><td>1</td><td>行阶梯形非零行行数</td><td>计算用</td></tr>
+<tr><td>2</td><td>最高阶非零子式的阶数</td><td>证明用</td></tr>
+<tr><td>3</td><td>列向量组极大无关组所含向量个数</td><td>列空间维数，几何理解</td></tr>
+<tr><td>4</td><td>行向量组极大无关组所含向量个数</td><td>行空间维数</td></tr>
+</tbody></table>
+<p>四个定义等价，这是全书最重要的定理之一。</p>
+<details class="qa"><summary>问题 11：“最高阶非零子式”是什么？为什么它能定义秩？</summary><div class="body">
+<p>从矩阵中任取 `k` 行 `k` 列，交叉处元素按原顺序组成的 `k` 阶行列式叫 `k` 阶子式。若存在某个 `k` 阶子式不为 0，而所有 `k+1` 阶子式都为 0，那么这个 `k` 就是秩。</p>
+<p>为什么等价：一个 `k` 阶子式非零，说明能找到 `k` 行 `k` 列构成的 `k×k` 子矩阵可逆，即这 `k` 个行（列）方向独立，所以秩至少为 `k`；所有 `k+1` 阶子式为 0，说明任何 `k+1` 个方向都装不下独立关系，所以秩至多为 `k`。夹逼得秩正好是 `k`。</p>
+</div></details>
+<div class="svgbox"><svg viewBox="0 0 680 150" xmlns="http://www.w3.org/2000/svg">
+<text x="16" y="22" fill="#d9b46a" font-size="14">图 3-1　秩就是变换后还剩几维</text>
+<rect x="30" y="45" width="100" height="70" fill="rgba(125,211,252,.10)" stroke="#7dd3fc" stroke-width="1.5"/><text x="42" y="132" fill="#7dd3fc" font-size="12">r=3：立体→立体</text>
+<path d="M170 80H240" stroke="#95a2b5" stroke-width="2"/><polygon points="240,80 232,76 232,84" fill="#95a2b5"/>
+<polygon points="270,55 350,55 350,105 270,105" fill="rgba(217,180,106,.12)" stroke="#d9b46a" stroke-width="1.5"/><text x="278" y="132" fill="#d9b46a" font-size="12">r=2：立体→平面</text>
+<path d="M390 80H460" stroke="#95a2b5" stroke-width="2"/><polygon points="460,80 452,76 452,84" fill="#95a2b5"/>
+<path d="M490 110L580 50" stroke="#ff8a8a" stroke-width="3"/><text x="502" y="132" fill="#ff8a8a" font-size="12">r=1：立体→直线</text>
+</svg></div>
+<h2 id="4-3-求秩的标准流程">4.3 求秩的标准流程（★★★）</h2>
+<p>动作：只做初等行变换 → 化行阶梯形 → 数非零行。</p>
+<p>求秩可以用列变换吗？可以，因为秩在可逆变换下不变。但<strong>解方程时绝对不行</strong>——列变换会改变未知量对应的列，从而改变解。</p>
+<h2 id="4-4-秩的不等式全集">4.4 秩的不等式全集（★★★）</h2>
+<table><thead><tr><th>类型</th><th>不等式</th></tr></thead><tbody>
+<tr><td>基本</td><td><code>0≤r(A)≤min{m,n}</code>；<code>r(A)=r(Aᵀ)=r(AᵀA)=r(AAᵀ)</code>；<code>r(kA)=r(A) (k≠0)</code></td></tr>
+<tr><td>和</td><td><code>r(A+B)≤r(A)+r(B)</code>；<code>r(A,B)≤r(A)+r(B)</code>；<code>r(A,B)≥max{r(A),r(B)}</code></td></tr>
+<tr><td>积</td><td><code>r(AB)≤min{r(A),r(B)}</code>；<code>r(AB)≥r(A)+r(B)−n</code>（A 为 <code>m×n</code>，B 为 <code>n×p</code>）</td></tr>
+<tr><td>Frobenius</td><td><code>r(ABC)≥r(AB)+r(BC)−r(B)</code></td></tr>
+<tr><td>零积</td><td><code>AB=O ⇒ r(A)+r(B)≤n</code></td></tr>
+<tr><td>可逆乘子</td><td><code>P,Q可逆 ⇒ r(PAQ)=r(PA)=r(AQ)=r(A)</code></td></tr>
+<tr><td>分块</td><td><code>r([[A,O],[O,B]])=r(A)+r(B)</code>；<code>r([[A,C],[O,B]])≥r(A)+r(B)</code></td></tr>
+</tbody></table>
+<p>记忆抓手：乘积的秩不超过任何一个因子，也不小于两个因子的秩之和减中间维度；零积意味着两个秩加起来装不下中间维度。</p>
+<h2 id="4-5-方程组解的判定">4.5 方程组解的判定（★★★）</h2>
+<p>设 <code>A</code> 为 <code>m×n</code>，<code>Ax=b</code>。</p>
+<table><thead><tr><th>条件</th><th>结论</th><th>几何（三个未知数）</th></tr></thead><tbody>
+<tr><td><code>r(A)&lt;r(A,b)</code></td><td>无解</td><td>平面平行错开，无公共点</td></tr>
+<tr><td><code>r(A)=r(A,b)=n</code></td><td>唯一解</td><td>三平面交于一点</td></tr>
+<tr><td><code>r(A)=r(A,b)&lt;n</code></td><td>无穷多解，自由变量 <code>n−r</code> 个</td><td>交于一条线或一个面</td></tr>
+</tbody></table>
+<p>齐次方程组 <code>Ax=0</code>：<code>r(A)=n</code> 只有零解；<code>r(A)&lt;n</code> 有非零解，基础解系含 <code>n−r(A)</code> 个向量。</p>
+<div class="note warn">齐次方程组一定有解（至少零解），所以只有“唯一零解”和“无穷多解”两种，不可能无解。</div>
+<details class="qa"><summary>问题 10：为什么是“3 个平面”？</summary><div class="body">
+<p>当未知数是 <code>x₁,x₂,x₃</code> 时，每一个方程 <code>aᵢ₁x₁+aᵢ₂x₂+aᵢ₃x₃=bᵢ</code> 都描述三维空间中的一个平面。方程组的解必须同时满足所有方程，所以解集就是这些平面的公共交集。</p>
+<p>两平面一般交成一条直线，再加第三个平面：若第三个平面穿过这条线，交集仍是那条线（无穷多解）；若与线交于一点，唯一解；若与线平行错开，或三个平面互相平行，无解。把“平面交几维”翻译成代数语言，就是 <code>r(A)</code>、<code>r(A,b)</code> 与 <code>n</code> 的比较。</p>
+</div></details>
+<h2 id="4-6-解方程组的六步流程">4.6 解方程组的六步流程（★★★）</h2>
+<ol>
+<li>写增广矩阵 <code>(A|b)</code>。</li>
+<li>只做行变换，化行阶梯形。</li>
+<li>读 <code>r(A)</code> 与 <code>r(A,b)</code>，判定解的情况。</li>
+<li>继续化行最简形（主元为 1，且主元所在列其余全 0）。</li>
+<li>选自由未知量，令其为 <code>k₁,k₂,…</code>，写出基础解系。</li>
+<li>通解 = 特解 + 齐次通解。</li>
+</ol>
+<h3 id="含参数讨论的标准题型-已修正原书错误">含参数讨论的标准题型（已修正原书错误）</h3>
+<p>原书例题第三行写成 <code>x₁+4x₂+9x₃=λ</code>，却得出 <code>λ=4</code> 时无穷多解，这是错的：消元后第三行系数是 <code>0 0 2</code>，主元始终存在，对任意 <code>λ</code> 都有唯一解。要制造真正的临界值，第三行应为 <strong><code>x₁+4x₂+7x₃=λ</code></strong>。</p>
+<p>正确例题：</p>
+<p><code>x₁+x₂+x₃=1</code><br><code>x₁+2x₂+3x₃=2</code><br><code>x₁+4x₂+7x₃=λ</code></p>
+<p>增广矩阵行变换：</p>
+<p><code>r₂−r₁, r₃−r₁</code> → <code>[[1,1,1,1],[0,1,2,1],[0,3,6,λ−1]]</code></p>
+<p><code>r₃−3r₂</code> → <code>[[1,1,1,1],[0,1,2,1],[0,0,0,λ−4]]</code></p>
+<ul>
+<li><code>λ≠4</code>：<code>r(A)=2</code>，<code>r(A,b)=3</code>，<strong>无解</strong>。</li>
+<li><code>λ=4</code>：<code>r(A)=r(A,b)=2&lt;3</code>，<strong>无穷多解</strong>，自由变量 1 个。</li>
+</ul>
+<div class="note warn">含参题的关键：化阶梯形后，看系数部分是否出现全零行。只有系数全零而增广列非零，才会产生无解；系数全零且增广列也为零，才会产生自由变量。</div>
+<h2 id="4-7-基础解系的求法">4.7 基础解系的求法（★★★）</h2>
+<p>“基础解系”= 齐次方程组解空间的一组基，含 <code>n−r</code> 个向量。</p>
+<p>三步：化行最简形 → 确定主元列与自由列 → 令自由变量依次取 <code>(1,0,…),(0,1,…)</code>，回代求主变量。</p>
+<h3 id="例题-已修正原书错误">例题（已修正原书错误）</h3>
+<p>原书给出的向量 <code>(1,1,0,0)ᵀ</code> 不满足第一条方程，已重算。</p>
+<p>方程组：</p>
+<p><code>x₁+x₂−x₃−x₄=0</code><br><code>2x₁−2x₂−x₃+x₄=0</code></p>
+<p>行变换：<code>r₂−2r₁</code> → <code>[[1,1,−1,−1],[0,−4,1,3]]</code>。</p>
+<p>由第二行得 <code>x₃=4x₂−3x₄</code>；代回第一行得 <code>x₁=3x₂−2x₄</code>。自由变量是 <code>x₂,x₄</code>。</p>
+<ul>
+<li>取 <code>x₂=1,x₄=0</code>：<code>ξ₁=(3,1,4,0)ᵀ</code>。</li>
+<li>取 <code>x₂=0,x₄=1</code>：<code>ξ₂=(−2,0,−3,1)ᵀ</code>。</li>
+</ul>
+<p>通解：<code>x=k₁ξ₁+k₂ξ₂</code>，<code>k₁,k₂</code> 为任意常数。</p>
+<div class="note warn">写通解必须声明“<code>kᵢ</code> 为任意常数”，这是步骤分。</div>
+<h2 id="4-8-非齐次通解结构">4.8 非齐次通解结构（★★★）</h2>
+<p><code>x = x* + k₁ξ₁+⋯+k_{n−r}ξ_{n−r}</code></p>
+<p>几何：一个特解（某个交点）+ 齐次解（平移方向）。</p>
+<ul>
+<li>两个非齐次解之差是齐次解。</li>
+<li>非齐次解 + 齐次解 = 非齐次解。</li>
+</ul>
+<h2 id="4-9-克拉默法则">4.9 克拉默法则（★）</h2>
+<p>当 <code>A</code> 为 <code>n</code> 阶方阵且 <code>det(A)≠0</code> 时：</p>
+<p><code>xⱼ = Dⱼ / D</code>，其中 <code>D=det(A)</code>，<code>Dⱼ</code> 是把第 <code>j</code> 列换成 <code>b</code> 后的行列式。</p>
+<details class="qa"><summary>问题 12：克拉默法则是什么？</summary><div class="body">
+<p>克拉默法则用行列式比直接解方程组：每个未知数等于“把系数矩阵第 <code>j</code> 列换成常数项 <code>b</code> 后的行列式”除以原系数行列式 <code>D</code>。它的推导来自行列式按列线性：把 <code>b</code> 按系数矩阵的列线性表示，比较系数即得。</p>
+<p>实践中，方程组大题几乎都用初等变换；克拉默法则主要用于证明题和理论推导。</p>
+</div></details>
+<details class="qa"><summary>问题 13：m=n 时不能用克拉默法则吗？</summary><div class="body">
+<p>不是，记反了。<strong>条件恰好是 <code>m=n</code> 且 <code>det(A)≠0</code></strong>。<code>m≠n</code> 时系数矩阵不是方阵，根本没有行列式，当然不能用；<code>m=n</code> 还只是必要条件，还要 <code>D≠0</code>。若 <code>D=0</code>，可能无解也可能无穷多解，克拉默法则失效。</p>
+</div></details>
+<h2 id="4-10-本章易错清单">4.10 本章易错清单</h2>
+<table><thead><tr><th>#</th><th>错误</th><th>正解</th></tr></thead><tbody>
+<tr><td>1</td><td>解方程组用列变换</td><td>绝对禁止，会改解</td></tr>
+<tr><td>2</td><td><code>r(A)=r(A,b)</code> 就认为唯一解</td><td>还要看是否等于 <code>n</code></td></tr>
+<tr><td>3</td><td>认为齐次方程组可能无解</td><td>不可能，至少零解</td></tr>
+<tr><td>4</td><td>基础解系个数写成 <code>n</code></td><td>是 <code>n−r(A)</code></td></tr>
+<tr><td>5</td><td>通解漏写“k 为任意常数”</td><td>步骤分</td></tr>
+<tr><td>6</td><td>含参讨论漏临界值</td><td>因式分解要完整</td></tr>
+<tr><td>7</td><td>把行阶梯形当行最简形</td><td>求特解必须化到行最简形</td></tr>
+<tr><td>8</td><td><code>r(AᵀA)=r(A)</code> 记成 <code>r(A)²</code></td><td>是相等，不是平方</td></tr>
+</tbody></table>
+<h1 id="第五部分-第四章-向量组的线性相关性">第五部分　第四章　向量组的线性相关性</h1>
+<h2 id="5-0-这一章的地位">5.0 这一章的地位</h2>
+<p>这一章是“秩”的语言版本。同样一件事，第三章用矩阵说，第四章用向量说。考试形式：选择题判定相关性、证明题证线性无关/相关、大题的一小问。</p>
+<h2 id="5-1-线性相关的本质">5.1 线性相关的本质</h2>
+<p><code>α₁,…,αₛ</code> 线性相关 ⇔ 存在<strong>不全为零</strong>的数 <code>k₁,…,kₛ</code>，使 <code>k₁α₁+⋯+kₛαₛ=0</code>。</p>
+<p>几何：</p>
+<ul>
+<li>线性相关 = 有冗余：至少有一根箭头落在其余箭头张成的空间里。</li>
+<li>线性无关 = 无冗余：每一根都贡献了新方向。</li>
+</ul>
+<div class="svgbox"><svg viewBox="0 0 680 150" xmlns="http://www.w3.org/2000/svg">
+<text x="16" y="22" fill="#d9b46a" font-size="14">图 4-1　左：无关，张成平面；右：相关，只张成一条线</text>
+<g transform="translate(30,35)"><path d="M40 90L120 30" stroke="#7dd3fc" stroke-width="3"/><path d="M40 90L130 95" stroke="#d9b46a" stroke-width="3"/><path d="M30 90H150M40 20V110" stroke="#39506b" stroke-width="1"/><text x="50" y="120" fill="#95a2b5" font-size="12">两根不共线 → 无关</text></g>
+<g transform="translate(300,35)"><path d="M40 90L120 30" stroke="#7dd3fc" stroke-width="3"/><path d="M40 90L160 -30" stroke="#d9b46a" stroke-width="3"/><text x="50" y="120" fill="#95a2b5" font-size="12">第二根 = 2×第一根 → 相关</text></g>
+</svg></div>
+<p><code>n</code> 个 <code>n</code> 维向量线性无关 ⇔ 它们张满 <code>ℝⁿ</code> ⇔ 行列式非零 ⇔ 矩阵可逆。这句话把整整五章连起来了。</p>
+<h2 id="5-2-判定方法-按速度排序">5.2 判定方法（按速度排序）</h2>
+<table><thead><tr><th>方法</th><th>适用</th><th>操作</th></tr></thead><tbody>
+<tr><td>① 求秩（★★★）</td><td>给具体向量</td><td>按列拼成矩阵，求秩；秩小于向量个数 ⇒ 相关</td></tr>
+<tr><td>② 行列式（★★★）</td><td><code>n</code> 个 <code>n</code> 维向量</td><td><code>det(A)=0 ⇒ 相关</code>；<code>det(A)≠0 ⇒ 无关</code></td></tr>
+<tr><td>③ 定义法（★★★）</td><td>抽象证明</td><td>设 <code>Σkᵢαᵢ=0</code>，证所有 <code>kᵢ=0</code></td></tr>
+<tr><td>④ 观察法（★★）</td><td>向量个数 &gt; 维数</td><td><code>n+1</code> 个 <code>n</code> 维向量必相关</td></tr>
+<tr><td>⑤ 含零向量（★★）</td><td>有零向量</td><td>必相关</td></tr>
+</tbody></table>
+<details class="qa"><summary>问题 15：5.2 表里的 det=0 是不是写反了？</summary><div class="body">
+<p>没有写反。<code>det(A)=0</code> 表示矩阵把空间压扁了，列向量张不满空间，所以它们<strong>线性相关</strong>；<code>det(A)≠0</code> 表示没有压扁，列向量独立，所以<strong>线性无关</strong>。</p>
+<p>记忆：行列式是体积。<code>det=0</code> 说明平行体体积为 0，有几根箭头躺在别人张成的空间里，即相关。</p>
+</div></details>
+<div class="note ok">秒杀：看到“<code>n+1</code> 个 <code>n</code> 维向量”，直接选“线性相关”。</div>
+<h2 id="5-3-证线性无关的定义法-万能模板">5.3 证线性无关的定义法（万能模板，★★★）</h2>
+<p>四步：设 <code>Σkᵢαᵢ=0</code> → 用条件做恒等变形 → 推出所有 <code>kᵢ=0</code> → 结论。</p>
+<p>典型变形手法：两边左乘矩阵、与某向量做内积、取行列式、反证法。</p>
+<h3 id="例题-已补缺失前提">例题（已补缺失前提）</h3>
+<p>原书例题少了“<code>α₁≠0</code>”这一前提，否则命题不成立：可取 <code>A=[[0,1,0],[0,0,1],[0,0,0]]</code>，<code>α₁=0, α₂=e₁, α₃=e₂</code>，满足 <code>Aα₁=0, Aα₂=α₁, Aα₃=α₂</code> 且 <code>α₃≠0</code>，但三向量线性相关。</p>
+<p>修正后的命题：</p>
+<p>设 <code>A</code> 为 <code>n</code> 阶矩阵，<code>α₁≠0</code>，<code>Aα₁=0</code>，<code>Aα₂=α₁</code>，<code>Aα₃=α₂</code>。证 <code>α₁,α₂,α₃</code> 线性无关。</p>
+<p>证明：设 <code>k₁α₁+k₂α₂+k₃α₃=0</code>。左乘 <code>A²</code>：</p>
+<p><code>k₁A²α₁+k₂A²α₂+k₃A²α₃ = k₃α₁ = 0</code></p>
+<p>由 <code>α₁≠0</code> 得 <code>k₃=0</code>。原式变为 <code>k₁α₁+k₂α₂=0</code>，左乘 <code>A</code> 得 <code>k₂α₁=0</code>，故 <code>k₂=0</code>；再代回得 <code>k₁α₁=0</code>，故 <code>k₁=0</code>。所以三向量无关。∎</p>
+<h2 id="5-4-极大无关组与向量组的秩">5.4 极大无关组与向量组的秩（★★★）</h2>
+<details class="qa"><summary>问题 14：极大无关组是什么？</summary><div class="body">
+<p>“极大”不是“最大”的意思，而是“再加一个就装不下”。设 `M` 是向量组 `S` 中一组向量，满足两条：</p>
+<ol><li><code>M</code> 本身线性无关；</li><li>从 <code>S</code> 中任取一个不在 <code>M</code> 中的向量加进去，得到的向量组都线性相关。</li></ol>
+<p>则 `M` 是 `S` 的极大线性无关组。它不一定是唯一的，但所含向量个数唯一，这个数就是向量组的秩。</p>
+<p>直观：极大无关组是“骨架”，其余向量都能由它拼出来；换一根同样能撑起骨架的箭头，就得到另一个极大无关组。</p>
+</div></details>
+<p>求法（唯一正确的方法）：</p>
+<ol>
+<li>把向量按列拼成矩阵 <code>A=(α₁,…,αₛ)</code>。</li>
+<li>只做行变换，化行最简形。</li>
+<li>主元所在列号，就是极大无关组对应的向量编号。</li>
+<li>非零行数 = 向量组的秩。</li>
+</ol>
+<div class="note warn">为什么只做行变换：行变换保持列向量的线性关系不变。做列变换会把“哪几列是原来的哪几个向量”打乱。</div>
+<p>例：<code>α₁=(1,2,3)ᵀ</code>，<code>α₂=(2,4,6)ᵀ</code>，<code>α₃=(1,0,1)ᵀ</code>。拼矩阵并化简后主元在第 1、3 列，所以 <code>{α₁,α₃}</code> 是极大无关组，<code>r=2</code>。验证：<code>α₂=2α₁</code>，确实多余。</p>
+<h2 id="5-5-向量组等价">5.5 向量组等价（★★）</h2>
+<p>定义：两个向量组能互相线性表示。</p>
+<p>判定：<code>r(α₁,…,αₛ)=r(β₁,…,βₜ)=r(α₁,…,αₛ,β₁,…,βₜ)</code>，即三个秩全相等。</p>
+<div class="note warn">只证“两个秩相等”不够，必须三个秩都相等。</div>
+<h2 id="5-6-这章的五个必背结论-已修正原书错误">5.6 这章的五个必背结论（★★★，已修正原书错误）</h2>
+<table><thead><tr><th>结论</th><th>说明</th></tr></thead><tbody>
+<tr><td><code>n+1</code> 个 <code>n</code> 维向量必线性相关</td><td>个数超维数</td></tr>
+<tr><td><strong>整组无关 ⇒ 任意部分组无关</strong></td><td>原书此处写反，已修正</td></tr>
+<tr><td><strong>部分组相关 ⇒ 整组相关</strong></td><td>上面结论的逆否命题</td></tr>
+<tr><td>整组相关 ⇒ 部分组可能相关，也可能无关</td><td>例：<code>(1,0),(0,1),(1,1)</code> 相关，但前两个无关</td></tr>
+<tr><td>无关组接上一个向量变相关 ⇒ 该向量可由原组唯一表示</td><td>扩充定理</td></tr>
+<tr><td><code>r(α₁,…,αₛ) ≤ min{s,n}</code></td><td>秩不超过个数，也不超过维数</td></tr>
+</tbody></table>
+<details class="qa"><summary>问题 16：5.6 结论②是不是写反了？正确关系是什么？</summary><div class="body">
+<p>是写反了。正确逻辑链是：</p>
+<ul>
+<li><strong>整组无关 ⇒ 每个部分组都无关。</strong>如果某一部分已经相关，整组必然相关，矛盾。</li>
+<li><strong>部分组相关 ⇒ 整组相关。</strong>部分组里存在不全为零的系数使和为 0，把其余向量系数补 0，整组也相关。</li>
+<li><strong>整组相关 ⇏ 部分组相关。</strong>例：<code>(1,0),(0,1),(1,1)</code> 整组相关，但 <code>(1,0),(0,1)</code> 无关。</li>
+<li><strong>部分组无关 ⇏ 整组无关。</strong>同样用上例，前两个无关，加第三个后整组相关。</li>
+</ul>
+<p>记忆法：相关可以“传染”给包含它的大组；无关只能“遗传”给包含在它里的小组。</p>
+</div></details>
+<h2 id="5-7-本章易错清单">5.7 本章易错清单</h2>
+<table><thead><tr><th>#</th><th>错误</th><th>正解</th></tr></thead><tbody>
+<tr><td>1</td><td>求极大无关组时做了列变换</td><td>只能行变换</td></tr>
+<tr><td>2</td><td>把“向量组的秩”和“向量个数”混同</td><td>秩 ≤ 个数</td></tr>
+<tr><td>3</td><td>认为“相关”就是“有向量是零向量”</td><td>零向量只是相关的充分条件</td></tr>
+<tr><td>4</td><td>证线性无关时直接说“因为秩等于个数”</td><td>抽象向量没有坐标，必须用定义</td></tr>
+<tr><td>5</td><td>向量组等价只看秩相等</td><td>要三个秩都相等</td></tr>
+</tbody></table>
+<h1 id="第六部分-第五章-相似矩阵及二次型">第六部分　第五章　相似矩阵及二次型</h1>
+<h2 id="6-0-这一章的地位">6.0 这一章的地位</h2>
+<p>这是期末分值最高的一章。通常包含：一道特征值计算题、一道相似对角化或二次型大题。流程最固定：二次型正交变换六步走，一步不落就是满分。</p>
+<h2 id="6-1-特征值与特征向量-几何本质-已修正原书表述">6.1 特征值与特征向量：几何本质（已修正原书表述）</h2>
+<p><code>Aα = λα</code>，其中 <code>α≠0</code>。</p>
+<p>读法：矩阵 <code>A</code> 作用在 <code>α</code> 上，结果只是把 <code>α</code> <strong>沿同一直线伸缩</strong>了 <code>λ</code> 倍。</p>
+<ul>
+<li><code>λ&gt;0</code>：方向不变，长度变为 <code>λ</code> 倍。</li>
+<li><code>0&lt;λ&lt;1</code>：方向不变，被压短。</li>
+<li><strong><code>λ&lt;0</code>：方向反转，长度变为 <code>|λ|</code> 倍。</strong></li>
+<li><code>λ=0</code>：被压成零向量。</li>
+</ul>
+<p>因此，准确说法是“方向仍在那条直线上”，不是“方向没变”。原书“方向没变”对 <code>λ&lt;0</code> 不成立，已修正。</p>
+<p>几何：一个变换会把空间揉得乱七八糟，但总有那么几个特殊方向，被揉完之后还躺在原来的直线上。那些方向就是特征向量，伸缩倍数就是特征值。</p>
+<details class="qa"><summary>问题 19：“方向没变”是不是有问题？</summary><div class="body">
+<p>有问题。若 <code>λ&lt;0</code>，<code>Aα=λα</code> 表示箭头指向反方向。例如 <code>A=−2E</code>，任意非零向量都是特征向量，特征值 <code>−2</code>，箭头全部反向。准确表述应为：<strong>特征向量在变换后仍与原来共线</strong>，可能同向也可能反向；特征值给的是沿该直线的有向伸缩倍数。</p>
+<p>图 5-1 中“没被掰弯”的说法仍然正确——它强调的是没有离开原直线，而不是没有反向。</p>
+</div></details>
+<div class="svgbox"><svg viewBox="0 0 680 175" xmlns="http://www.w3.org/2000/svg">
+<text x="16" y="22" fill="#d9b46a" font-size="14">图 5-1　特征向量是“不离开原直线”的方向</text>
+<ellipse cx="170" cy="95" rx="90" ry="45" fill="rgba(125,211,252,.08)" stroke="#7dd3fc" stroke-width="1.5" transform="rotate(-18 170 95)"/>
+<path d="M80 95L260 95" stroke="#39506b" stroke-width="1"/><path d="M170 5V185" stroke="#39506b" stroke-width="1"/>
+<path d="M170 95L250 68" stroke="#d9b46a" stroke-width="3"/><text x="190" y="58" fill="#d9b46a" font-size="12">λ&gt;0：同向伸长</text>
+<path d="M170 95L90 122" stroke="#ff8a8a" stroke-width="3"/><text x="88" y="142" fill="#ff8a8a" font-size="12">λ&lt;0：反向</text>
+<text x="400" y="82" fill="#95a2b5" font-size="12">单位圆被拉成椭圆；只有沿主轴的箭头</text>
+<text x="400" y="106" fill="#95a2b5" font-size="12">没有离开原来的直线。</text>
+</svg></div>
+<p>应用：PCA 降维、振动模态分析、马尔可夫链稳态分布、Google PageRank 的数学内核——找不变方向。</p>
+<h2 id="6-2-计算流程">6.2 计算流程（★★★）</h2>
+<ol>
+<li>解特征方程 <code>det(λE−A)=0</code>，得 <code>n</code> 个特征值（含重根）。</li>
+<li>对每个 <code>λᵢ</code>，解齐次方程组 <code>(λᵢE−A)x=0</code>。</li>
+<li>求基础解系，即为对应特征向量。</li>
+</ol>
+<p>例：<code>A=[[3,1],[1,3]]</code>。</p>
+<p><code>det(λE−A)=(λ−3)²−1=(λ−2)(λ−4)</code>，故 <code>λ₁=2, λ₂=4</code>。</p>
+<p><code>λ=2</code>：解 <code>(−1,−1;−1,−1)x=0</code>，得 <code>α₁=(1,−1)ᵀ</code>。</p>
+<p><code>λ=4</code>：解 <code>(1,−1;−1,1)x=0</code>，得 <code>α₂=(1,1)ᵀ</code>。</p>
+<div class="note warn"><code>det(λE−A)</code> 与 <code>det(A−λE)</code> 只差 <code>(−1)ⁿ</code>，特征值相同，但展开时符号容易错，固定用 <code>λE−A</code>。</div>
+<h2 id="6-3-两个必用的验算">6.3 两个必用的验算（★★★）</h2>
+<p><code>Σλᵢ = tr(A) = a₁₁+a₂₂+⋯+aₙₙ</code></p>
+<p><code>Πλᵢ = det(A)</code></p>
+<p>求完特征值立刻验，不合就重算。</p>
+<h2 id="6-4-特征值的运算性质">6.4 特征值的运算性质（★★★）</h2>
+<table><thead><tr><th>矩阵</th><th>特征值</th><th>特征向量</th><th>前提</th></tr></thead><tbody>
+<tr><td><code>kA</code></td><td><code>kλ</code></td><td><code>α</code></td><td>—</td></tr>
+<tr><td><code>Aᵏ</code></td><td><code>λᵏ</code></td><td><code>α</code></td><td>—</td></tr>
+<tr><td><code>f(A)</code></td><td><code>f(λ)</code></td><td><code>α</code></td><td>—</td></tr>
+<tr><td><code>A⁻¹</code></td><td><code>1/λ</code></td><td><code>α</code></td><td><strong>A 可逆，故 λ≠0</strong></td></tr>
+<tr><td><code>adj(A)</code></td><td><code>det(A)/λ</code></td><td><code>α</code></td><td><strong>A 可逆，故 λ≠0</strong></td></tr>
+<tr><td><code>Aᵀ</code></td><td>相同</td><td>一般不同</td><td>—</td></tr>
+<tr><td><code>P⁻¹AP</code></td><td>相同</td><td><code>P⁻¹α</code></td><td><code>P</code> 可逆</td></tr>
+</tbody></table>
+<div class="note warn"><code>Aᵀ</code> 的特征值相同但特征向量一般不同。<code>A+B</code> 的特征值不是 <code>λ_A+λ_B</code>，除非两者可同时对角化。</div>
+<h2 id="6-5-相似的定义与判定">6.5 相似的定义与判定</h2>
+<p><code>A∼B ⇔ 存在可逆 P，使 P⁻¹AP=B</code>。</p>
+<p>几何：同一个线性变换，在两组不同基下的矩阵。本质是同一个东西，只是坐标系不同。</p>
+<table><thead><tr><th>类型</th><th>内容</th></tr></thead><tbody>
+<tr><td>必要条件</td><td>特征多项式相同、秩相同、行列式相同、迹相同</td></tr>
+<tr><td>常用充分条件</td><td>两者都可对角化且特征多项式相同</td></tr>
+<tr><td>一般充要条件</td><td>Jordan 标准形相同（超出本课程范围）</td></tr>
+</tbody></table>
+<div class="note warn">原书把“特征多项式相同 + 可对角化”直接写成“判定”，容易误以为对一般矩阵也充分。本版明确限定：该判据只对可对角化矩阵成立；一般情形要看 Jordan 形。</div>
+<h2 id="6-6-可对角化的判定">6.6 可对角化的判定（★★★）</h2>
+<p><code>A</code> 可对角化 ⇔ <code>A</code> 有 <code>n</code> 个线性无关的特征向量。</p>
+<p>操作判定：对每个重根 <code>λᵢ</code>，要求 <code>n−r(λᵢE−A)</code>（几何重数）= <code>λᵢ</code> 的重数（代数重数）。</p>
+<p>关键结论：</p>
+<ul>
+<li><code>n</code> 个互不相同的特征值 ⇒ 一定可对角化（充分条件）。</li>
+<li>有重根时，必须验证几何重数 = 代数重数。</li>
+<li>几何重数 ≤ 代数重数，永远成立。</li>
+</ul>
+<p>步骤：求特征值 → 无重根直接可对角化 → 有重根逐个验几何重数 → 求特征向量拼成 <code>P</code>，写 <code>Λ=P⁻¹AP</code>。</p>
+<div class="note warn"><code>P</code> 的列序必须与 <code>Λ</code> 的对角元顺序一一对应。</div>
+<details class="qa"><summary>问题 18：可对角化到底是什么意思？为什么重要？</summary><div class="body">
+<p>对角化就是找到一组基（由特征向量组成），使线性变换在这组基下只剩“沿各轴伸缩”，矩阵变成对角阵 <code>Λ</code>。</p>
+<p>为什么重要：对角阵的幂、行列式、迹、指数都极易算。于是 <code>Aⁿ=PΛⁿP⁻¹</code> 把复杂变换的长期行为化成一串伸缩倍数的幂。几何重数小于代数重数时，某个方向“缺一根独立特征向量”，变换里有剪切成分，无法完全拆成纯伸缩，所以不可对角化。</p>
+<p>一句话：可对角化 = 能把变换拆成 <code>n</code> 个互不干扰的伸缩方向。</p>
+</div></details>
+<h2 id="6-7-实对称矩阵的三大定理">6.7 实对称矩阵的三大定理（★★★）</h2>
+<ol>
+<li>特征值全是实数。</li>
+<li>不同特征值对应的特征向量必正交。</li>
+<li>一定存在正交矩阵 <code>Q</code>，使 <code>QᵀAQ=Q⁻¹AQ=Λ</code>。</li>
+</ol>
+<p>实对称矩阵是“最好”的矩阵，永远不会出现不可对角化。这也意味着二次型一定可以用正交变换化成标准形，且标准形系数就是特征值。</p>
+<h2 id="6-8-施密特正交化-已修正单位化公式">6.8 施密特正交化（★★，已修正单位化公式）</h2>
+<p>若 <code>α₁,α₂,α₃</code> 线性无关：</p>
+<p><code>β₁ = α₁</code></p>
+<p><code>β₂ = α₂ − [(α₂,β₁)/(β₁,β₁)] β₁</code></p>
+<p><code>β₃ = α₃ − [(α₃,β₁)/(β₁,β₁)] β₁ − [(α₃,β₂)/(β₂,β₂)] β₂</code></p>
+<p>然后单位化：</p>
+<p><code>ηᵢ = βᵢ / ‖βᵢ‖</code></p>
+<p>其中 <code>‖βᵢ‖=√(βᵢᵀβᵢ)</code> 是向量长度（模长），<strong>不是行列式</strong>。</p>
+<div class="note warn">原书把分母写成 <code>det(βᵢ)</code>，这是把竖线一律当行列式造成的严重错误。若照此计算会直接卡死。本版已改为模长 <code>‖βᵢ‖</code>。</div>
+<div class="svgbox"><svg viewBox="0 0 680 150" xmlns="http://www.w3.org/2000/svg">
+<text x="16" y="22" fill="#d9b46a" font-size="14">图 5-3　正交投影：减掉平行分量，只留垂直分量</text>
+<path d="M60 120L300 40" stroke="#7dd3fc" stroke-width="3"/>
+<path d="M60 120L210 120" stroke="#39506b" stroke-width="1"/>
+<path d="M60 120L180 78" stroke="#d9b46a" stroke-width="3"/>
+<path d="M180 78L210 120" stroke="#ff8a8a" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="92" y="100" fill="#7dd3fc" font-size="12">a（投影方向）</text>
+<text x="190" y="68" fill="#d9b46a" font-size="12">p = 投影</text>
+<text x="198" y="138" fill="#ff8a8a" font-size="12">e ⟂ a</text>
+<text x="350" y="78" fill="#95a2b5" font-size="12">β₂ = α₂ − 投影，保证 β₂ ⟂ β₁</text>
+</svg></div>
+<p>重要简化：若特征值互不相同，实对称矩阵的特征向量天然正交，不需要施密特。只有同一个重根对应多个特征向量时才需要正交化。</p>
+<h2 id="6-9-二次型的矩阵写法">6.9 二次型的矩阵写法（★★★）</h2>
+<p><code>f(x₁,…,xₙ)=Σᵢⱼ aᵢⱼxᵢxⱼ = xᵀAx</code>，其中 <code>A</code> 对称。</p>
+<p>写法规则：</p>
+<ul>
+<li>平方项 <code>xᵢ²</code> 的系数 → 对角元 <code>aᵢᵢ</code>。</li>
+<li>交叉项 <code>xᵢxⱼ</code> 的系数 → <strong>除以 2</strong> 放到 <code>aᵢⱼ</code> 和 <code>aⱼᵢ</code>。</li>
+</ul>
+<p>例：<code>f=2x₁²+5x₂²+5x₃²+4x₁x₂−4x₁x₃−8x₂x₃</code>，则</p>
+<p><code>A=[[2,2,−2],[2,5,−4],[−2,−4,5]]</code></p>
+<div class="note warn">交叉项系数除以 2 是最常见的错误，一错全错。写完立刻检查 <code>aᵢⱼ=aⱼᵢ</code>。</div>
+<h2 id="6-10-化标准形-两种方法">6.10 化标准形：两种方法（★★★）</h2>
+<h3 id="方法一-正交变换法-六步-最标准">方法一：正交变换法（六步，最标准）</h3>
+<ol>
+<li>写出二次型矩阵 <code>A</code>。</li>
+<li>求 <code>A</code> 的全部特征值。</li>
+<li>求每个特征值对应的特征向量。</li>
+<li>重根才需施密特正交化（单根不用）。</li>
+<li>全部单位化。</li>
+<li>令 <code>Q=(η₁,…,ηₙ)</code>，作 <code>x=Qy</code>，得 <code>f=λ₁y₁²+⋯+λₙyₙ²</code>。</li>
+</ol>
+<p>验算点：<code>Σλᵢ=tr(A)</code>，<code>QᵀQ=E</code>。优点：结果唯一，保持长度与角度；缺点：计算量大。</p>
+<h3 id="方法二-配方法-快-但结果不唯一">方法二：配方法（快，但结果不唯一）</h3>
+<p>情形 A：含平方项。集中含某个变量的所有项，配成完全平方，再对剩余部分继续。</p>
+<p>情形 B：不含平方项（全是交叉项）。先做可逆替换“造”出平方项，例如 <code>x₁=y₁+y₂, x₂=y₁−y₂, x₃=y₃</code>。</p>
+<p>两法得到的标准形不同，但正负项个数（惯性指数）相同——这是惯性定理。</p>
+<div class="svgbox"><svg viewBox="0 0 680 150" xmlns="http://www.w3.org/2000/svg">
+<text x="16" y="22" fill="#d9b46a" font-size="14">图 5-2　正定性看等高线：闭环 vs 双曲线</text>
+<ellipse cx="160" cy="85" rx="75" ry="42" fill="none" stroke="#7ee2a8" stroke-width="2"/>
+<ellipse cx="160" cy="85" rx="45" ry="25" fill="none" stroke="#7ee2a8" stroke-width="1.5"/>
+<text x="95" y="145" fill="#7ee2a8" font-size="12">全闭环 → 正定</text>
+<path d="M380 40Q480 85 380 130M480 40Q380 85 480 130" fill="none" stroke="#ff8a8a" stroke-width="2"/>
+<text x="398" y="145" fill="#ff8a8a" font-size="12">双曲线 → 有正有负，不定</text>
+</svg></div>
+<h2 id="6-11-正定性的判定">6.11 正定性的判定（★★★）</h2>
+<p><code>f</code> 正定 ⇔ 对任意 <code>x≠0</code>，<code>xᵀAx&gt;0</code>（默认 <code>A</code> 为实对称矩阵）。</p>
+<p>五个等价条件：</p>
+<ol>
+<li><code>A</code> 的所有特征值都大于 0。</li>
+<li><code>A</code> 的各阶顺序主子式全都大于 0。</li>
+<li>正惯性指数 <code>p=n</code>。</li>
+<li><code>A</code> 与 <code>E</code> 合同（存在可逆 <code>C</code>，<code>CᵀAC=E</code>）。</li>
+<li>存在可逆 <code>P</code>，<code>A=PᵀP</code>。</li>
+</ol>
+<p>顺序主子式：从左上角开始，<code>1×1,2×2,…,n×n</code> 的行列式。</p>
+<p>例：<code>A=[[2,2,−2],[2,5,−4],[−2,−4,5]]</code>。<code>D₁=2&gt;0</code>，<code>D₂=6&gt;0</code>，<code>D₃=det(A)=10&gt;0</code>，故正定。</p>
+<p>负定：奇数阶顺序主子式为负，偶数阶为正。其他类型：半正定（特征值 ≥0）、不定（有正有负）。</p>
+<p>速判：若对角线有 <code>≤0</code> 的元素，或 <code>det(A)≤0</code>，一定不正定。</p>
+<h2 id="6-12-相似-合同-等价-三个概念的区别">6.12 相似、合同、等价：三个概念的区别（★★★）</h2>
+<table><thead><tr><th>关系</th><th>定义</th><th>保持什么</th></tr></thead><tbody>
+<tr><td>等价</td><td><code>B=PAQ</code>，<code>P,Q</code> 可逆</td><td>秩</td></tr>
+<tr><td>相似</td><td><code>B=P⁻¹AP</code></td><td>秩、特征值、行列式、迹</td></tr>
+<tr><td>合同</td><td><code>B=CᵀAC</code>，<code>C</code> 可逆</td><td>秩、正负惯性指数</td></tr>
+</tbody></table>
+<p>强弱关系：相似 ⇒ 等价，合同 ⇒ 等价；实对称时相似 ⇒ 合同，一般矩阵不成立。</p>
+<p>记忆：等价只保秩；相似是同一个变换换坐标系；合同是同一个二次型换变量。</p>
+<h2 id="6-13-本章易错清单">6.13 本章易错清单</h2>
+<table><thead><tr><th>#</th><th>错误</th><th>正解</th></tr></thead><tbody>
+<tr><td>1</td><td><code>det(λE−A)</code> 写成 <code>det(A−λE)</code></td><td>差 <code>(−1)ⁿ</code>，固定用 <code>λE−A</code></td></tr>
+<tr><td>2</td><td>二次型交叉项不除 2</td><td>必须除 2</td></tr>
+<tr><td>3</td><td>单根特征向量做施密特</td><td>不用，实对称不同特征值的向量天然正交</td></tr>
+<tr><td>4</td><td><code>P</code> 的列序与 <code>Λ</code> 不符</td><td>必须一一对应</td></tr>
+<tr><td>5</td><td>认为特征值相同就相似</td><td>还需可对角化 / Jordan 形</td></tr>
+<tr><td>6</td><td>用 <code>Aᵀ</code> 的特征向量当 <code>A</code> 的</td><td>一般不同</td></tr>
+<tr><td>7</td><td>正定判据用“任意主子式”</td><td>必须是顺序主子式</td></tr>
+<tr><td>8</td><td>忘记验算 <code>Σλ=tr(A)</code></td><td>必验</td></tr>
+<tr><td>9</td><td>正交矩阵忘记单位化</td><td><code>QᵀQ=E</code> 要验</td></tr>
+<tr><td>10</td><td>把 <code>‖β‖</code> 写成 <code>det(β)</code></td><td>模长不是行列式</td></tr>
+</tbody></table>
+<h1 id="第七部分-第六章-线性空间与线性变换">第七部分　第六章　线性空间与线性变换</h1>
+<p>同济第七版新增章节。期末考试通常只考概念题和简单计算，不考难题。但这一章是把前面所有东西“讲清楚为什么”的地方——补上它，相似、秩、解空间才连成一张网。</p>
+<h2 id="7-1-线性空间">7.1 线性空间</h2>
+<p>定义：非空集合 <code>V</code>，定义了加法与数乘，满足八条公理（加法四条 + 数乘四条）。</p>
+<p>判断是不是线性空间：</p>
+<ul>
+<li>若 <code>V</code> 是某个已知线性空间的子集，只需验<strong>非空/含零元、加法封闭、数乘封闭</strong>。</li>
+<li>若是从零开始定义的集合，必须验八条公理。原书“只需要验封闭”缺少这个限定，已补。</li>
+</ul>
+<p>常见例子：<code>ℝⁿ</code>、全部 <code>m×n</code> 矩阵、次数不超过 <code>n</code> 的多项式 <code>Pₙ[x]</code>、齐次方程组解集 <code>N(A)</code>。</p>
+<p>不是线性空间：非齐次方程组解集（不含零向量）、<code>{x | ‖x‖≤1}</code>（数乘不封闭）。</p>
+<div class="note ok">为什么齐次解集是线性空间：若 <code>Ax₁=0, Ax₂=0</code>，则 <code>A(x₁+x₂)=0</code>，<code>A(kx₁)=0</code>。零解也在里面。非齐次解集没有零解，所以不是。</div>
+<h2 id="7-2-基-维数-坐标">7.2 基、维数、坐标</h2>
+<p>基：线性无关且能张成整个空间的一组向量。</p>
+<p>维数：基所含向量个数，记 <code>dim V</code>。</p>
+<p>坐标：若 <code>α=x₁α₁+⋯+xₙαₙ</code>，则 <code>(x₁,…,xₙ)ᵀ</code> 是 <code>α</code> 在该基下的坐标。</p>
+<p>核心操作：</p>
+<ul>
+<li>求 <code>N(A)</code> 的基与维数 → 就是求基础解系，维数为 <code>n−r(A)</code>。</li>
+<li>求由若干向量生成的空间的基 → 拼成矩阵求极大无关组。</li>
+</ul>
+<div class="note ok">为什么 <code>dim N(A)=n−r(A)</code>：<code>r(A)</code> 是主元个数，也就是被约束住的自由度；<code>n</code> 个未知量减去被约束的 <code>r(A)</code> 个，剩下 <code>n−r(A)</code> 个自由变量。每个自由变量对应基础解系里的一个向量。</div>
+<h2 id="7-3-过渡矩阵与坐标变换">7.3 过渡矩阵与坐标变换（★★）</h2>
+<p>设两组基 <code>(α₁,…,αₙ)</code> 与 <code>(β₁,…,βₙ)</code>：</p>
+<p><code>(β₁,…,βₙ) = (α₁,…,αₙ)P</code></p>
+<p><code>P</code> 称为从旧基到新基的过渡矩阵。</p>
+<p>坐标变换：若向量 <code>ξ</code> 在两组基下坐标分别为 <code>x</code> 和 <code>y</code>，则</p>
+<p><code>x = Py ⇔ y = P⁻¹x</code></p>
+<div class="note warn">方向最容易记反：基变换用 <code>P</code>，坐标变换用 <code>P⁻¹</code>。基往哪走，坐标就往反方向走。</div>
+<p>求法：<code>P=(α₁,…,αₙ)⁻¹(β₁,…,βₙ)</code>。</p>
+<div class="note ok">为什么反着来：同一个箭头没动，是尺子变了。新基向量在旧基下用 <code>P</code> 描述，所以同一个箭头的旧坐标 = <code>P</code> × 新坐标。就像“米”换成“厘米”，数值反而变大 100 倍。</div>
+<h2 id="7-4-线性变换的矩阵表示">7.4 线性变换的矩阵表示</h2>
+<p>定义：<code>T:V→V</code> 满足 <code>T(α+β)=T(α)+T(β)</code>，<code>T(kα)=kT(α)</code>。</p>
+<p>在基 <code>(α₁,…,αₙ)</code> 下的矩阵 <code>A</code>：</p>
+<p><code>(T(α₁),…,T(αₙ)) = (α₁,…,αₙ)A</code></p>
+<p>求法：把每个基向量的像用原基表示，系数按列排。</p>
+<p>关键结论：同一个线性变换在两组基下的矩阵相似：<code>B=P⁻¹AP</code>。</p>
+<p>这就把第五部分的“相似”和第六部分的“换基”接上了——相似不是人为定义的关系，而是“同一个变换换了个坐标系”。</p>
+<h2 id="7-5-本章必背">7.5 本章必背</h2>
+<table><thead><tr><th>结论</th><th>内容</th></tr></thead><tbody>
+<tr><td><code>dim N(A)=n−r(A)</code></td><td>解空间维数</td></tr>
+<tr><td>相似</td><td>同一个变换在不同基下的矩阵</td></tr>
+<tr><td>过渡矩阵方向</td><td>基用 <code>P</code>，坐标用 <code>P⁻¹</code></td></tr>
+<tr><td>线性变换</td><td>保加法、保数乘，两条都要验</td></tr>
+</tbody></table>
+<h1 id="第八部分-证明题六大模板">第八部分　证明题六大模板</h1>
+<p>线代证明题套路感极强。先看结论长什么样，再决定用哪个模板。</p>
+<h2 id="模板一-证线性无关">模板一：证线性无关</h2>
+<p>结论形式：<code>α₁,…,αₛ</code> 线性无关。</p>
+<p>动作：设 <code>k₁α₁+⋯+kₛαₛ=0</code> → 用条件恒等变形 → 证所有 <code>kᵢ=0</code>。</p>
+<p>辅助手段：左乘矩阵、取内积、取行列式、反证。</p>
+<h2 id="模板二-证可逆">模板二：证可逆</h2>
+<table><thead><tr><th>给的条件</th><th>走哪条路</th></tr></thead><tbody>
+<tr><td>给了 <code>det(A)</code> 或能算</td><td>证 <code>det(A)≠0</code></td></tr>
+<tr><td>给了矩阵等式</td><td>凑出 <code>AB=E</code></td></tr>
+<tr><td>给了秩</td><td>证 <code>r(A)=n</code></td></tr>
+<tr><td>给了方程组</td><td>证 <code>Ax=0</code> 只有零解</td></tr>
+</tbody></table>
+<p>凑 <code>AB=E</code> 的标准操作：</p>
+<p><code>A²−A−2E=O ⇒ A(A−E)=2E ⇒ A·(A−E)/2=E ⇒ A⁻¹=(A−E)/2</code></p>
+<div class="note ok">不需要验 <code>BA=E</code>，一边就够。理由见 3.3：由 <code>AB=E</code> 可推出 <code>det(A)≠0</code>，从而 <code>A⁻¹</code> 存在且 <code>B=A⁻¹</code>。</div>
+<h2 id="模板三-证秩相等">模板三：证秩相等</h2>
+<p>夹逼法：<code>r(A)≤r(B)</code> 且 <code>r(B)≤r(A)</code> ⇒ <code>r(A)=r(B)</code>。</p>
+<p>常用工具：<code>r(AB)≤min{r(A),r(B)}</code>、<code>r(A+B)≤r(A)+r(B)</code>、<code>AB=O⇒r(A)+r(B)≤n</code>。</p>
+<p>另一条路：证同解。<code>Ax=0</code> 与 <code>Bx=0</code> 同解 ⇒ <code>r(A)=r(B)</code>。</p>
+<h2 id="模板四-证正定-已修正原书错误">模板四：证正定（已修正原书错误）</h2>
+<table><thead><tr><th>条件</th><th>方法</th></tr></thead><tbody>
+<tr><td>给了具体矩阵</td><td>顺序主子式</td></tr>
+<tr><td>给了特征值</td><td>特征值全正</td></tr>
+<tr><td>抽象矩阵</td><td>定义法：证 <code>xᵀAx&gt;0 (x≠0)</code></td></tr>
+<tr><td>给了 <code>A=BᵀB</code>，<code>B</code> 可逆</td><td><code>xᵀAx=xᵀBᵀBx=(Bx)ᵀ(Bx)=‖Bx‖²&gt;0</code></td></tr>
+</tbody></table>
+<div class="note warn">原书把最后一条写成 <code>det(Bx)²</code>，这是错的：<code>Bx</code> 是向量，不能取行列式。正确对象是向量长度的平方 <code>‖Bx‖²</code>。<code>B</code> 可逆且 <code>x≠0</code>，所以 <code>Bx≠0</code>，长度平方严格大于 0。</div>
+<h2 id="模板五-证相似-合同">模板五：证相似/合同</h2>
+<p>相似：找 <code>P</code>，或证两者都可对角化且特征值相同。</p>
+<p>合同：证正负惯性指数相同（<code>p,q</code> 相等）。</p>
+<h2 id="模板六-反例法">模板六：反例法</h2>
+<p>什么时候用：题目要求“判断是否成立”，或证明题思路断了。</p>
+<p>怎么举：用 <code>2×2</code>、<code>3×3</code> 的具体数字矩阵试。</p>
+<table><thead><tr><th>想推翻的命题</th><th>反例</th></tr></thead><tbody>
+<tr><td><code>AB=O ⇒ A=O 或 B=O</code></td><td><code>A=B=[[0,1],[0,0]]</code></td></tr>
+<tr><td><code>A²=O ⇒ A=O</code></td><td>同上</td></tr>
+<tr><td><code>AB=BA</code></td><td><code>diag(1,0)</code> 与 <code>[[0,1],[0,0]]</code></td></tr>
+<tr><td><code>A²=A ⇒ A=E 或 O</code></td><td><code>diag(1,0)</code></td></tr>
+<tr><td>特征值相同 ⇒ 相似</td><td><code>[[1,1],[0,1]]</code> 与 <code>E</code></td></tr>
+</tbody></table>
+<h1 id="第九部分-全课关系网">第九部分　全课关系网</h1>
+<div class="svgbox"><svg viewBox="0 0 680 190" xmlns="http://www.w3.org/2000/svg">
+<text x="16" y="22" fill="#d9b46a" font-size="14">图 9-1　四个基本子空间</text>
+<rect x="30" y="45" width="250" height="55" rx="8" fill="rgba(125,211,252,.08)" stroke="#7dd3fc"/><text x="45" y="70" fill="#7dd3fc" font-size="12">行空间 dim=r  ⟷  列空间 dim=r</text><text x="45" y="90" fill="#95a2b5" font-size="11">A 把行空间一一搬到列空间</text>
+<rect x="330" y="45" width="300" height="55" rx="8" fill="rgba(217,180,106,.08)" stroke="#d9b46a"/><text x="345" y="70" fill="#d9b46a" font-size="12">零空间 dim=n−r  ⟶  被压成 0</text><text x="345" y="90" fill="#95a2b5" font-size="11">左零空间 dim=m−r  ⟶  正交补</text>
+<path d="M155 105V135H340V105" stroke="#95a2b5" stroke-width="1.5" fill="none"/><text x="180" y="155" fill="#edf1f7" font-size="12">r + (n−r) = n：维数守恒</text>
+</svg></div>
+<div class="svgbox"><svg viewBox="0 0 680 165" xmlns="http://www.w3.org/2000/svg">
+<text x="16" y="22" fill="#d9b46a" font-size="14">图 9-2　全课关系网：从上往下是问题，从下往上是工具</text>
+<rect x="180" y="40" width="320" height="72" rx="10" fill="rgba(217,180,106,.10)" stroke="#d9b46a" stroke-width="1.5"/>
+<text x="205" y="63" fill="#f4e6c5" font-size="13">Ax=b 有解？唯一？</text>
+<text x="205" y="84" fill="#f4e6c5" font-size="13">⇔ det≠0 ⇔ r=n ⇔ 列无关 ⇔ 特征值非零</text>
+<text x="205" y="103" fill="#f4e6c5" font-size="13">⇔ A 可逆 ⇔ Ax=0 只有零解</text>
+<text x="40" y="65" fill="#7dd3fc" font-size="12">行列式</text><path d="M115 70H175" stroke="#7dd3fc" stroke-width="2"/>
+<text x="530" y="65" fill="#7dd3fc" font-size="12">秩</text><path d="M505 70H505" stroke="#7dd3fc" stroke-width="2"/>
+<text x="40" y="135" fill="#7ee2a8" font-size="12">初等变换</text><path d="M115 130H175" stroke="#7ee2a8" stroke-width="2"/>
+<text x="530" y="135" fill="#7ee2a8" font-size="12">特征值</text><path d="M505 130H505" stroke="#7ee2a8" stroke-width="2"/>
+</svg></div>
+<p>期末复习的正确方式：不要从第一章往后看，而是从中间那个方框开始——把“五等价”跑一遍，跑不通的就是要补的那一块。</p>
+<h1 id="第十部分-考前-72-小时清单">第十部分　考前 72 小时清单</h1>
+<h2 id="必须能默写的-12-条">必须能默写的 12 条</h2>
+<ol>
+<li><code>det(kA)=kⁿdet(A)</code>，<code>det(adj(A))=det(A)^{n−1}</code>。</li>
+<li><code>(AB)⁻¹=B⁻¹A⁻¹</code>，<code>(AB)ᵀ=BᵀAᵀ</code>。</li>
+<li><code>Aadj(A)=adj(A)A=det(A)E</code>。</li>
+<li><code>r(AB)≤min{r(A),r(B)}</code>，<code>r(AB)≥r(A)+r(B)−n</code>。</li>
+<li><code>AB=O ⇒ r(A)+r(B)≤n</code>。</li>
+<li>解的判定三行表。</li>
+<li>基础解系含 <code>n−r(A)</code> 个。</li>
+<li>二阶逆矩阵公式。</li>
+<li><code>Σλᵢ=tr(A)</code>，<code>Πλᵢ=det(A)</code>。</li>
+<li>可对角化 ⇔ 几何重数 = 代数重数。</li>
+<li>实对称必可正交对角化。</li>
+<li>正定 ⇔（对称矩阵）顺序主子式全正。</li>
+</ol>
+<h2 id="三道必须亲手算一遍的题">三道必须亲手算一遍的题</h2>
+<ol>
+<li>一个 3 阶数字矩阵求逆（用初等变换）。</li>
+<li>一个含参方程组的完整讨论。</li>
+<li>一个二次型的正交变换标准化 + 正定判定。</li>
+</ol>
+<div class="note warn">看懂 ≠ 会做。这三道题必须合上书从头写到尾，中途卡住就说明有洞。</div>
+<h2 id="时间分配建议-120-分钟卷">时间分配建议（120 分钟卷）</h2>
+<table><thead><tr><th>题型</th><th>建议时间</th></tr></thead><tbody>
+<tr><td>选择 + 填空</td><td>35–40 分钟</td></tr>
+<tr><td>计算题（行列式、矩阵、方程组）</td><td>40 分钟</td></tr>
+<tr><td>大题（特征值、二次型）</td><td>30 分钟</td></tr>
+<tr><td>检查</td><td>10 分钟</td></tr>
+</tbody></table>
+<p>检查顺序：先验算特征值（迹与行列式），再验 <code>AA⁻¹=E</code>，最后看有没有漏写“<code>k</code> 为任意常数”。</p>
+<p>最后一句：线代的分数不在难题上，在“流程有没有走完”上。二次型大题六步写全就是满分，少写一步扣一步。证明题不会做，把定义写上去也有分——步骤分占 70%。</p>
+<h1 id="第十一部分-选择题秒杀-五种武器">第十一部分　选择题秒杀：五种武器</h1>
+<p>适用：选择、填空。解答题不能这么干——没过程不给分。</p>
+<div class="note warn">原则：特殊值能证伪，不能证真。只能用来排除，不能用来确认。</div>
+<h2 id="11-1-特殊值代入法">11.1 特殊值代入法（★★★）</h2>
+<p>信号：题干全是抽象条件（“设 <code>A</code> 为 <code>n</code> 阶可逆矩阵”），问某命题是否恒成立。动作：取最小的具体矩阵代入，<code>2×2</code> 优先，其次 <code>3×3</code> 对角阵。</p>
+<table><thead><tr><th>想检验的命题</th><th>代入什么</th><th>结果</th></tr></thead><tbody>
+<tr><td>涉及可逆性</td><td><code>A=E</code></td><td>最“乖”的矩阵</td></tr>
+<tr><td>涉及秩</td><td><code>A=O</code> 或 <code>diag(1,0)</code></td><td>秩 0 / 秩 1</td></tr>
+<tr><td>涉及特征值</td><td><code>A=diag(1,2)</code></td><td>一眼看出</td></tr>
+<tr><td>涉及幂等</td><td><code>diag(1,0)</code></td><td>特征值 1,0</td></tr>
+<tr><td>涉及幂零</td><td><code>[[0,1],[0,0]]</code></td><td>非零但平方为零</td></tr>
+<tr><td>涉及不可交换</td><td><code>diag(1,0)</code> 与 <code>[[0,1],[0,0]]</code></td><td><code>AB≠BA</code></td></tr>
+</tbody></table>
+<p>例：判断“若 <code>A²=A</code>，则 <code>A</code> 可逆或 <code>A=O</code>”。取 <code>A=diag(1,0)</code>：<code>A²=A</code>，但 <code>A</code> 不可逆且 <code>A≠O</code>，命题假。</p>
+<h2 id="11-2-反例法">11.2 反例法（★★★）</h2>
+<p>信号：题目问“下列命题错误的是”或“不一定成立的是”。动作：对每个选项找一个反例。</p>
+<p>最省力的三个反例：</p>
+<ol>
+<li><code>A=B=[[0,1],[0,0]]</code>：<code>AB=O</code> 但 <code>A,B≠O</code>。</li>
+<li><code>A=[[1,1],[0,1]]</code> 与 <code>E</code>：特征值都是 1，但不相似。</li>
+<li><code>A=diag(1,0)</code>：幂等、不可逆、秩 1，一身兼多职。</li>
+</ol>
+<h2 id="11-3-等价链速推法">11.3 等价链速推法（★★★）</h2>
+<p><code>det(A)≠0 ⇔ A可逆 ⇔ r(A)=n ⇔ Ax=0只有零解 ⇔ 列向量线性无关 ⇔ 特征值全不为零</code></p>
+<p><code>线性相关 ⇔ r&lt;向量个数 ⇔ det=0 ⇔ Ax=0有非零解</code></p>
+<p>只要题目出现其中任意一句，立刻换成其余五句。</p>
+<h2 id="11-4-必要条件排除法">11.4 必要条件排除法（★★）</h2>
+<table><thead><tr><th>结论</th><th>必要条件</th></tr></thead><tbody>
+<tr><td><code>A</code> 可逆</td><td><code>det(A)≠0</code>，<code>r(A)=n</code></td></tr>
+<tr><td><code>A∼B</code></td><td>特征多项式、秩、迹、行列式相同</td></tr>
+<tr><td><code>A</code> 正定</td><td>对角元全正、<code>det(A)&gt;0</code></td></tr>
+<tr><td><code>A</code> 正交</td><td><code>det(A)=±1</code>，每行每列是单位向量</td></tr>
+</tbody></table>
+<h2 id="11-5-量纲-阶数估算法">11.5 量纲／阶数估算法（★★）</h2>
+<p><code>(m×n)(n×p)</code> 必须是 <code>m×p</code>；矩阵相加必须同型；<code>det</code> 只能对方阵取。这一步能排除约 30% 的干扰项，且几乎不花时间。</p>
+<h1 id="第十二部分-进阶大招-期末超纲-竞赛与考研常用">第十二部分　进阶大招（期末超纲，竞赛与考研常用）</h1>
+<p>这一部分期末不考，但它是“从背公式”到“看懂结构”的分水岭。每条都标了难度：★ 能看懂，★★ 能推，★★★ 能默写。</p>
+<h2 id="12-1-分块矩阵打洞法">12.1 分块矩阵打洞法（★★★）</h2>
+<p>核心操作：用可逆子块把另一个子块消成零。以下假设左上块 <code>A</code> 可逆：</p>
+<p><code>[[E,O],[−CA⁻¹,E]][[A,B],[C,D]] = [[A,B],[O,D−CA⁻¹B]]</code></p>
+<p>这一招一次解决三件事：</p>
+<ol>
+<li>行列式：<code>det([[A,B],[C,D]]) = det(A)·det(D−CA⁻¹B)</code>。</li>
+<li>秩：当 <code>A</code> 可逆时，<code>r([[A,B],[C,D]])=r(A)+r(D−CA⁻¹B)</code>。</li>
+<li>求逆：右块就是分块逆公式的来源。</li>
+</ol>
+<p>关键量 <code>S=D−CA⁻¹B</code> 叫 <strong>Schur 补</strong>。它表示“消掉前一半变量后，后一半变量身上剩下的等效作用”。</p>
+<p>Sylvester 行列式恒等式（原书表述有误，已改为标准形式）：若 <code>A,D</code> 都可逆，则</p>
+<p><code>det(A)·det(D−CA⁻¹B) = det(D)·det(A−BD⁻¹C)</code></p>
+<div class="note warn">原书写成“当 <code>A,D</code> 可交换时，<code>det(AD−BC)</code> 可拆”，条件与结论都不严谨。正确的恒等式要求 <code>A,D</code> 可逆，如上式。</div>
+<div class="note ok">为什么打洞能证秩不等式：左乘的块矩阵 <code>[[E,O],[−CA⁻¹,E]]</code> 可逆，所以秩不变。打洞后矩阵变成块上三角，秩至少是两块秩之和；再配合另一个方向的消元即可夹逼出 Frobenius 不等式。</div>
+<h2 id="12-2-秩-1-扰动-sherman-morrison-woodbury">12.2 秩 1 扰动：Sherman-Morrison-Woodbury（★★★）</h2>
+<p>结构：<code>A+uvᵀ</code>，其中 <code>u,v</code> 是列向量，扰动只改变一个方向。</p>
+<p>行列式引理（要求 <code>A</code> 可逆）：</p>
+<p><code>det(A+uvᵀ) = det(A)·(1+vᵀA⁻¹u)</code></p>
+<p>求逆公式（要求 <code>A</code> 可逆，且 <code>1+vᵀA⁻¹u≠0</code>）：</p>
+<p><code>(A+uvᵀ)⁻¹ = A⁻¹ − [A⁻¹uvᵀA⁻¹]/[1+vᵀA⁻¹u]</code></p>
+<div class="note ok">几何解释：秩 1 扰动只在 <code>u</code> 这个方向上动手，其余方向保持原样。行列式只被这个方向的伸缩改变，所以能提出 <code>det(A)</code> 再乘一个一维修正因子。</div>
+<p>秩 1 矩阵全套结论（<code>A=αβᵀ</code>，<code>k=βᵀα</code>）：</p>
+<table><thead><tr><th>量</th><th>结果</th></tr></thead><tbody>
+<tr><td><code>r(A)</code></td><td>1（当 <code>α,β≠0</code>）</td></tr>
+<tr><td><code>tr(A)</code></td><td><code>k</code></td></tr>
+<tr><td><code>Aⁿ</code></td><td><code>k^{n−1}A</code></td></tr>
+<tr><td>特征值</td><td><code>k</code> 和 <code>n−1</code> 个 0</td></tr>
+<tr><td><code>det(A)</code></td><td>0（<code>n≥2</code>）</td></tr>
+<tr><td>可对角化</td><td>仅当 <code>k≠0</code></td></tr>
+</tbody></table>
+<p>“加对角线”技巧：若 <code>A=αβᵀ</code>, <code>k=βᵀα</code>，且标量 <code>t≠0</code>，</p>
+<p><code>det(A+tE) = tⁿ(1 + (βᵀα)/t) = t^{n−1}(t+βᵀα)</code></p>
+<p>若 <code>t=0</code> 且 <code>n≥2</code>，则 <code>det(A)=0</code>。</p>
+<div class="note warn">原书这里把 <code>(βᵀα)/t</code> 的分数线写丢了，已恢复。</div>
+<h2 id="12-3-循环矩阵与单位根">12.3 循环矩阵与单位根（★★）</h2>
+<p>识别信号：每行是上一行循环右移。不要硬算，直接用单位根。</p>
+<p>若 <code>ω=e^{2πi/n}</code>，则特征值</p>
+<p><code>λⱼ=Σ_{k=0}^{n−1} aₖω^{jk}, j=0,1,…,n−1</code></p>
+<p><code>det(C)=Πⱼλⱼ</code></p>
+<p>简单应用：全 1 矩阵秩为 1，<code>det=0</code>（<code>n≥2</code>）。</p>
+<h2 id="12-4-三对角与递推的完整解法">12.4 三对角与递推的完整解法（★★）</h2>
+<p><code>Dₙ=aDₙ₋₁−bcDₙ₋₂</code>，特征方程 <code>λ²−aλ+bc=0</code>。</p>
+<ul>
+<li>两根不同：<code>Dₙ=(λ₁^{n+1}−λ₂^{n+1})/(λ₁−λ₂)</code>。</li>
+<li>重根 <code>λ</code>：<code>Dₙ=(n+1)λⁿ</code>。</li>
+<li>特例 <code>a=2,b=c=−1</code>：重根 <code>λ=1</code>，<code>Dₙ=n+1</code>。</li>
+</ul>
+<p>算出通项后，代 <code>n=1,2</code> 检验。</p>
+<h2 id="12-5-特征值估计-gershgorin-圆盘">12.5 特征值估计：Gershgorin 圆盘（★★）</h2>
+<p>结论：矩阵 <code>A</code> 的每个特征值都落在某个圆盘内：</p>
+<p><code>|z−aᵢᵢ| ≤ Σ_{j≠i}|aᵢⱼ|</code></p>
+<p>用途：不求特征值就能判断特征值是否都为正，是正定性的快速筛查。</p>
+<p>例：<code>A=[[4,1,0],[1,4,1],[0,1,4]]</code>。三个圆盘都是 <code>|z−4|≤1</code>，即 <code>z∈[3,5]</code>（原书写成 <code>[3,5)</code>，右端点应为闭区间）。全部落在正半轴，配合 <code>A</code> 对称可断定正定。</p>
+<p>局限：只能给范围，不能给精确值；选择题够用，大题不够。</p>
+<h2 id="12-6-cayley-hamilton-定理">12.6 Cayley-Hamilton 定理（★★★）</h2>
+<p>若 <code>f(λ)=det(λE−A)</code>，则 <code>f(A)=O</code>。用途：把高次幂降到 <code>n−1</code> 次以内。</p>
+<p>例：<code>A=[[3,1],[1,3]]</code>，特征多项式 <code>λ²−6λ+8</code>，所以 <code>A²=6A−8E</code>。求 <code>A⁵</code> 时反复用这个关系降次即可，不必硬乘。</p>
+<div class="note ok">为什么成立：特征多项式来自 <code>det(λE−A)</code>，展开后是 <code>A</code> 的多项式关系；它反映的是矩阵自身的结构约束，不是外部条件。</div>
+<h2 id="12-7-特殊矩阵的完整档案">12.7 特殊矩阵的完整档案（★★★）</h2>
+<table><thead><tr><th>类型</th><th>定义</th><th>特征值</th><th>秩</th><th>其他</th></tr></thead><tbody>
+<tr><td>幂等</td><td><code>A²=A</code></td><td>0 或 1</td><td><code>r=tr(A)</code></td><td>必可对角化</td></tr>
+<tr><td>对合</td><td><code>A²=E</code></td><td><code>±1</code></td><td>—</td><td>必可对角化</td></tr>
+<tr><td>幂零</td><td><code>Aᵐ=O</code></td><td>全 0</td><td><code>&lt;n</code></td><td>只有 <code>O</code> 可对角化</td></tr>
+<tr><td>正交</td><td><code>AᵀA=E</code></td><td>模长全为 1</td><td><code>n</code></td><td><code>det=±1</code></td></tr>
+<tr><td>对称</td><td><code>Aᵀ=A</code></td><td>全实</td><td>—</td><td>必可正交对角化</td></tr>
+<tr><td>反对称</td><td><code>Aᵀ=−A</code></td><td>纯虚或 0</td><td>奇数阶必不满秩</td><td>奇数阶 <code>det=0</code></td></tr>
+<tr><td>正定</td><td><code>xᵀAx&gt;0</code></td><td>全正</td><td><code>n</code></td><td>顺序主子式全正</td></tr>
+</tbody></table>
+<p>幂等矩阵三条等价：<code>A²=A ⇔ r(A)+r(A−E)=n ⇔ A 可对角化且特征值只有 0,1</code>。</p>
+<p>证明思路：<code>A(A−E)=O</code>，用零积秩不等式得 <code>r(A)+r(A−E)≤n</code>；又 <code>A−(A−E)=E</code>，用和的秩不等式得 <code>n≤r(A)+r(A−E)</code>；夹逼即等号。</p>
+<h2 id="12-8-矩阵方程-ax-xb-c">12.8 矩阵方程 AX−XB=C（★★）</h2>
+<p>结论：<code>AX−XB=C</code> 有唯一解 ⇔ <code>A</code> 与 <code>B</code> 没有公共特征值。</p>
+<p>识别信号：题目问“是否存在唯一解”或“证明某矩阵可逆”。</p>
+<h2 id="12-9-迹的四个用法">12.9 迹的四个用法（★★★）</h2>
+<p><code>tr(AB)=tr(BA)</code>；<code>tr(A)=Σλᵢ</code>，<code>tr(Aᵏ)=Σλᵢᵏ</code>。</p>
+<ol>
+<li>交换顺序：<code>tr(ABC)=tr(CAB)=tr(BCA)</code>，只能循环移位，不能任意换。</li>
+<li>求特征值之和：给特征多项式但不全时，用迹反推。</li>
+<li>证 <code>AB−BA=E</code> 不成立：<code>tr(AB−BA)=0</code>，但 <code>tr(E)=n≠0</code>。</li>
+<li>秩 1 矩阵的迹 = <code>βᵀα</code>，配合 <code>Aⁿ</code> 公式用。</li>
+</ol>
+<h2 id="12-10-行列式求导与-jacobi-公式">12.10 行列式求导与 Jacobi 公式（★）</h2>
+<p>若 <code>A(t)</code> 可逆，则</p>
+<p><code>d/dt det(A(t)) = det(A(t))·tr(A(t)⁻¹ A'(t))</code></p>
+<p>用途：含参数行列式的变化率、特征值灵敏度分析。期末不考，但物理和工程里常见。</p>
+<div class="note warn">原书未写 <code>A(t)</code> 可逆这一前提；没有它，<code>A(t)⁻¹</code> 不存在。</div>
+<h2 id="12-11-最小多项式">12.11 最小多项式（★）</h2>
+<p>定义：使 <code>f(A)=O</code> 的次数最低的首一多项式。</p>
+<ul>
+<li><code>A</code> 可对角化 ⇔ 最小多项式无重根。</li>
+<li>最小多项式整除特征多项式，两者根相同（重数可能不同）。</li>
+</ul>
+<p>用途：判断“特征值有重根时到底能不能对角化”。</p>
+<h1 id="第十三部分-竞赛专题-全国大学生数学竞赛">第十三部分　竞赛专题：全国大学生数学竞赛</h1>
+<h2 id="13-1-先看清楚这场考试">13.1 先看清楚这场考试</h2>
+<p>初赛以高等数学为主，多数年份不考线代；决赛高数 + 线代，线代约占 20%。线代考纲覆盖六块：行列式、矩阵、向量、线性方程组、特征值与相似、二次型。线性空间与线性变换是数学类内容，非数学类不考。</p>
+<h2 id="13-2-竞赛和期末的差别">13.2 竞赛和期末的差别</h2>
+<table><thead><tr><th>维度</th><th>期末</th><th>竞赛</th></tr></thead><tbody>
+<tr><td>计算量</td><td>大，但题型固定</td><td>小，但要求巧</td></tr>
+<tr><td>证明题</td><td>少，模板化</td><td>多，需要构造</td></tr>
+<tr><td>评分</td><td>步骤分占 70%</td><td>结果和关键步骤</td></tr>
+<tr><td>时间</td><td>充裕</td><td>紧张</td></tr>
+</tbody></table>
+<p>期末靠流程熟练，竞赛靠结构洞察。同一个知识点，期末问“算出来”，竞赛问“为什么能这样算”。</p>
+<h2 id="13-3-竞赛五类核心题型">13.3 竞赛五类核心题型</h2>
+<h3 id="类型一-抽象行列式与矩阵等式">类型一：抽象行列式与矩阵等式</h3>
+<p>三板斧：两边取行列式；左乘右乘凑 <code>E</code>；取迹。</p>
+<p>经典题：<code>AB=A+B</code>，证 <code>AB=BA</code>。</p>
+<p><code>AB−A−B+E=E ⇒ (A−E)(B−E)=E</code></p>
+<p>所以 <code>A−E</code> 与 <code>B−E</code> 互为逆，逆可交换，故 <code>(B−E)(A−E)=E</code>，展开即得 <code>AB=BA</code>。∎</p>
+<h3 id="类型二-秩的等式与不等式">类型二：秩的等式与不等式</h3>
+<p>工具箱：夹逼、打洞、构造分块、同解、<code>AB=O⇒r(A)+r(B)≤n</code>。</p>
+<p>经典题：<code>A²=E</code>，证 <code>r(A+E)+r(A−E)=n</code>。</p>
+<p><code>(A+E)(A−E)=O ⇒ r(A+E)+r(A−E)≤n</code>；</p>
+<p><code>(A+E)−(A−E)=2E ⇒ n≤r(A+E)+r(A−E)</code>；夹逼得等号。∎</p>
+<h3 id="类型三-特征值与迹的联动">类型三：特征值与迹的联动</h3>
+<p><code>Σλᵢ=tr(A)</code>，<code>Σ_{i&lt;j}λᵢλⱼ=(tr(A)²−tr(A²))/2</code>（Newton 恒等式）。</p>
+<p>经典题：证不存在 <code>A,B</code> 使 <code>AB−BA=E</code>：取迹得 <code>0=n</code>，矛盾。</p>
+<h3 id="类型四-正定与惯性的抽象论证">类型四：正定与惯性的抽象论证</h3>
+<p>三种手段：定义法、合同法、Schur 补。</p>
+<p>经典结论：<code>A</code> 正定，则 <code>A⁻¹</code>、<code>adj(A)</code>、<code>Aᵏ</code>、<code>CᵀAC</code>（<code>C</code> 可逆）都正定。</p>
+<div class="note warn">反过来的坑：<code>A,B</code> 正定推不出 <code>AB</code> 正定，因为 <code>AB</code> 不一定对称。</div>
+<h3 id="类型五-构造反例">类型五：构造反例</h3>
+<table><thead><tr><th>命题</th><th>反例</th></tr></thead><tbody>
+<tr><td><code>AB=BA</code> 恒成立</td><td>两个不同的幂零矩阵</td></tr>
+<tr><td><code>A,B</code> 正定 ⇒ <code>AB</code> 正定</td><td><code>A=[[2,0],[0,1]]</code>，<code>B=[[1,1],[1,2]]</code>，<code>AB</code> 不对称</td></tr>
+<tr><td>特征值相同 ⇒ 相似</td><td><code>E</code> 与 <code>[[1,1],[0,1]]</code></td></tr>
+<tr><td>可对角化 ⇒ 实对称</td><td><code>[[1,1],[0,2]]</code></td></tr>
+<tr><td><code>A²=O ⇒ A=O</code></td><td><code>[[0,1],[0,0]]</code></td></tr>
+<tr><td><code>r(A+B)=r(A)+r(B)</code></td><td>取 <code>B=−A</code></td></tr>
+</tbody></table>
+<h2 id="13-4-竞赛三条通用策略">13.4 竞赛三条通用策略</h2>
+<ol>
+<li>先看结论形式，再选工具：要证行列式为 0 就找压扁；要证可逆就凑 <code>E</code>；要证秩相等就夹逼；要证正定就定义或合同。</li>
+<li>不会做就降维：先在 <code>n=2</code> 上试。</li>
+<li>分块是万能钥匙：秩、行列式、逆、特征值都能拆。</li>
+</ol>
+<h1 id="第十四部分-补充资源清单-第二轮检索">第十四部分　补充资源清单（第二轮检索）</h1>
+<h2 id="14-1-github-进阶仓库">14.1 GitHub 进阶仓库</h2>
+<table><thead><tr><th>仓库</th><th>内容</th><th>适合</th></tr></thead><tbody>
+<tr><td>qkl12041016s/math-review-notes</td><td>三册中文 LaTeX 讲义，线代 140 页，含考研与竞赛复习册</td><td>最推荐，竞赛向</td></tr>
+<tr><td>Yoget/Tongji-University-Advanced-Mathematics</td><td>同济高数第七版 + 线代 + 浙大概率</td><td>找教材配套</td></tr>
+<tr><td>TapXWorld/ChinaTextbook</td><td>中国教材大仓库，含同济线代第五版 + 习题全解</td><td>找原书</td></tr>
+<tr><td>NPCRay/Linear-Algebra-Left-Undone</td><td>《线性代数：未竟之美》，浙大图灵班讲义</td><td>想看“为什么”</td></tr>
+<tr><td>Chen-Jialin/Advanced-Linear-Algebra-Notes</td><td>中科大高等线性代数笔记</td><td>数学系难度</td></tr>
+<tr><td>SoochowXiong/MathWarehouse</td><td>苏大数学系作业与考试资料</td><td>高等代数真题</td></tr>
+</tbody></table>
+<p><code>math-review-notes</code> 那套讲义和本教材体系最接近，是这份文档最好的“第二意见”。</p>
+<h2 id="14-2-竞赛教材-纸质">14.2 竞赛教材（纸质）</h2>
+<ul>
+<li>《全国大学生数学竞赛复习全书（含线性代数部分）》尹逊波、靳水林、郭玉坤，竞赛官方向。</li>
+<li>《线性代数精题精讲精练》陈启浩，面向非数学类竞赛。</li>
+<li>《高等代数典型问题与方法》樊启斌，数学系难度，方法最全。</li>
+</ul>
+<h2 id="14-3-视频补充">14.3 视频补充</h2>
+<p>宋浩 1.4 节讲加边法、对称/反对称行列式很细；李永乐强化班讲秩不等式与抽象矩阵；3Blue1Brown 第 6–10 集补几何直觉；MIT 18.06 第 18–21 讲提供另一种讲法。</p>
+<div class="note warn">竞赛资源不要现在就看。先把第十部分那 12 条默写熟、三道题算熟，再碰第十二部分。文档顺序就是学习顺序：一至十是主干，十一到十四是加餐。</div>
+<h1 id="附录-a-修改记录-完整">附录 A　修改记录（完整）</h1>
+<h2 id="a-1-用户已指出并已在本版确认修复的-9-处">A.1 用户已指出并已在本版确认修复的 9 处</h2>
+<table><thead><tr><th>#</th><th>位置</th><th>原问题</th><th>本版处理</th></tr></thead><tbody>
+<tr><td>1</td><td>5.6 结论②</td><td>“部分组无关 ⇒ 整组无关”写反</td><td>改为“整组无关 ⇒ 部分组无关；部分组相关 ⇒ 整组相关”</td></tr>
+<tr><td>2</td><td>6.1 读法</td><td>“方向没变”对 <code>λ&lt;0</code> 不成立</td><td>改为“仍共线，可能反向”，并补 <code>λ&lt;0</code> 说明</td></tr>
+<tr><td>3</td><td>6.8 施密特</td><td>单位化分母误写成 <code>det(βᵢ)</code></td><td>改为模长 <code>‖βᵢ‖</code></td></tr>
+<tr><td>4</td><td>2.2 辅助性质表</td><td>编号跳号、列宽被压缩</td><td>重排编号 1/2/3 并加宽列</td></tr>
+<tr><td>5</td><td>全书</td><td>“列向量”首次出现未定义</td><td>新增第零部分，含定义与几何解释</td></tr>
+<tr><td>6</td><td>方法十一</td><td>“强行写成 <code>A(E+kA⁻¹)</code>”缺前提</td><td>明写 <code>A</code> 可逆，并给不可逆时的替代路径</td></tr>
+<tr><td>7</td><td>分块求逆、打洞法、S-M</td><td>使用 <code>A⁻¹</code> 未注明可逆</td><td>全部补上可逆/分母非零前提</td></tr>
+<tr><td>8</td><td>图 2-1</td><td>网格线画成放射射线</td><td>重画为平行等距网格的线性变换</td></tr>
+<tr><td>9</td><td>两处 ASCII 流程图</td><td>进入 Word/PDF 会错位</td><td>全部改为内联 SVG 矢量图</td></tr>
+</tbody></table>
+<h2 id="a-2-系统复查新发现的-10-处">A.2 系统复查新发现的 10 处</h2>
+<table><thead><tr><th>#</th><th>位置</th><th>原问题</th><th>本版处理</th></tr></thead><tbody>
+<tr><td>10</td><td>第 1 页主线</td><td>“第六节会给出关系网”引用错误</td><td>改为“第九部分”</td></tr>
+<tr><td>11</td><td>第零部分</td><td>0.6 出现在 0.5 之前</td><td>重排为 0.5 符号对照、0.6 术语索引</td></tr>
+<tr><td>12</td><td>2.3 方法八</td><td>三对角特征方程写成 <code>λ²−aλ−bc=0</code></td><td>改为 <code>λ²−aλ+bc=0</code></td></tr>
+<tr><td>13</td><td>4.6 含参例题</td><td>第三行系数写错，导致 <code>λ=4</code> 结论错误</td><td>改为 <code>x₁+4x₂+7x₃=λ</code>，重做讨论</td></tr>
+<tr><td>14</td><td>4.7 基础解系例题</td><td>给出的向量不满足原方程组</td><td>重算为 <code>ξ₁=(3,1,4,0)ᵀ, ξ₂=(−2,0,−3,1)ᵀ</code></td></tr>
+<tr><td>15</td><td>5.3 证明例题</td><td>缺 <code>α₁≠0</code> 前提，命题不成立</td><td>补前提并给出反例说明</td></tr>
+<tr><td>16</td><td>6.4 特征值表</td><td><code>A⁻¹</code>、<code>adj(A)</code> 未写 <code>λ≠0</code></td><td>补“A 可逆，故 λ≠0”</td></tr>
+<tr><td>17</td><td>6.5 相似判定</td><td>把可对角化情形的充分条件写成一般判定</td><td>区分必要条件、可对角化充分条件、Jordan 一般充要条件</td></tr>
+<tr><td>18</td><td>8 模板四</td><td>把 <code>‖Bx‖²</code> 写成 <code>det(Bx)²</code></td><td>改为向量长度平方，并说明行列式对象错误</td></tr>
+<tr><td>19</td><td>12.1 / 12.5 / 12.10</td><td>Sylvester 恒等式表述错误；Gershgorin 区间写成 <code>[3,5)</code>；Jacobi 公式缺可逆前提</td><td>分别改为标准恒等式、<code>[3,5]</code>、补 <code>A(t)</code> 可逆</td></tr>
+</tbody></table>
+<div class="note ok">合计修正 19 处。原书 PDF 保留为备份，本修订版作为书架默认打开的版本。</div>
+<h1 id="附录-b-19-个高频问题索引">附录 B　19 个高频问题索引</h1>
+<table><thead><tr><th>#</th><th>问题</th><th>本版位置</th></tr></thead><tbody>
+<tr><td>1</td><td>列向量是什么</td><td>0.1</td></tr>
+<tr><td>2</td><td>三条辅助性质几何意义</td><td>2.2</td></tr>
+<tr><td>3</td><td>抽象行列式方法十一</td><td>2.3 方法十一</td></tr>
+<tr><td>4</td><td>“强行”是什么意思</td><td>2.3 方法十一</td></tr>
+<tr><td>5</td><td>det/adj/Aᵀ/A⁻¹/Aᵏ</td><td>0.5</td></tr>
+<tr><td>6</td><td>r(A)/tr(A)/Aᵏ</td><td>0.5、0.4</td></tr>
+<tr><td>7</td><td>伴随矩阵 A*</td><td>2.3 方法十一、3.4</td></tr>
+<tr><td>8</td><td>分块求逆</td><td>3.3 方法四</td></tr>
+<tr><td>9</td><td>Aⁿ 的 0 次幂与负次幂</td><td>0.5</td></tr>
+<tr><td>10</td><td>为什么是 3 个平面</td><td>4.5</td></tr>
+<tr><td>11</td><td>最高阶非零子式</td><td>4.2</td></tr>
+<tr><td>12</td><td>克拉默法则</td><td>4.9</td></tr>
+<tr><td>13</td><td><code>m=n</code> 时能否用克拉默</td><td>4.9</td></tr>
+<tr><td>14</td><td>极大无关组</td><td>5.4</td></tr>
+<tr><td>15</td><td>5.2 的 det=0</td><td>5.2</td></tr>
+<tr><td>16</td><td>5.6 结论②</td><td>5.6</td></tr>
+<tr><td>17</td><td>α、β 与秩 1 矩阵</td><td>3.5、12.2</td></tr>
+<tr><td>18</td><td>可对角化</td><td>6.6</td></tr>
+<tr><td>19</td><td>“方向没变”是否有问题</td><td>6.1</td></tr>
+</tbody></table>
+<div class="foot">线性代数技巧方法全集 · 修订版 · 修改记录见附录 A。</div>
+</main></div>
+<script>
+addEventListener('scroll',function(){var h=document.documentElement.scrollHeight-innerHeight;document.getElementById('pg').style.width=(h>0?scrollY/h*100:0)+'%'});
+</script></body></html>
