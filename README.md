@@ -17,7 +17,7 @@
 | 05 | 《读者》2025 言论汇编 | HTML 汇编 · 暗色主题 | [阅读](./shelf_files/读者2025年言论汇编.html) |
 | 06 | 《读者》2024 言论汇编 | HTML 汇编 · 暗色主题 | [阅读](./shelf_files/读者2024年言论汇编(1).html) |
 | 07 | 高等数学方法与技巧全书 | PDF · 暗色阅读器 | [阅读](./shelf_files/pdf_dark_viewer.html?f=%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E6%96%B9%E6%B3%95%E4%B8%8E%E6%8A%80%E5%B7%A7%E5%85%A8%E4%B9%A6.pdf&t=%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E6%96%B9%E6%B3%95%E4%B8%8E%E6%8A%80%E5%B7%A7%E5%85%A8%E4%B9%A6) |
-| 08 | 线性代数技巧方法全集 | PDF · 54 页 · 暗色阅读器 | [阅读](./shelf_files/pdf_dark_viewer.html?f=%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E6%8A%80%E5%B7%A7%E6%96%B9%E6%B3%95%E5%85%A8%E9%9B%86.pdf&t=%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E6%8A%80%E5%B7%A7%E6%96%B9%E6%B3%95%E5%85%A8%E9%9B%86) |
+| 08 | 线性代数技巧方法全集（修订版） | 系统校订 HTML · 19 处修正 / 19 个详解问答 | [阅读](./shelf_files/线性代数技巧方法全集_修订版.html) |
 | 09 | GitHub / VSCode 快速上手资源清单 | 资料库在线文档 | [访问](https://www.workbuddy.cn/space/d/ei2Jcb2RnqnWFM5DUi3BhK) |
 
 ## Shelf data
@@ -37,7 +37,7 @@ README.md                          仓库主页
 书架.html                           书架入口
 shelf.json                          书架清单备份
 从一到无穷大_翻页阅读器.html         离线翻页书
-shelf_files/                        书架内其余 4 本 HTML + 2 本 PDF 的阅读器
+shelf_files/                        5 本 HTML（含线代系统校订版）+ 2 本 PDF + 暗色阅读器
 images/cov001_1.jpg                 封面图
 ```
 
