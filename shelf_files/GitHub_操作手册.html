@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitHub 操作手册 · 适配本机环境版</title>
+<style>
+  :root{
+    --main:#1f6feb; --bg:#ffffff; --panel:#f6f8fa; --line:#d0d7de; --text:#1f2328;
+    --muted:#59636e; --warn:#9a6700; --warnbg:#fff8c5; --warntext:#3d2e00;
+    --tipbg:#ddf4ff; --okbg:#dafbe1; --okline:#1a7f37; --codebg:#161b22; --codefg:#e6edf3;
+    --shadow:0 1px 3px rgba(27,31,36,.08); --svg-panel:#ffffff; --svg-soft:#eaeef2; --svg-line:#d0d7de;
+  }
+  html[data-theme="dark"]{
+    --main:#58a6ff; --bg:#0d1117; --panel:#161b22; --line:#30363d; --text:#e6edf3;
+    --muted:#8b949e; --warn:#d29922; --warnbg:#3b2e00; --warntext:#f0d98a;
+    --tipbg:#0c2d6b; --okbg:#0f3d1f; --okline:#3fb950; --codebg:#010409; --codefg:#e6edf3;
+    --shadow:0 1px 3px rgba(0,0,0,.5); --svg-panel:#161b22; --svg-soft:#21262d; --svg-line:#30363d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.78;font-size:16px}
+  a{color:var(--main)}
+  .progress-top{position:fixed;top:0;left:0;height:3px;width:0;background:var(--main);z-index:99;transition:width .1s}
+  .layout{display:flex;min-height:100vh}
+  aside{width:284px;flex-shrink:0;background:var(--panel);border-right:1px solid var(--line);padding:18px 16px 28px;position:sticky;top:0;height:100vh;overflow-y:auto}
+  aside h1{font-size:18px;margin:0 0 4px}
+  .badge{display:inline-block;font-size:11px;padding:1px 8px;border:1px solid var(--line);border-radius:20px;color:var(--muted);background:var(--bg)}
+  .side-tools{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);cursor:pointer;text-decoration:none;line-height:1.5}
+  .btn:hover{border-color:var(--main);color:var(--main)}
+  .btn-primary{background:var(--main);color:#fff;border-color:var(--main)}
+  .btn-primary:hover{color:#fff;opacity:.9}
+  #search{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;font-size:14px;background:var(--bg);color:var(--text)}
+  .search-meta{font-size:12px;color:var(--muted);margin:6px 2px 10px;min-height:18px}
+  .search-meta button{border:none;background:none;color:var(--main);cursor:pointer;font-size:12px;padding:0}
+  .prog-wrap{margin:4px 0 14px;font-size:12px;color:var(--muted)}
+  .prog-bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:5px}
+  .prog-bar i{display:block;height:100%;width:0;background:var(--okline);transition:width .25s}
+  nav a{display:block;padding:5px 8px;color:var(--text);text-decoration:none;border-radius:6px;font-size:13.5px}
+  nav a:hover{background:var(--svg-soft)}
+  nav a.done{color:var(--muted)}
+  nav a.done::before{content:"✓";color:var(--okline);margin-right:6px;font-weight:700}
+  nav a.match{box-shadow:inset 3px 0 0 var(--main)}
+  .side-sep{height:1px;background:var(--line);margin:14px 0}
+  .side-note{font-size:11.5px;color:var(--muted);line-height:1.6}
+  main{flex:1;max-width:920px;padding:30px 44px 100px;min-width:0}
+  h1.page{font-size:29px;margin:0 0 6px;line-height:1.3}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+  h2{font-size:23px;border-bottom:2px solid var(--line);padding-bottom:7px;margin-top:46px;display:flex;align-items:baseline;justify-content:space-between;gap:12px;scroll-margin-top:14px}
+  h3{font-size:18px;margin-top:26px}
+  section.chapter{scroll-margin-top:14px}
+  .done-toggle{font-size:12px;font-weight:400;color:var(--muted);white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+  .done-toggle input{accent-color:var(--okline);cursor:pointer}
+  .goal{background:var(--tipbg);border-left:4px solid var(--main);padding:10px 14px;border-radius:6px;margin:12px 0}
+  .warn{background:var(--warnbg);border-left:4px solid var(--warn);padding:10px 14px;border-radius:6px;color:var(--warntext);margin:12px 0}
+  .ok{background:var(--okbg);border-left:4px solid var(--okline);padding:10px 14px;border-radius:6px;margin:12px 0}
+  .envcard,.routebox{border:1px solid var(--line);border-radius:10px;padding:4px 18px 14px;margin:18px 0;background:var(--panel)}
+  .envcard h2,.routebox h2{border:none;margin:16px 0 8px;font-size:19px}
+  .routebox ol{margin:8px 0 4px;padding-left:22px}
+  .routebox li{margin:5px 0}
+  .now{font-size:11px;background:var(--warnbg);color:var(--warntext);padding:1px 7px;border-radius:10px;margin-left:6px}
+  .shot{border:1px solid var(--line);background:var(--bg);border-radius:10px;margin:18px 0;padding:0;overflow:hidden;box-shadow:var(--shadow)}
+  .shot-cap{font-size:12.5px;color:var(--muted);background:var(--panel);padding:7px 12px;border-bottom:1px solid var(--line)}
+  .shot-stage{min-height:150px;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:12px}
+  .shot-illus{width:100%;max-width:680px}
+  .shot-illus svg{width:100%;height:auto;display:block}
+  .shot figcaption{font-size:12.5px;color:var(--muted);padding:8px 12px;border-top:1px dashed var(--line)}
+  .codewrap{position:relative;margin:10px 0;border-radius:8px;overflow:hidden}
+  .shell-tag{display:block;font-size:11px;color:#8b949e;background:#0d1117;padding:5px 14px 0;font-family:Consolas,monospace}
+  pre{background:var(--codebg);color:var(--codefg);padding:14px 16px;border-radius:0 0 8px 8px;overflow-x:auto;font-family:Consolas,"Courier New",monospace;font-size:14px;margin:0;line-height:1.6}
+  .codewrap:not([data-shell]) pre{border-radius:8px}
+  .copy{position:absolute;top:22px;right:8px;font-size:12px;padding:3px 9px;border:none;border-radius:5px;background:#30363d;color:#fff;cursor:pointer;z-index:2}
+  .codewrap:not([data-shell]) .copy{top:6px}
+  .copy:hover{background:#484f58}
+  code{font-family:Consolas,"Courier New",monospace;background:var(--svg-soft);padding:1px 5px;border-radius:4px;font-size:14px}
+  pre code{background:none;padding:0;color:inherit}
+  kbd{font-family:Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-bottom-width:2px;padding:1px 6px;border-radius:4px;font-size:13px}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:14.5px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--panel)}
+  .hidden{display:none!important}
+  .faq{margin:14px 0;padding:10px 14px;border:1px solid var(--line);border-radius:8px}
+  .faq b{color:#cf222e}
+  mark.hl{background:#fff3a3;color:#1f2328;border-radius:2px;padding:0 1px}
+  html[data-theme="dark"] mark.hl{background:#7a5c00;color:#fff}
+  .crosslink{display:inline-block;font-size:13.5px;padding:7px 12px;border:1px solid var(--main);border-radius:7px;text-decoration:none;margin:6px 0}
+  .pending li{margin:8px 0}
+  .pending input[type=checkbox]{accent-color:var(--main);margin-right:6px}
+  footer{border-top:1px solid var(--line);margin-top:50px;padding-top:16px;font-size:12.5px;color:var(--muted)}
+  .fab{position:fixed;right:22px;bottom:22px;display:flex;flex-direction:column;gap:8px;z-index:50}
+  .fab .btn{background:var(--bg);box-shadow:var(--shadow);font-size:13px}
+  @media (max-width:860px){
+    .layout{flex-direction:column}
+    aside{width:100%;height:auto;position:static;border-right:none;border-bottom:1px solid var(--line)}
+    main{padding:22px 16px 80px}
+    nav{max-height:210px;overflow-y:auto}
+  }
+  @media print{
+    aside,.fab,.done-toggle,.no-print,.progress-top{display:none!important}
+    .layout{display:block}main{max-width:none;padding:0}
+    h2{break-after:avoid}section.chapter,.shot,.faq,table,pre{break-inside:avoid}
+    pre{white-space:pre-wrap;word-break:break-all}
+    body{font-size:12pt;color:#000;background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="progress-top" id="readbar"></div>
+<div class="layout">
+<aside>
+  <h1>GitHub 操作手册</h1>
+  <span class="badge">v2.0 · 本机适配版 · 2026-11-26</span>
+  <div class="side-tools no-print">
+    <button class="btn" id="themeBtn" type="button">🌗 主题</button>
+    <button class="btn" id="printBtn" type="button">🖨 打印 / PDF</button>
+  </div>
+  <div class="side-tools no-print">
+    <a class="btn btn-primary" href="VSCode_操作手册.html">→ 打开 VS Code 手册</a>
+  </div>
+  <input id="search" type="search" placeholder="搜索：push、冲突、令牌…（按 / 聚焦）">
+  <div class="search-meta" id="searchMeta">共 15 节</div>
+  <div class="prog-wrap no-print">学习进度：<b id="doneCount">0 / 15</b>
+    <div class="prog-bar"><i id="doneBar"></i></div>
+  </div>
+  <nav id="toc">
+    <a href="#s0" data-i="0">0. 先看这里：基本概念</a>
+    <a href="#s1" data-i="1">1. 注册与登录</a>
+    <a href="#s2" data-i="2">2. 配置身份与认证 ★</a>
+    <a href="#s3" data-i="3">3. 创建仓库</a>
+    <a href="#s4" data-i="4">4. 克隆仓库（clone）</a>
+    <a href="#s5" data-i="5">5. 提交与推送（commit / push）</a>
+    <a href="#s6" data-i="6">6. 拉取（pull）</a>
+    <a href="#s7" data-i="7">7. 分支（branch）</a>
+    <a href="#s8" data-i="8">8. Pull Request（合并请求）</a>
+    <a href="#s9" data-i="9">9. Issues（问题追踪）</a>
+    <a href="#s10" data-i="10">10. 常见问题排查</a>
+    <a href="#s11" data-i="11">11. .gitignore 与 C/C++ 项目</a>
+    <a href="#s12" data-i="12">12. 命令速查表</a>
+    <a href="#s13" data-i="13">13. 待确认项（需你核对）</a>
+    <a href="#s14" data-i="14">14. 使用边界</a>
+  </nav>
+  <div class="side-sep"></div>
+  <div class="side-note">
+    <b>关于插图</b><br>
+    所有界面图均为按 GitHub 真实结构绘制的示意图，用于说明「点哪里、看什么」，不是实拍截图。按钮名称若与你的屏幕略有出入，以屏幕显示为准。
+  </div>
+</aside>
+
+<main>
+<h1 class="page">GitHub 操作手册（适配本机环境版）</h1>
+<p class="sub">按你电脑的真实环境重写：路径、账号身份、已装软件、未完成的配置都已核对。所有示例可直接复制执行，占位内容已尽量替换为实测值。</p>
+
+<div class="envcard" id="env">
+  <h2>适用环境（本机实测，2026-11-26）</h2>
+  <table>
+    <tr><th>项目</th><th>实测值</th><th>对手册的影响</th></tr>
+    <tr><td>操作系统</td><td>Windows 11（内核 10.0.26200）</td><td>路径用 <code>E:\...</code>，命令按 PowerShell / Git Bash 给出</td></tr>
+    <tr><td>Git</td><td>2.55.0.windows.3，装在 <code>E:\github\Git</code></td><td>已安装，<b>不需要再装</b>；同目录有 <code>git-bash.exe</code></td></tr>
+    <tr><td>Git 身份</td><td><code>Cui-chuangke</code> / <code>2487735616@qq.com</code></td><td>第 2.1 节只需<b>核对</b>，不必重新设置</td></tr>
+    <tr><td>认证状态</td><td>无 SSH 密钥、无凭据文件、未装 GitHub CLI</td><td><b>第 2.2 节是你目前唯一还没做的准备工作</b></td></tr>
+    <tr><td>VS Code</td><td>1.145.2，装在 <code>E:\VScode\Microsoft VS Code</code></td><td>详见另一本手册</td></tr>
+    <tr><td>已有练习目录</td><td><code>E:\VScode\try</code>（含 .cpp 源文件与 .exe）</td><td>第 11 节用它讲 .gitignore</td></tr>
+    <tr><td>示例项目目录</td><td><code>E:\GitHubProjects</code> <span class="now">目前不存在，需新建</span></td><td>本手册所有 <code>cd</code> 命令基于它，第 4 节给出创建命令</td></tr>
+    <tr><td>浏览器</td><td>Microsoft Edge</td><td>网页操作按 Edge 描述</td></tr>
+  </table>
+  <div class="ok"><b>已修正：</b>旧版反复使用的 <code>E:\GitProjects</code> 在你机器上并不存在，已全部替换为可执行的真实路径；旧版里「你的名字 / 你的用户名」等占位符已换成实测身份。</div>
+</div>
+
+<div class="routebox">
+  <h2>最快上手路线（先做这 5 步）</h2>
+  <ol>
+    <li><a href="#s2">第 2 节</a>：完成 GitHub 认证 <span class="now">当前唯一缺口</span>——推荐直接在 VS Code 登录，最省事。</li>
+    <li><a href="#s3">第 3 节</a>：在网页上新建一个练习仓库（勾选 Add a README file）。</li>
+    <li><a href="#s4">第 4 节</a>：新建 <code>E:\GitHubProjects</code> 并把仓库克隆下来。</li>
+    <li><a href="#s5">第 5 节</a>：改一个文件 → commit → push，去网页确认能看到。</li>
+    <li>出错先看<a href="#s10">第 10 节</a>；要传 C/C++ 代码先看<a href="#s11">第 11 节</a>配好 .gitignore。</li>
+  </ol>
+  <p style="font-size:13.5px;color:var(--muted);margin:6px 0 0">每节标题右侧可勾选「标记完成」，进度会保存在本机；左侧搜索框按 <kbd>/</kbd> 可直接聚焦。</p>
+</div>
+
+<section class="chapter" id="s0" data-title="基本概念">
+<h2>0. 先看这里：基本概念</h2>
+<div class="goal"><b>目标：</b>在动手前，先弄清楚下面几个词的意思。后面的步骤都会用到它们。</div>
+<table>
+  <tr><th>词语</th><th>通俗解释</th></tr>
+  <tr><td>Git</td><td>一个在你电脑上运行的「版本记录工具」。它记录每次修改，方便你回到以前的版本。</td></tr>
+  <tr><td>GitHub</td><td>一个把 Git 项目放到网上的平台。你可以在网上保存、分享、协作。</td></tr>
+  <tr><td>仓库（repository，简称 repo）</td><td>一个项目文件夹，里面包括代码和它的修改历史。</td></tr>
+  <tr><td>本地仓库</td><td>保存在你电脑上的那份仓库。</td></tr>
+  <tr><td>远程仓库（remote）</td><td>保存在 GitHub 网站上的那份仓库。默认名字叫 <code>origin</code>。</td></tr>
+  <tr><td>提交（commit）</td><td>把一组修改打包记录下来，并附上一句说明。相当于给这次修改拍一张存档照片。</td></tr>
+  <tr><td>推送（push）</td><td>把本地的提交上传到 GitHub。</td></tr>
+  <tr><td>拉取（pull）</td><td>把 GitHub 上别人或你在别处做的新提交下载到本地。</td></tr>
+  <tr><td>分支（branch）</td><td>一条独立的修改路线。在分支上试验，不会影响主分支（通常叫 <code>main</code>）。</td></tr>
+  <tr><td>Pull Request（PR）</td><td>一个「请求合并」的页面。你请求把某个分支的修改并入另一个分支，别人可以审阅后再决定是否合并。</td></tr>
+</table>
+<div class="warn"><b>提醒：</b>commit 和 push 是两个动作。commit 只保存在你电脑上，push 才会上传到 GitHub。很多新手以为 commit 就等于上传了，这是最常见的误解。</div>
+</section>
+
+<section class="chapter" id="s1" data-title="注册与登录">
+<h2>1. 注册与登录</h2>
+<div class="goal"><b>目标：</b>拥有一个 GitHub 账号，并能登录。</div>
+<h3>网页操作（用 Edge）</h3>
+<ol>
+  <li>打开 Edge，访问 <code>https://github.com</code>。</li>
+  <li>点击右上角 <b>Sign up</b>，按提示填写邮箱、密码和用户名。</li>
+  <li>完成邮箱验证。</li>
+  <li>用户名会出现在仓库地址里，建议使用英文和数字，并且容易记住。</li>
+</ol>
+<figure class="shot" data-shot="1-1">
+  <div class="shot-cap">🖼 界面示意 1-1 · GitHub 首页右上角的注册入口</div>
+  <div class="shot-stage"><div class="shot-illus"></div></div>
+  <figcaption>① 右上角是 <b>Sign up</b>（注册）与 <b>Sign in</b>（登录）。已有账号直接点 Sign in。</figcaption>
+</figure>
+<div class="faq"><b>常见问题：</b>注册时提示邮箱已存在？直接用 Sign in 登录；忘记密码点登录页的 Forgot password。</div>
+<div class="warn"><b>待你确认：</b>你本机 Git 身份里登记的名字是 <code>Cui-chuangke</code>，邮箱是 <code>2487735616@qq.com</code>。GitHub 账号用户名是否与之相同，请以网页右上角头像菜单显示的用户名为准——后面克隆地址里的「你的用户名」要换成它。</div>
+</section>
+
+<section class="chapter" id="s2" data-title="配置 Git 身份与认证">
+<h2>2. 配置 Git 身份与认证 <span class="now">当前最需要的一步</span></h2>
+<div class="goal"><b>目标：</b>确认 Git 知道你是谁，并让电脑有权限把代码推送到你的 GitHub 账号。</div>
+
+<h3>2.1 核对身份（你的机器已经配好了）</h3>
+<p>实测结果：全局 <code>user.name</code> = <code>Cui-chuangke</code>，<code>user.email</code> = <code>2487735616@qq.com</code>。<b>这一步你不需要重新设置</b>，只要核对：</p>
+<div class="codewrap" data-shell="PowerShell / Git Bash 均可"><pre>git config --global user.name
+git config --global user.email
+git config --global --list</pre><button class="copy">复制</button></div>
+<p>如果显示为空或写错，再执行下面两行（把内容换成你自己的）：</p>
+<div class="codewrap" data-shell="PowerShell / Git Bash 均可"><pre>git config --global user.name "Cui-chuangke"
+git config --global user.email "2487735616@qq.com"</pre><button class="copy">复制</button></div>
+<div class="warn"><b>注意：</b>这里的邮箱必须是你注册 GitHub 时用的邮箱，否则 GitHub 网页上的提交记录不会关联到你的头像。</div>
+
+<h3>2.2 认证：你目前还没配置，请从这里开始</h3>
+<p>实测：你的电脑上没有 <code>~/.ssh</code> 密钥，没有 <code>~/.git-credentials</code>，也没有安装 GitHub CLI。也就是说<b>现在直接 push 一定会失败</b>。GitHub 早已不接受账号密码直接推送代码，请从下面三种方式里选一种：</p>
+<table>
+  <tr><th>方式</th><th>适合谁</th><th>操作</th></tr>
+  <tr><td><b>A. 在 VS Code 里登录 GitHub</b>（推荐）</td><td>新手、想省事</td><td>第一次推送时 VS Code 会弹出浏览器让你授权，之后自动记住，不用管令牌</td></tr>
+  <tr><td><b>B. Personal Access Token（令牌）</b></td><td>主要在终端里用 Git</td><td>网页生成令牌，push 时把令牌当「密码」输入</td></tr>
+  <tr><td><b>C. SSH 密钥</b>（进阶）</td><td>不想反复验证、长期用</td><td>生成密钥对，把公钥贴到 GitHub</td></tr>
+</table>
+<p><b>方式 A 的具体位置：</b><a class="crosslink" href="VSCode_操作手册.html#s5">→ 转到 VS Code 手册 第 5 节「登录 GitHub 与克隆仓库」</a></p>
+
+<h3>方式 B：生成令牌</h3>
+<ol>
+  <li>GitHub 网页右上角头像 → <b>Settings</b> → 左侧最下方 <b>Developer settings</b> → <b>Personal access tokens</b>。</li>
+  <li>选择 <b>Tokens (classic)</b> → <b>Generate new token (classic)</b>；或选择 <b>Fine-grained tokens</b>（权限更细，但要指定仓库）。</li>
+  <li>勾选 <code>repo</code> 权限，设置有效期，生成后<b>令牌只显示一次</b>，立即复制保存。</li>
+  <li>终端 push 时，用户名填你的 GitHub 用户名，密码栏粘贴令牌（不是账号密码）。</li>
+</ol>
+<figure class="shot" data-shot="2-1">
+  <div class="shot-cap">🖼 界面示意 2-1 · 令牌生成的菜单路径</div>
+  <div class="shot-stage"><div class="shot-illus"></div></div>
+  <figcaption>① 头像 → Settings；② 左侧最底部 Developer settings；③ Personal access tokens。路径较深，按这个顺序找。</figcaption>
+</figure>
+<div class="warn"><b>安全提醒：</b>令牌等同于密码。不要写进代码文件、不要发到聊天群、不要提交进仓库。如果怀疑泄露，立刻回到该页面 Revoke（撤销）并重新生成。</div>
+
+<h3>方式 C：SSH 密钥（可选）</h3>
+<p>在 <b>Git Bash</b> 或 PowerShell 中执行（邮箱用你自己的）：</p>
+<div class="codewrap" data-shell="Git Bash / PowerShell"><pre>ssh-keygen -t ed25519 -C "2487735616@qq.com"</pre><button class="copy">复制</button></div>
+<p>一路按 Enter 即可。查看公钥内容：</p>
+<div class="codewrap" data-shell="PowerShell"><pre>type $env:USERPROFILE\.ssh\id_ed25519.pub</pre><button class="copy">复制</button></div>
+<div class="codewrap" data-shell="Git Bash"><pre>cat ~/.ssh/id_ed25519.pub</pre><button class="copy">复制</button></div>
+<p>把输出的整行复制到 GitHub：头像 → <b>Settings</b> → <b>SSH and GPG keys</b> → <b>New SSH key</b>，粘贴保存。之后克隆地址要选 <b>SSH</b> 标签，形如 <code>git@github.com:用户名/仓库名.git</code>。</p>
+<div class="codewrap" data-shell="验证是否连通"><pre>ssh -T git@github.com</pre><button class="copy">复制</button></div>
+<div class="faq"><b>常见问题：</b>提示 <code>Permission denied (publickey)</code>？多半是公钥没贴全，或克隆时用的是 HTTPS 地址。两者要配套。</div>
+</section>
+
+<section class="chapter" id="s3" data-title="创建仓库">
+<h2>3. 创建仓库</h2>
+<div class="goal"><b>目标：</b>在 GitHub 上建立一个新的仓库，用来存放项目。</div>
+<h3>网页操作</h3>
+<ol>
+  <li>登录后，点击页面右上角 <b>+</b> 号，选择 <b>New repository</b>。</li>
+  <li><b>Repository name</b>：填写仓库名，例如 <code>my-first-repo</code>，不要带空格。</li>
+  <li><b>Description</b>：可选，写一句话说明。</li>
+  <li><b>Public / Private</b>：Public 所有人可见；Private 只有你能看。练习建议先选 <b>Private</b>，等熟悉了再改。</li>
+  <li>勾选 <b>Add a README file</b>，这样仓库里会有一个说明文件，便于后面练习克隆。</li>
+  <li><b>Add .gitignore</b> 模板可先选 <b>C++</b>（如果你打算传 C/C++ 代码），也可以不勾，第 11 节会教手写。</li>
+  <li>点击 <b>Create repository</b>。</li>
+</ol>
+<figure class="shot" data-shot="3-1">
+  <div class="shot-cap">🖼 界面示意 3-1 · New repository 创建表单</div>
+  <div class="shot-stage"><div class="shot-illus"></div></div>
+  <figcaption>① 勾 Add a README file；② 点右下角 Create repository。重点是仓库名、可见性与这两个勾选/按钮的位置。</figcaption>
+</figure>
+<div class="faq"><b>常见问题：</b>仓库名已被占用？换一个名字即可，同一账号下仓库名不能重复。</div>
+</section>
+
+<section class="chapter" id="s4" data-title="克隆仓库 clone">
+<h2>4. 克隆仓库（clone）</h2>
+<div class="goal"><b>目标：</b>把 GitHub 上的仓库完整下载到你的电脑，形成一份本地仓库。</div>
+<h3>4.1 先建好本机目录</h3>
+<p>你的机器上目前没有 <code>E:\GitHubProjects</code>。先创建它（只需一次）：</p>
+<div class="codewrap" data-shell="PowerShell"><pre>mkdir E:\GitHubProjects
+cd E:\GitHubProjects</pre><button class="copy">复制</button></div>
+<div class="codewrap" data-shell="Git Bash"><pre>mkdir -p /e/GitHubProjects
+cd /e/GitHubProjects</pre><button class="copy">复制</button></div>
+
+<h3>4.2 网页操作：拿到仓库地址</h3>
+<ol>
+  <li>打开你刚建好的仓库页面。</li>
+  <li>点击绿色的 <b>&lt;&gt; Code</b> 按钮。</li>
+  <li>在 <b>HTTPS</b> 标签下复制地址，形如 <code>https://github.com/你的用户名/my-first-repo.git</code>。</li>
+</ol>
+<figure class="shot" data-shot="4-1">
+  <div class="shot-cap">🖼 界面示意 4-1 · 绿色 Code 按钮与克隆地址</div>
+  <div class="shot-stage"><div class="shot-illus"></div></div>
+  <figcaption>① 点绿色 Code；② 复制 Local / HTTPS 下的地址。若用 SSH 认证则切到 SSH 标签。</figcaption>
+</figure>
+
+<h3>4.3 命令行克隆</h3>
+<div class="codewrap" data-shell="PowerShell / Git Bash"><pre>cd E:/GitHubProjects
+git clone https://github.com/你的用户名/my-first-repo.git
+cd my-first-repo
+git status</pre><button class="copy">复制</button></div>
+<p>看到 <code>On branch main</code> 和 <code>nothing to commit, working tree clean</code> 就说明克隆成功、当前没有未保存的修改。</p>
+<div class="ok"><b>用 VS Code 更省事：</b><a class="crosslink" href="VSCode_操作手册.html#s5">→ VS Code 手册 第 5 节「登录 GitHub 与克隆仓库」</a>（旧版这里写的「从 GitHub 克隆」章节名并不存在，已更正）。</div>
+<div class="faq"><b>常见问题：</b>克隆时提示 <code>Repository not found</code> 或要求登录？先完成<a href="#s2">第 2 节</a>的认证；地址里的用户名必须是网页上显示的真实用户名。</div>
+</section>
+
+<section class="chapter" id="s5" data-title="提交与推送 commit push">
+<h2>5. 提交与推送（commit / push）</h2>
+<div class="goal"><b>目标：</b>修改文件后，把修改保存为一次提交，并上传到 GitHub。</div>
+<h3>5.1 命令行的完整流程</h3>
+<ol>
+  <li><b>修改文件</b>：用 VS Code 或记事本编辑，比如新建 <code>hello.txt</code> 并写一句话。</li>
+  <li><b>查看状态</b>：
+    <div class="codewrap" data-shell="PowerShell / Git Bash"><pre>git status</pre><button class="copy">复制</button></div>
+    红色表示修改了但还没准备提交，绿色表示已放入暂存区。</li>
+  <li><b>加入暂存区（stage）</b>：
+    <div class="codewrap" data-shell="PowerShell / Git Bash"><pre>git add hello.txt      # 只添加一个文件
+git add .              # 添加所有修改（使用前先 git status 确认）</pre><button class="copy">复制</button></div></li>
+  <li><b>提交（commit）</b>：
+    <div class="codewrap" data-shell="PowerShell / Git Bash"><pre>git commit -m "添加 hello 文件"</pre><button class="copy">复制</button></div></li>
+  <li><b>推送（push）</b>：
+    <div class="codewrap" data-shell="PowerShell / Git Bash"><pre>git push origin main</pre><button class="copy">复制</button></div></li>
+  <li><b>验证</b>：刷新 GitHub 仓库页面，应该能看到 <code>hello.txt</code> 和刚才的提交说明。</li>
+</ol>
+<div class="warn">先确认当前分支名：<code>git branch</code>。若是 <code>master</code>，把命令中的 <code>main</code> 换成 <code>master</code>。也可用 <code>git status -sb</code> 一次看到分支与文件状态。</div>
+
+<h3>5.2 网页操作（只做小修改时用）</h3>
+<ol>
+  <li>进入仓库页面，点击 <b>Add file → Upload files</b>，把文件拖进去。</li>
+  <li>在页面底部写提交说明，点击 <b>Commit changes</b>。</li>
+</ol>
+<div class="warn"><b>注意：</b>网页上改过之后，本地不会自动同步。回到本地继续工作前，先执行<a href="#s6">第 6 节</a>的 <code>git pull</code>。</div>
+<figure class="shot" data-shot="5-1">
+  <div class="shot-cap">🖼 界面示意 5-1 · Upload files 与 Commit changes</div>
+  <div class="shot-stage"><div class="shot-illus"></div></div>
+  <figcaption>① 文件列表右上方的 Add file → Upload files；② 页面底部写说明后点 Commit changes。</figcaption>
+</figure>
+
+<h3>5.3 好的提交说明怎么写</h3>
+<table>
+  <tr><th>不好</th><th>好</th></tr>
+  <tr><td>update</td><td>修复登录页面的按钮颜色</td></tr>
+  <tr><td>aaa</td><td>添加 hello 文件并写入问候语</td></tr>
+  <tr><td>111</td><td>补全 work.cpp 的冒泡排序边界判断</td></tr>
+</table>
+</section>
+
+<section class="chapter" id="s6" data-title="拉取 pull">
+<h2>6. 拉取（pull）</h2>
+<div class="goal"><b>目标：</b>把 GitHub 上的最新内容同步到本地。如果你在网页上改过文件，或在另一台电脑推送过，本地就需要拉取。</div>
+<div class="codewrap" data-shell="PowerShell / Git Bash"><pre>git pull origin main</pre><button class="copy">复制</button></div>
+<p>开始工作前先 pull，可以减少冲突。对应的图形界面操作见 <a href="VSCode_操作手册.html#s7">VS Code 手册第 7 节</a>。</p>
+<div class="faq"><b>常见问题：</b>提示 <code>Your local changes would be overwritten</code>？说明本地有未提交的修改。先 commit，再 pull。</div>
+</section>
+
+<section class="chapter" id="s7" data-title="分支 branch">
+<h2>7. 分支（branch）</h2>
+<div class="goal"><b>目标：</b>在独立的分支上做新功能或试验，确认没问题后再合并回 main。</div>
+<h3>命令行</h3>
+<div class="codewrap" data-shell="PowerShell / Git Bash"><pre>git branch                        # 查看所有分支，前面带 * 的是当前分支
+git switch -c feature-login       # 新建分支并切换到它
+git add .
+git commit -m "开发登录功能"
+git push -u origin feature-login  # 第一次推送分支时使用 -u</pre><button class="copy">复制</button></div>
+<p>切回主分支：</p>
+<div class="codewrap" data-shell="PowerShell / Git Bash"><pre>git switch main</pre><button class="copy">复制</button></div>
+<h3>分支命名建议</h3>
+<p>使用英文小写加短横线，例如 <code>feature-login</code>、<code>fix-typo</code>，表达你要做什么。图形界面做法见 <a href="VSCode_操作手册.html#s8">VS Code 手册第 8 节</a>。</p>
+</section>
+
+<section class="chapter" id="s8" data-title="Pull Request 合并请求">
+<h2>8. Pull Request（合并请求）</h2>
+<div class="goal"><b>目标：</b>把分支的修改合并回 main，并留下审阅记录。团队协作中几乎都这样做。</div>
+<h3>网页操作</h3>
+<ol>
+  <li>把分支推送到 GitHub 后，进入仓库页面。</li>
+  <li>页面上通常会出现提示条 <b>Compare &amp; pull request</b>，点击它。若没有，点 <b>Pull requests → New pull request</b>。</li>
+  <li>确认 <b>base</b> 是 <code>main</code>，<b>compare</b> 是你的分支。</li>
+  <li>填写标题和说明，点击 <b>Create pull request</b>。</li>
+  <li>确认无误后，点击 <b>Merge pull request → Confirm merge</b>。</li>
+  <li>合并后可删除已用完的分支（<b>Delete branch</b>）。</li>
+</ol>
+<figure class="shot" data-shot="8-1">
+  <div class="shot-cap">🖼 界面示意 8-1 · Compare &amp; pull request 与 Merge 按钮</div>
+  <div class="shot-stage"><div class="shot-illus"></div></div>
+  <figcaption>① 从提示条进入，确认 base / compare 的分支方向；② 审阅后点 Merge pull request 完成合并。</figcaption>
+</figure>
+<div class="faq"><b>常见问题：</b>一个人练习也需要 PR 吗？不需要，直接 push 到 main 即可。PR 主要用于协作或给自己留审阅记录。</div>
+</section>
+
+<section class="chapter" id="s9" data-title="Issues 问题追踪">
+<h2>9. Issues（问题追踪）</h2>
+<div class="goal"><b>目标：</b>记录要解决的 bug 或待办事项，便于跟踪。</div>
+<ol>
+  <li>进入仓库，点击 <b>Issues → New issue</b>。</li>
+  <li>写标题和详细描述，点击 <b>Submit new issue</b>。</li>
+  <li>在提交说明中写 <code>fixes #编号</code>，合并 PR 时对应的 issue 会自动关闭。</li>
+</ol>
+<figure class="shot" data-shot="9-1">
+  <div class="shot-cap">🖼 界面示意 9-1 · Issues 页面与 New issue</div>
+  <div class="shot-stage"><div class="shot-illus"></div></div>
+  <figcaption>① 切到仓库顶部的 Issues 标签；② 点右侧绿色的 New issue 按钮。</figcaption>
+</figure>
+</section>
+
+<section class="chapter" id="s10" data-title="常见问题排查">
+<h2>10. 常见问题排查</h2>
+<div class="goal"><b>目标：</b>遇到报错时，能找到原因和对应的解决办法。</div>
+
+<div class="faq"><b>问题 A：fatal: not a git repository</b><br>
+原因：当前文件夹不是 Git 仓库，或打开的是上一级文件夹。<br>
+解决：用 <code>cd</code> 进入正确的项目文件夹（里面有隐藏的 <code>.git</code> 文件夹），或重新克隆。可先执行 <code>pwd</code> 确认当前位置。</div>
+
+<div class="faq"><b>问题 B：推送时要求输入用户名密码，输入后失败</b><br>
+原因：GitHub 不接受账号密码推送，且你目前尚未配置任何认证方式。<br>
+解决：回到<a href="#s2">第 2 节</a>，优先用 VS Code 登录 GitHub；命令行则用 Personal Access Token 当密码。</div>
+
+<div class="faq"><b>问题 C：! [rejected] main -&gt; main (fetch first)</b><br>
+原因：GitHub 上有你本地没有的新提交（常见于网页上改过文件）。<br>
+解决：先 <code>git pull origin main</code>，再 push。若出现冲突见问题 D。</div>
+
+<div class="faq"><b>问题 D：合并冲突 CONFLICT (content)</b><br>
+原因：同一个文件的同一位置，被两边分别修改了。<br>
+解决：打开冲突文件，会看到类似下面的标记：
+<pre>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+你的内容
+=======
+别人的内容
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; origin/main</pre>
+保留需要的内容，删除三行标记，然后：
+<div class="codewrap" data-shell="PowerShell / Git Bash"><pre>git add 冲突文件名
+git commit -m "解决冲突"</pre><button class="copy">复制</button></div>
+VS Code 会在冲突文件上方直接显示 Accept Current / Accept Incoming / Accept Both 按钮，更容易操作，见 <a href="VSCode_操作手册.html#s9">VS Code 手册第 9 节</a>。</div>
+
+<div class="faq"><b>问题 E：.gitignore 不生效</b><br>
+原因：文件已经被 Git 追踪过，.gitignore 只对未追踪的文件有效。<br>
+解决：
+<div class="codewrap" data-shell="PowerShell / Git Bash"><pre>git rm --cached 文件名</pre><button class="copy">复制</button></div>
+这只是取消追踪，不会删除你电脑上的文件，然后再 commit。详见<a href="#s11">第 11 节</a>。</div>
+
+<div class="faq"><b>问题 F：中文文件名显示成乱码 "\346\226..."</b><br>
+解决：
+<div class="codewrap" data-shell="PowerShell / Git Bash"><pre>git config --global core.quotepath false</pre><button class="copy">复制</button></div></div>
+
+<div class="faq"><b>问题 G：误提交了不该提交的内容（还没 push）</b><br>
+解决：保留文件修改，只撤销提交：
+<div class="codewrap" data-shell="PowerShell / Git Bash"><pre>git reset --soft HEAD~1
+git restore --staged 不该提交的文件</pre><button class="copy">复制</button></div>
+不会删除你的文件。如果已经 push，先询问老师或团队成员，不要随意使用强制推送。</div>
+
+<div class="faq"><b>问题 H：push 后网页看不到新内容</b><br>
+按顺序检查：① 是否真的执行了 push（commit 不等于上传）；② 推送的分支是否就是网页当前显示的分支（网页上有分支下拉框）；③ 是否登录的是另一个 GitHub 账号；④ 刷新页面并确认仓库地址。</div>
+
+<div class="faq"><b>问题 I：提示 LF will be replaced by CRLF</b><br>
+这是 Windows 上的换行符提示，不是错误。可忽略，或执行 <code>git config --global core.autocrlf true</code> 明确设置。</div>
+</section>
+
+<section class="chapter" id="s11" data-title="gitignore 与 C C++ 项目">
+<h2>11. .gitignore 与 C/C++ 项目（针对你的实际目录）</h2>
+<div class="goal"><b>目标：</b>不要把编译产物传上 GitHub。你现有的 <code>E:\VScode\try</code> 里就有 <code>0.01.exe</code>、<code>work.exe</code>，直接 <code>git add .</code> 会把这些二进制文件一起提交。</div>
+<h3>为什么必须配</h3>
+<p>源代码（<code>.cpp</code> / <code>.h</code>）需要版本管理；编译出来的 <code>.exe</code>、<code>.o</code>、<code>.obj</code> 体积大、每次编译都变、换台电脑还不能用，属于典型的「不该提交」内容。</p>
+<h3>在仓库根目录新建 .gitignore</h3>
+<p>文件名就叫 <code>.gitignore</code>（前面有点，没有后缀）。内容可按你的编译器（MinGW g++）写成：</p>
+<div class="codewrap" data-shell=".gitignore 文件内容"><pre># 编译产物
+*.exe
+*.o
+*.obj
+*.out
+*.a
+*.so
+*.dll
+
+# 构建目录
+build/
+Debug/
+Release/
+
+# VS Code 个人配置（团队模板可另行保留）
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# 系统文件
+Thumbs.db
+.DS_Store</pre><button class="copy">复制</button></div>
+<div class="codewrap" data-shell="PowerShell / Git Bash"><pre>git add .gitignore
+git commit -m "添加 .gitignore，忽略编译产物"
+git push origin main</pre><button class="copy">复制</button></div>
+<h3>如果 .exe 已经被提交过</h3>
+<div class="codewrap" data-shell="PowerShell / Git Bash"><pre>git rm --cached 0.01.exe work.exe
+git commit -m "移除已追踪的编译产物"
+git push origin main</pre><button class="copy">复制</button></div>
+<div class="warn"><b>注意：</b><code>git rm --cached</code> 只从 Git 记录里移除，<b>不会删除</b>你电脑上的 exe 文件。第 3 节创建仓库时若选了 C++ 的 .gitignore 模板，这一步可以省掉。</div>
+<div class="ok"><b>更贴合你的练习建议：</b>如果只是想练 Git 流程，用干净的新目录 <code>E:\GitHubProjects\my-first-repo</code>；等流程熟了，再考虑把 <code>E:\VScode\try</code> 里的 C++ 作业纳入版本管理（先建好 .gitignore，再 <code>git init</code>）。</div>
+</section>
+
+<section class="chapter" id="s12" data-title="命令速查表">
+<h2>12. 命令速查表</h2>
+<table>
+  <tr><th>命令</th><th>作用</th></tr>
+  <tr><td><code>git config --global --list</code></td><td>核对身份与全局配置</td></tr>
+  <tr><td><code>git clone 地址</code></td><td>从 GitHub 下载仓库</td></tr>
+  <tr><td><code>git status</code> / <code>git status -sb</code></td><td>查看修改与当前分支</td></tr>
+  <tr><td><code>git remote -v</code></td><td>查看远程仓库地址是否正确</td></tr>
+  <tr><td><code>git add 文件名</code> / <code>git add .</code></td><td>把修改放入暂存区</td></tr>
+  <tr><td><code>git commit -m "说明"</code></td><td>保存一次提交</td></tr>
+  <tr><td><code>git push origin 分支名</code></td><td>上传到 GitHub</td></tr>
+  <tr><td><code>git pull origin 分支名</code></td><td>从 GitHub 下载最新内容</td></tr>
+  <tr><td><code>git branch</code></td><td>查看分支</td></tr>
+  <tr><td><code>git switch -c 新分支名</code></td><td>新建并切换分支</td></tr>
+  <tr><td><code>git switch 分支名</code></td><td>切换分支</td></tr>
+  <tr><td><code>git log --oneline</code></td><td>查看提交历史（简洁版）</td></tr>
+  <tr><td><code>git restore --staged 文件名</code></td><td>把文件移出暂存区，不丢修改</td></tr>
+  <tr><td><code>git rm --cached 文件名</code></td><td>取消追踪，但保留本地文件</td></tr>
+</table>
+</section>
+
+<section class="chapter" id="s13" data-title="待确认项">
+<h2>13. 待确认项（需你核对）</h2>
+<div class="warn"><b>以下信息无法从本机探测确定，请按实际情况核对。</b>本手册不会替你编造这些内容；确认后可直接改正文里的对应位置。</div>
+<ul class="pending">
+  <li><input type="checkbox" id="p1">GitHub <b>账号用户名</b>是否为 <code>Cui-chuangke</code>？克隆地址 <code>https://github.com/你的用户名/my-first-repo.git</code> 中的「你的用户名」需替换为网页右上角头像菜单里显示的真实用户名。</li>
+  <li><input type="checkbox" id="p2">注册 GitHub 用的<b>邮箱</b>是否为 <code>2487735616@qq.com</code>（即本机 Git 配置的邮箱）？若不是，提交记录将无法关联到你的账号。</li>
+  <li><input type="checkbox" id="p3"><b>认证方式</b>选哪一种：A 在 VS Code 登录（推荐）/ B 令牌 / C SSH 密钥。选定后可把第 2 节精简为只用一种。</li>
+  <li><input type="checkbox" id="p4"><b>练习目录</b>：用建议新建的 <code>E:\GitHubProjects</code>，还是直接用现有的 <code>E:\VScode\try</code>？后者会生成 <code>.git</code> 文件夹，且需先配 .gitignore。</li>
+  <li><input type="checkbox" id="p5"><b>仓库可见性</b>：Private 还是 Public？以及是否已有需要上传的现成仓库。</li>
+  <li><input type="checkbox" id="p6"><b>用途</b>：是课程作业 / 自学练习 / 团队项目？若只用最基础的 push/pull，第 7～9 节可暂缓。</li>
+  <li><input type="checkbox" id="p7">本手册的<b>界面插图</b>是按 GitHub 页面结构绘制的示意图。若某一步的按钮位置或名称与你的屏幕不一致，请告诉我具体章节，我来修正图示。</li>
+</ul>
+</section>
+
+<section class="chapter" id="s14" data-title="使用边界">
+<h2>14. 使用边界</h2>
+<ul>
+  <li>本手册是<b>待你核对和修改的成稿</b>。环境信息来自对本机的实际探测，账号相关信息以你本人确认为准。</li>
+  <li>插图为按 GitHub 页面结构绘制的示意图，<b>不是实拍截图</b>；目的在于说明操作位置与顺序，界面文案随版本更新可能变化。</li>
+  <li>GitHub 与 VS Code 的界面文案、菜单位置会随版本更新而变化。遇到按钮名称对不上时，以你屏幕上实际显示的英文为准，按功能含义对应。</li>
+  <li>命令示例中的路径、用户名、邮箱请在执行前再核对一次；涉及 <code>git reset</code>、<code>git rm</code>、强制推送等操作时，先确认当前目录与分支。</li>
+  <li>不要把令牌、密码、私密代码贴到外部工具或提交进仓库。对外发布的内容，务必人工通读一遍。</li>
+  <li>本手册配套使用：<a href="VSCode_操作手册.html">VS Code 操作手册（适配本机环境版）</a>。</li>
+</ul>
+</section>
+
+<footer>
+  GitHub 操作手册 v2.0 · 适配环境核对日期 2026-11-26 · 由 WorkBuddy 依据本机实测信息重写<br>
+  原始版本已备份为 <code>E:\GitHub_操作手册.html.bak-20261126</code>
+</footer>
+</main>
+</div>
+
+<div class="fab no-print">
+  <button class="btn" id="topBtn" type="button">↑ 顶部</button>
+</div>
+
+<script>
+(function(){
+  var DOC = 'github';
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.chapter'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var $ = function(s){return document.querySelector(s)};
+
+  /* ---------- 主题 ---------- */
+  var themeKey = 'wbmanual.theme.v2'; /* WBDARK-INJECTED */
+  var saved = localStorage.getItem(themeKey);
+  if(!saved){ saved = 'dark'; } /* WBDARK-INJECTED：默认暗色，主题按钮仍可切浅色 */
+  document.documentElement.setAttribute('data-theme', saved);
+  $('#themeBtn').addEventListener('click', function(){
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem(themeKey, next);
+  });
+  $('#printBtn').addEventListener('click', function(){ window.print(); });
+  $('#topBtn').addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+
+  /* ---------- 阅读进度 ---------- */
+  window.addEventListener('scroll', function(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    $('#readbar').style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+  }, {passive:true});
+
+  /* ---------- 章节完成勾选 ---------- */
+  var doneKey = 'wbmanual.' + DOC + '.done';
+  var done = {};
+  try{ (JSON.parse(localStorage.getItem(doneKey)) || []).forEach(function(i){ done[i]=true; }); }catch(e){}
+  function renderDone(){
+    var n = 0;
+    sections.forEach(function(sec,i){
+      var cb = sec.querySelector('.done-toggle input');
+      if(cb) cb.checked = !!done[i];
+      if(done[i]){ n++; links[i] && links[i].classList.add('done'); }
+      else links[i] && links[i].classList.remove('done');
+    });
+    $('#doneCount').textContent = n + ' / ' + sections.length;
+    $('#doneBar').style.width = (sections.length ? n/sections.length*100 : 0) + '%';
+  }
+  sections.forEach(function(sec,i){
+    var h2 = sec.querySelector('h2'); if(!h2) return;
+    var lab = document.createElement('label');
+    lab.className = 'done-toggle no-print';
+    lab.innerHTML = '<input type="checkbox"><span>标记完成</span>';
+    h2.appendChild(lab);
+    lab.querySelector('input').addEventListener('change', function(e){
+      if(e.target.checked) done[i]=true; else delete done[i];
+      try{ localStorage.setItem(doneKey, JSON.stringify(Object.keys(done).map(Number))); }catch(e2){}
+      renderDone();
+    });
+  });
+  renderDone();
+  $('#s13').querySelectorAll('.pending input').forEach(function(cb){
+    var k = 'wbmanual.'+DOC+'.pending.'+cb.id;
+    try{ cb.checked = localStorage.getItem(k) === '1'; }catch(e){}
+    cb.addEventListener('change', function(){ try{ localStorage.setItem(k, cb.checked?'1':'0'); }catch(e){} });
+  });
+
+  /* ---------- 搜索 ---------- */
+  var search = $('#search');
+  function unhighlight(){
+    document.querySelectorAll('mark.hl').forEach(function(m){ m.replaceWith(document.createTextNode(m.textContent)); });
+    sections.forEach(function(s){ s.normalize(); });
+  }
+  function highlight(root, q){
+    if(!q) return;
+    var skip = 'script,style,input,textarea,button,label,select,option,.done-toggle';
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        if(!n.nodeValue || !n.nodeValue.toLowerCase().includes(q)) return NodeFilter.FILTER_REJECT;
+        var p = n.parentElement;
+        if(p && p.closest(skip)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [], cur;
+    while((cur = walker.nextNode())) nodes.push(cur);
+    nodes.forEach(function(n){
+      var txt = n.nodeValue, low = txt.toLowerCase(), idx, from = 0, frag = document.createDocumentFragment(), last = 0;
+      while((idx = low.indexOf(q, from)) !== -1){
+        if(idx > last) frag.appendChild(document.createTextNode(txt.slice(last, idx)));
+        var mk = document.createElement('mark'); mk.className = 'hl'; mk.textContent = txt.slice(idx, idx+q.length);
+        frag.appendChild(mk); last = idx + q.length; from = last;
+      }
+      if(last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+      n.parentNode.replaceChild(frag, n);
+    });
+  }
+  function doSearch(){
+    var q = search.value.trim().toLowerCase();
+    unhighlight();
+    var n = 0;
+    sections.forEach(function(sec,i){
+      var match = !q || sec.innerText.toLowerCase().indexOf(q) !== -1;
+      sec.classList.toggle('hidden', !match);
+      links[i].classList.toggle('hidden', !match);
+      links[i].classList.toggle('match', !!q && match);
+      if(match){ n++; if(q) highlight(sec, q); }
+    });
+    $('#searchMeta').innerHTML = q
+      ? '匹配 <b>'+n+'</b> 节 · <button type="button" id="clearSearch">清空</button>'
+      : '共 '+sections.length+' 节';
+    var c = $('#clearSearch');
+    if(c) c.addEventListener('click', function(){ search.value=''; doSearch(); search.focus(); });
+  }
+  search.addEventListener('input', doSearch);
+  document.addEventListener('keydown', function(e){
+    if(e.key === '/' && document.activeElement !== search){ e.preventDefault(); search.focus(); }
+    if(e.key === 'Escape' && document.activeElement === search){ search.value=''; doSearch(); search.blur(); }
+  });
+
+  /* ---------- 复制按钮 ---------- */
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var code = btn.parentElement.querySelector('pre').innerText;
+      function done(){ btn.textContent='已复制'; setTimeout(function(){ btn.textContent='复制'; },1500); }
+      if(navigator.clipboard){ navigator.clipboard.writeText(code).then(done, function(){ fallback(code); done(); }); }
+      else { fallback(code); done(); }
+    });
+  });
+  function fallback(text){
+    var t=document.createElement('textarea'); t.value=text; document.body.appendChild(t); t.select();
+    try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(t);
+  }
+
+  /* ---------- 界面示意图（按真实结构绘制，非实拍截图） ---------- */
+  var C = {p:'var(--svg-panel)', s:'var(--svg-soft)', l:'var(--svg-line)', m:'var(--main)', t:'var(--text)', u:'var(--muted)', g:'#2da44e'};
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function el(o){
+    var fill = o.green ? C.g : (o.soft ? C.s : C.p);
+    var stroke = o.hi ? C.m : C.l;
+    var dash = o.hi ? ' stroke-dasharray="5 4" stroke-width="2"' : '';
+    var tc = o.green ? '#ffffff' : (o.soft ? C.u : C.t);
+    var fs = o.small ? 10 : 11.5;
+    var s = '<rect x="'+o.x+'" y="'+o.y+'" width="'+o.w+'" height="'+o.h+'" rx="5" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(o.hi?2:1)+'"'+dash+'/>';
+    if(o.t) s += '<text x="'+(o.x+8)+'" y="'+(o.y+o.h/2+4)+'" font-size="'+fs+'" fill="'+tc+'" font-family="Microsoft YaHei,Consolas,Arial">'+esc(o.t)+'</text>';
+    if(o.step) s += '<circle cx="'+(o.x-6)+'" cy="'+(o.y-6)+'" r="10" fill="'+C.m+'"/><text x="'+(o.x-6)+'" y="'+(o.y-2)+'" font-size="11" fill="#fff" text-anchor="middle" font-family="Arial">'+o.step+'</text>';
+    return s;
+  }
+  function browser(url, items, note){
+    return '<svg viewBox="0 0 680 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub 界面示意图">'+
+      '<rect x="6" y="6" width="668" height="272" rx="10" fill="'+C.p+'" stroke="'+C.l+'"/>'+
+      '<rect x="6" y="6" width="668" height="32" rx="10" fill="'+C.s+'"/>'+
+      '<circle cx="26" cy="22" r="5" fill="#ff5f57"/><circle cx="44" cy="22" r="5" fill="#febc2e"/><circle cx="62" cy="22" r="5" fill="#28c840"/>'+
+      '<rect x="84" y="14" width="300" height="16" rx="8" fill="'+C.p+'" stroke="'+C.l+'"/>'+
+      '<text x="94" y="26" font-size="10" fill="'+C.u+'" font-family="Consolas,monospace">'+esc(url)+'</text>'+
+      items.map(el).join('') +
+      '<text x="14" y="298" font-size="11" fill="'+C.u+'" font-family="Microsoft YaHei,Arial">'+esc(note)+'</text>'+
+      '</svg>';
+  }
+
+  var ILLUS = {
+    '1-1': {url:'github.com', items:[
+      {x:20,y:50,w:640,h:30,t:'GitHub 顶部导航栏',soft:true},
+      {x:470,y:54,w:88,h:22,t:'Sign up',green:true,hi:true,step:'1'},
+      {x:566,y:54,w:80,h:22,t:'Sign in'},
+      {x:60,y:110,w:400,h:26,t:'首页主标题区',soft:true},
+      {x:60,y:150,w:520,h:30,t:'搜索 / 注册输入框',soft:true}
+    ], note:'① 右上角 Sign up 注册；已有账号直接点 Sign in。'},
+    '2-1': {url:'github.com/settings', items:[
+      {x:20,y:50,w:170,h:20,t:'左侧设置菜单',soft:true,small:true},
+      {x:20,y:78,w:170,h:24,t:'Settings',hi:true,step:'1'},
+      {x:20,y:110,w:170,h:24,t:'Developer settings',hi:true,step:'2'},
+      {x:20,y:142,w:170,h:24,t:'Personal access tokens',hi:true,step:'3'},
+      {x:220,y:50,w:430,h:24,t:'Tokens (classic) / Fine-grained tokens',soft:true},
+      {x:220,y:90,w:430,h:30,t:'Generate new token (classic)'},
+      {x:470,y:140,w:180,h:26,t:'Generate new token',green:true}
+    ], note:'① 头像 → Settings；② 左侧最底部 Developer settings；③ Personal access tokens。'},
+    '3-1': {url:'github.com/new', items:[
+      {x:30,y:52,w:180,h:16,t:'Repository name',soft:true,small:true},
+      {x:30,y:72,w:340,h:28,t:'my-first-repo'},
+      {x:30,y:110,w:180,h:16,t:'Description (optional)',soft:true,small:true},
+      {x:30,y:130,w:340,h:24,t:'一句话说明',soft:true},
+      {x:30,y:168,w:190,h:22,t:'● Public    ○ Private'},
+      {x:30,y:200,w:14,h:14,hi:true,step:'1'},
+      {x:52,y:198,w:230,h:20,t:'Add a README file',soft:true},
+      {x:30,y:228,w:280,h:20,t:'Add .gitignore  →  C++',soft:true},
+      {x:460,y:230,w:180,h:28,t:'Create repository',green:true,hi:true,step:'2'}
+    ], note:'① 勾 Add a README file；② 点右下角 Create repository。'},
+    '4-1': {url:'github.com/用户名/my-first-repo', items:[
+      {x:20,y:50,w:640,h:26,t:'仓库文件列表   README.md',soft:true},
+      {x:470,y:84,w:170,h:28,t:'<> Code',green:true,hi:true,step:'1'},
+      {x:360,y:120,w:280,h:150,soft:true},
+      {x:372,y:130,w:120,h:18,t:'Local / HTTPS',small:true,soft:true},
+      {x:372,y:156,w:256,h:28,t:'https://github.com/...git',hi:true,step:'2'},
+      {x:372,y:194,w:120,h:18,t:'复制图标',small:true,soft:true}
+    ], note:'① 点绿色 Code；② 复制 HTTPS 地址用于 git clone。'},
+    '5-1': {url:'仓库页 / Add file', items:[
+      {x:20,y:50,w:640,h:26,t:'仓库文件列表',soft:true},
+      {x:490,y:84,w:150,h:26,t:'Add file ▾',hi:true,step:'1'},
+      {x:490,y:114,w:150,h:24,t:'Upload files',soft:true},
+      {x:20,y:170,w:640,h:24,t:'提交说明输入框（Commit message）',soft:true},
+      {x:480,y:204,w:170,h:28,t:'Commit changes',green:true,hi:true,step:'2'}
+    ], note:'① Add file → Upload files；② 写说明后点 Commit changes。'},
+    '8-1': {url:'Pull requests', items:[
+      {x:20,y:50,w:640,h:34,t:'Compare & pull request  提示条',soft:true,hi:true,step:'1'},
+      {x:20,y:96,w:200,h:26,t:'base: main'},
+      {x:250,y:96,w:220,h:26,t:'compare: feature-login'},
+      {x:20,y:134,w:640,h:30,t:'标题 + 说明输入框',soft:true},
+      {x:470,y:174,w:180,h:28,t:'Create pull request',green:true},
+      {x:20,y:216,w:640,h:30,t:'Merge pull request → Confirm merge',soft:true,hi:true,step:'2'}
+    ], note:'① 从提示条进入并确认 base / compare 方向；② 审阅后合并。'},
+    '9-1': {url:'仓库页 / Issues', items:[
+      {x:20,y:50,w:120,h:24,t:'Code'},
+      {x:150,y:50,w:120,h:24,t:'Issues',hi:true,step:'1'},
+      {x:280,y:50,w:150,h:24,t:'Pull requests'},
+      {x:480,y:50,w:170,h:26,t:'New issue',green:true,hi:true,step:'2'},
+      {x:20,y:100,w:640,h:26,t:'Issue 列表',soft:true},
+      {x:20,y:136,w:640,h:26,t:'…',soft:true}
+    ], note:'① 切到 Issues 标签；② 点 New issue 新建。'}
+  };
+
+  document.querySelectorAll('.shot').forEach(function(fig){
+    var d = ILLUS[fig.dataset.shot];
+    if(d) fig.querySelector('.shot-illus').innerHTML = browser(d.url, d.items, d.note);
+  });
+
+  doSearch();
+})();
+</script>
+</body>
+</html>

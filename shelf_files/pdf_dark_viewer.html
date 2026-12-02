@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>暗色阅读器</title>
+<style>
+:root{
+  --bg:#0d1219; --top:#111823; --panel:#161e29; --border:#263140;
+  --ink:#e2e7ef; --muted:#8591a2; --accent:#d8b26a; --adim:rgba(216,178,106,.14);
+  --font:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+.bar{flex:0 0 52px;display:flex;align-items:center;gap:9px;padding:0 15px;background:var(--top);border-bottom:1px solid var(--border)}
+.bar .t{font-size:13.5px;font-weight:600;letter-spacing:.4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:44vw}
+.bar .sp{flex:1}
+.b{padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:#18212d;font-size:12.5px;white-space:nowrap;color:var(--ink)}
+.b:hover{border-color:var(--accent)}
+.b.pri{background:var(--adim);border-color:rgba(216,178,106,.45);color:var(--accent)}
+.tag{font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:5px;padding:3px 8px;white-space:nowrap}
+.stage{flex:1;position:relative;min-height:0;background:#0d1219}
+iframe{display:block;width:100%;height:100%;border:0;background:#1b1f26}
+/* 反色滤镜：把浏览器 PDF 阅读器的白底转为深色，hue-rotate 补偿彩色插图 */
+html[data-theme="dark"] iframe{filter:invert(.88) hue-rotate(180deg) contrast(1.06) saturate(.85)}
+html[data-theme="light"] iframe{filter:none;background:#fff}
+#hint{position:absolute;left:50%;top:18px;transform:translateX(-50%);z-index:5;font-size:12px;line-height:1.8;
+  color:#cbbd97;background:#18212d;border:1px solid rgba(216,178,106,.28);border-radius:8px;padding:9px 15px;
+  max-width:88vw;text-align:center;pointer-events:none}
+@media(max-width:640px){.bar{gap:6px;padding:0 9px}.bar .t{max-width:34vw}.tag{display:none}.b{padding:6px 9px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button class="b" id="btnBack" title="返回书架">← 书架</button>
+  <span class="t" id="title">正在载入…</span>
+  <span class="sp"></span>
+  <span class="tag" id="tag">暗色</span>
+  <button class="b" id="btnTheme" title="切换深浅主题">🌗 主题</button>
+  <button class="b pri" id="btnRaw" title="用浏览器原生阅读器打开原版 PDF">原版打开</button>
+</div>
+<div class="stage">
+  <iframe id="frame" src="" allowfullscreen title="PDF 内容"></iframe>
+  <div id="hint">正在载入 PDF…<br>若长时间空白，说明浏览器拦截了内嵌 PDF，请点右上「原版打开」。</div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var KEY="shelf.pdfreader.theme.v1";
+  var qs=new URLSearchParams(location.search);
+  var raw=qs.get("f")||"";
+  /* 只取文件名：包装页与 PDF 同在 shelf_files 目录，file:// 与 http:// 下都能相对定位 */
+  var name=raw.split(/[\\/]/).pop();
+  var title=qs.get("t")||name.replace(/\.pdf$/i,"")||"PDF 阅读";
+  document.getElementById("title").textContent=title;
+  document.title=title+" · 暗色阅读器";
+
+  var frame=document.getElementById("frame");
+  var hint=document.getElementById("hint");
+  var pdfUrl=encodeURI(name);           /* 相对本页目录，浏览器自动按当前 URL 解析 */
+  /* GitHub Pages 兼容：若仓库只提交文本，PDF 以同名 .b64 保存；此处还原为 Blob。
+     若仓库中同时存在真实 PDF，优先由 iframe 直接加载，随后 Blob 版本会无缝替换。 */
+  function b64ToBlob(s){
+    try{
+      var bin=atob(String(s||"").replace(/\s+/g,""));
+      var arr=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+      return new Blob([arr],{type:"application/pdf"});
+    }catch(e){ return null; }
+  }
+  fetch(encodeURI(name+".b64"),{cache:"force-cache"})
+    .then(function(r){ if(!r.ok) throw new Error("b64 missing"); return r.text(); })
+    .then(function(txt){
+      var blob=b64ToBlob(txt);
+      if(blob){
+        var u=URL.createObjectURL(blob);
+        pdfUrl=u;
+        frame.src=u;
+      }
+    })
+    .catch(function(){});
+  frame.src=pdfUrl;
+  frame.addEventListener("load",function(){ if(hint) hint.style.display="none"; });
+  setTimeout(function(){
+    if(hint && hint.style.display!=="none") hint.innerHTML="若下方仍为空白，说明浏览器拦截了内嵌 PDF。<br>请点右上「原版打开」，或双击桌面上的书架再试。";
+  },4500);
+
+  function setTheme(t){
+    document.documentElement.setAttribute("data-theme",t);
+    document.getElementById("tag").textContent=(t==="dark"?"暗色":"原色");
+    try{ localStorage.setItem(KEY,t); }catch(e){}
+  }
+  var saved="dark";
+  try{ saved=localStorage.getItem(KEY)||"dark"; }catch(e){}
+  setTheme(saved==="light"?"light":"dark");
+
+  document.getElementById("btnTheme").addEventListener("click",function(){
+    setTheme(document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark");
+  });
+  document.getElementById("btnRaw").addEventListener("click",function(){
+    window.open(pdfUrl,"_blank","noopener");
+  });
+  document.getElementById("btnBack").addEventListener("click",function(){
+    location.href="../书架.html";
+  });
+})();
+</script>
+</body>
+</html>

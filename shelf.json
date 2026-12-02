@@ -1,0 +1,84 @@
+{
+  "view": "books",
+  "pathPrefix": "file:///E:/workbuddy/2026-11-22-18-07-55/book/",
+  "books": [
+    {
+      "id": "book-gamow",
+      "title": "从一到无穷大",
+      "file": "从一到无穷大_翻页阅读器.html",
+      "cover": "images/cov001_1.jpg",
+      "note": "乔治·伽莫夫 · 离线翻页版 · 20 章 / 711 页",
+      "pinned": true,
+      "created": 1
+    },
+    {
+      "id": "book-vscode",
+      "title": "VS Code 操作手册",
+      "file": "shelf_files/VSCode_操作手册.html",
+      "cover": "",
+      "note": "适配本机环境版 · 本地 HTML 手册",
+      "pinned": false,
+      "created": 2
+    },
+    {
+      "id": "book-github",
+      "title": "GitHub 操作手册",
+      "file": "shelf_files/GitHub_操作手册.html",
+      "cover": "",
+      "note": "适配本机环境版 · 本地 HTML 手册",
+      "pinned": false,
+      "created": 3
+    },
+    {
+      "id": "book-reader2025",
+      "title": "《读者》2025 年言论汇编",
+      "file": "shelf_files/读者2025年言论汇编.html",
+      "cover": "",
+      "note": "第 1—24 期全汇编 · 本地 HTML",
+      "pinned": false,
+      "created": 4
+    },
+    {
+      "id": "book-reader2024",
+      "title": "《读者》2024 年言论汇编",
+      "file": "shelf_files/读者2024年言论汇编(1).html",
+      "cover": "",
+      "note": "第 1—24 期全汇编 · 微信接收文件（已收入书架目录）",
+      "pinned": false,
+      "created": 5
+    },
+    {
+      "id": "book-math",
+      "title": "高等数学方法与技巧全书",
+      "file": "shelf_files/高等数学方法与技巧全书.pdf",
+      "cover": "",
+      "note": "PDF 工具书 · 暗色阅读器打开（可切原色 / 原版）",
+      "pinned": false,
+      "created": 6
+    },
+    {
+      "id": "book-linalg",
+      "title": "线性代数技巧方法全集",
+      "file": "shelf_files/线性代数技巧方法全集.pdf",
+      "cover": "",
+      "note": "PDF 工具书 · 暗色阅读器打开（可切原色 / 原版）",
+      "pinned": false,
+      "created": 7
+    }
+  ],
+  "links": [
+    {
+      "id": "link-gh-vscode",
+      "title": "GitHub / VSCode 快速上手资源清单",
+      "url": "https://www.workbuddy.cn/space/d/ei2Jcb2RnqnWFM5DUi3BhK",
+      "category": "资料库",
+      "tags": [
+        "GitHub",
+        "VS Code"
+      ],
+      "note": "我的资料 · 在线文档，点开后需登录 WorkBuddy",
+      "pinned": false,
+      "created": 1
+    }
+  ]
+}

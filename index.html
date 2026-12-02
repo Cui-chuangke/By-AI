@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="By AI / All did by AI — an AI-built product shelf for books and tools.">
+<title>BY AI — All did by AI</title>
+<style>
+:root{
+  --bg:#080b10; --bg2:#0d1219; --panel:#121a24; --panel2:#17212d;
+  --border:#273344; --ink:#edf1f7; --muted:#93a0b3; --accent:#d9b46a;
+  --accent2:#7dd3fc; --shadow:0 18px 50px rgba(0,0,0,.38);
+  --font:"Inter","Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--font)}
+body{
+  background:
+    radial-gradient(900px 520px at 12% -8%,rgba(217,180,106,.15),transparent 62%),
+    radial-gradient(760px 480px at 88% 4%,rgba(125,211,252,.12),transparent 60%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:34px 22px 72px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:48px}
+.brand{display:flex;align-items:center;gap:13px;font-weight:750;letter-spacing:.14em;font-size:13px}
+.mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(217,180,106,.28),rgba(125,211,252,.18));
+  border:1px solid rgba(217,180,106,.42);font-size:15px;color:var(--accent)}
+.topnav{display:flex;gap:8px;flex-wrap:wrap}
+.nav{padding:8px 13px;border:1px solid var(--border);border-radius:999px;color:var(--muted);font-size:12.5px;background:rgba(255,255,255,.02)}
+.nav:hover{color:var(--ink);border-color:var(--accent)}
+.hero{padding:22px 0 42px;border-bottom:1px solid rgba(255,255,255,.06)}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
+  color:var(--accent);background:rgba(217,180,106,.10);border:1px solid rgba(217,180,106,.28);
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+h1{font-size:clamp(38px,6.4vw,78px);line-height:1.02;margin:20px 0 16px;letter-spacing:-.045em;font-weight:800}
+h1 .dim{color:var(--muted);font-weight:500}
+.lede{max-width:720px;color:var(--muted);font-size:16px;line-height:1.85;margin:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:12px;font-size:14px;font-weight:650;
+  border:1px solid var(--border);background:var(--panel2);transition:.2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:linear-gradient(135deg,#e6c47b,#c99a43);color:#17120a;border-color:transparent}
+.stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:34px;color:var(--muted);font-size:12.5px}
+.stats b{display:block;color:var(--ink);font-size:22px;letter-spacing:-.02em;margin-bottom:4px}
+.section{margin-top:54px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}
+.section h2{font-size:22px;letter-spacing:-.02em;margin:0}
+.section p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.badge{font-size:11px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:5px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(278px,1fr));gap:18px}
+.card{position:relative;display:flex;flex-direction:column;min-height:214px;padding:20px;border-radius:18px;
+  border:1px solid var(--border);background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+  box-shadow:var(--shadow);overflow:hidden;transition:.22s}
+.card:hover{transform:translateY(-4px);border-color:rgba(217,180,106,.55);background:linear-gradient(160deg,rgba(217,180,106,.10),rgba(255,255,255,.02))}
+.card .num{position:absolute;right:16px;top:10px;font-size:46px;font-weight:800;color:rgba(255,255,255,.045);letter-spacing:-.06em}
+.ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+  background:rgba(217,180,106,.12);border:1px solid rgba(217,180,106,.30);color:var(--accent)}
+.card h3{margin:18px 0 7px;font-size:17px;letter-spacing:-.01em}
+.card .desc{color:var(--muted);font-size:13px;line-height:1.72;margin:0;flex:1}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
+.tag{font-size:10.5px;letter-spacing:.03em;color:var(--muted);border:1px solid var(--border);border-radius:6px;padding:3px 7px}
+.open{display:flex;align-items:center;gap:7px;margin-top:16px;color:var(--accent);font-size:12.5px;font-weight:650}
+.card.feature{min-height:260px;grid-column:span 2;background:linear-gradient(140deg,rgba(217,180,106,.16),rgba(125,211,252,.06) 55%,rgba(255,255,255,.02))}
+.card.feature h3{font-size:22px}
+.foot{margin-top:58px;padding-top:22px;border-top:1px solid rgba(255,255,255,.06);color:var(--muted);font-size:12px;line-height:1.8}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent2);background:rgba(125,211,252,.08);padding:2px 6px;border-radius:5px}
+@media(max-width:720px){
+  .wrap{padding:24px 16px 54px}
+  .top{margin-bottom:30px}
+  .card.feature{grid-column:span 1}
+  .stats{gap:20px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="mark">AI</span><span>BY AI / ALL DID BY AI</span></div>
+    <nav class="topnav">
+      <a class="nav" href="#products">Products</a>
+      <a class="nav" href="./书架.html">Open Shelf</a>
+      <a class="nav" href="https://github.com/Cui-chuangke/by-ai">GitHub</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <span class="kicker">AI-built showcase</span>
+    <h1>All did by <span class="dim">AI.</span></h1>
+    <p class="lede">一个由 AI 整理、转换、重组并搭建的产品陈列馆。当前陈列品是一个离线书架，以及书架里的七本书/工具书与一条资料库链接。</p>
+    <div class="actions">
+      <a class="btn primary" href="./书架.html">打开书架 <span>→</span></a>
+      <a class="btn" href="#products">浏览陈列品</a>
+    </div>
+    <div class="stats">
+      <div><b>07</b>books in shelf</div>
+      <div><b>01</b>curated link</div>
+      <div><b>02</b>mutually exclusive views</div>
+      <div><b>100%</b>AI assembled</div>
+    </div>
+  </header>
+
+  <section class="section" id="products">
+    <div class="section-head">
+      <div><h2>Products</h2><p>按产品卡片陈列，点击即可打开。</p></div>
+      <span class="badge">7 books · 1 link</span>
+    </div>
+    <div class="grid">
+      <a class="card feature" href="./书架.html">
+        <span class="num">01</span><span class="ico">▦</span>
+        <h3>书架 Shelf</h3>
+        <p class="desc">自包含的双视图书架：书籍与链接严格互斥切换，支持搜索、分类、置顶、本地存储与 JSON 备份。卡片一点即开。</p>
+        <div class="meta"><span class="tag">single HTML</span><span class="tag">dark UI</span><span class="tag">localStorage</span></div>
+        <span class="open">打开书架 →</span>
+      </a>
+
+      <a class="card" href="./从一到无穷大_翻页阅读器.html">
+        <span class="num">02</span><span class="ico">∞</span>
+        <h3>从一到无穷大</h3>
+        <p class="desc">乔治·伽莫夫经典科普。20 章、约 15.5 万字，双页对开、脚注、插图、搜索与进度记忆。</p>
+        <div class="meta"><span class="tag">EPUB → HTML</span><span class="tag">711 pages</span></div>
+        <span class="open">阅读 →</span>
+      </a>
+
+      <a class="card" href="./shelf_files/VSCode_操作手册.html">
+        <span class="num">03</span><span class="ico">V</span>
+        <h3>VS Code 操作手册</h3>
+        <p class="desc">由资料整理而成的编辑器操作手册，已注入暗色主题，适合长时间查阅。</p>
+        <div class="meta"><span class="tag">manual</span><span class="tag">dark</span></div>
+        <span class="open">查看 →</span>
+      </a>
+
+      <a class="card" href="./shelf_files/GitHub_操作手册.html">
+        <span class="num">04</span><span class="ico">G</span>
+        <h3>GitHub 操作手册</h3>
+        <p class="desc">仓库、分支、提交与协作流程的快速参考，已注入暗色主题。</p>
+        <div class="meta"><span class="tag">manual</span><span class="tag">dark</span></div>
+        <span class="open">查看 →</span>
+      </a>
+
+      <a class="card" href="./shelf_files/读者2025年言论汇编.html">
+        <span class="num">05</span><span class="ico">读</span>
+        <h3>《读者》2025 言论汇编</h3>
+        <p class="desc">年度言论汇编网页版，已补上暗色主题，保留原有章节与检索结构。</p>
+        <div class="meta"><span class="tag">archive</span><span class="tag">2025</span></div>
+        <span class="open">阅读 →</span>
+      </a>
+
+      <a class="card" href="./shelf_files/读者2024年言论汇编(1).html">
+        <span class="num">06</span><span class="ico">读</span>
+        <h3>《读者》2024 言论汇编</h3>
+        <p class="desc">2024 年度言论汇编网页版，同一套暗色阅读体验。</p>
+        <div class="meta"><span class="tag">archive</span><span class="tag">2024</span></div>
+        <span class="open">阅读 →</span>
+      </a>
+
+      <a class="card" href="./shelf_files/pdf_dark_viewer.html?f=%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E6%96%B9%E6%B3%95%E4%B8%8E%E6%8A%80%E5%B7%A7%E5%85%A8%E4%B9%A6.pdf&amp;t=%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E6%96%B9%E6%B3%95%E4%B8%8E%E6%8A%80%E5%B7%A7%E5%85%A8%E4%B9%A6">
+        <span class="num">07</span><span class="ico">∑</span>
+        <h3>高等数学方法与技巧全书</h3>
+        <p class="desc">数学工具书 PDF。通过暗色包装页阅读，可切换原色与反色，也可调起浏览器原生 PDF 阅读器。</p>
+        <div class="meta"><span class="tag">PDF</span><span class="tag">dark viewer</span></div>
+        <span class="open">阅读 →</span>
+      </a>
+
+      <a class="card" href="./shelf_files/pdf_dark_viewer.html?f=%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E6%8A%80%E5%B7%A7%E6%96%B9%E6%B3%95%E5%85%A8%E9%9B%86.pdf&amp;t=%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E6%8A%80%E5%B7%A7%E6%96%B9%E6%B3%95%E5%85%A8%E9%9B%86">
+        <span class="num">08</span><span class="ico">A</span>
+        <h3>线性代数技巧方法全集</h3>
+        <p class="desc">54 页线性代数工具书 PDF，当前为 (2) 版。同样使用暗色包装页，适合夜间查阅。</p>
+        <div class="meta"><span class="tag">PDF</span><span class="tag">54 pages</span></div>
+        <span class="open">阅读 →</span>
+      </a>
+
+      <a class="card" href="https://www.workbuddy.cn/space/d/ei2Jcb2RnqnWFM5DUi3BhK" target="_blank" rel="noopener">
+        <span class="num">09</span><span class="ico">↗</span>
+        <h3>GitHub / VSCode 资源清单</h3>
+        <p class="desc">资料库中的在线文档，汇总 GitHub 与 VS Code 快速上手资源。新标签页打开。</p>
+        <div class="meta"><span class="tag">link</span><span class="tag">resource list</span></div>
+        <span class="open">访问 →</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    BY AI · All did by AI. 内容由 AI 从既有 HTML / PDF / 资料链接重组为产品陈列馆。<br>
+    本地使用：打开 <code>书架.html</code>；在线陈列：当前页 <code>index.html</code>。
+  </footer>
+</div>
+</body>
+</html>
