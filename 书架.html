@@ -183,9 +183,9 @@ textarea{resize:vertical;line-height:1.65}
 <script>
 (function(){
 "use strict";
-const KEY="workbuddy_shelf_v4";
+const KEY="workbuddy_shelf_v5";
 /* 历史版本按新→旧排列；首次升级时从最近的一份迁移用户已有条目 */
-const OLD_KEYS=["workbuddy_shelf_v3","workbuddy_shelf_v2","workbuddy_shelf_v1"];
+const OLD_KEYS=["workbuddy_shelf_v4","workbuddy_shelf_v3","workbuddy_shelf_v2","workbuddy_shelf_v1"];
 const DIR="shelf_files/";
 const DEFAULT={
   view:"books",
@@ -203,8 +203,8 @@ const DEFAULT={
      note:"第 1—24 期全汇编 · 微信接收文件（已收入书架目录）",pinned:false,created:5},
     {id:"book-math",title:"高等数学方法与技巧全书",file:DIR+"高等数学方法与技巧全书.pdf",cover:"",
      note:"PDF 工具书 · 浏览器内置阅读器打开",pinned:false,created:6},
-    {id:"book-linalg",title:"线性代数技巧方法全集（修订版）",file:DIR+"线性代数技巧方法全集_修订版.html",cover:"",
-     note:"系统校订版 · 19 处修正 / 19 个详解问答 / 10 张矢量图",pinned:false,created:7}
+    {id:"book-linalg",title:"线性代数技巧方法全集",file:DIR+"线性代数技巧方法全集.html",cover:"",
+     note:"同济七版 · 六章全覆盖 · 期末冲刺 + 竞赛拔高",pinned:false,created:7}
   ],
   links:[
     {id:"link-gh-vscode",title:"GitHub / VSCode 快速上手资源清单",
@@ -237,7 +237,7 @@ function load(){
         if(typeof d.pathPrefix==="string"&&d.pathPrefix) m.pathPrefix=d.pathPrefix;
         const ob=Array.isArray(d.books)?d.books:[], ol=Array.isArray(d.links)?d.links:[];
         const nl=DEFAULT.books.find(x=>x.id==="book-linalg");
-        /* v4：把旧 PDF 条目就地升级为修订版，避免同一本书出现两份 */
+        /* v5：把线代条目就地换成定本，避免同一本书出现多份 */
         m.books=ob.map(x=>{
           if(x && (x.id==="book-linalg" || /线性代数技巧方法全集\.pdf$/.test(String(x.file||"")))){
             return Object.assign({},x,{title:nl.title,file:nl.file,note:nl.note});
