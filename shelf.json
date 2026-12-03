@@ -58,10 +58,10 @@
     },
     {
       "id": "book-linalg",
-      "title": "线性代数技巧方法全集",
-      "file": "shelf_files/线性代数技巧方法全集.html",
+      "title": "线性代数：从箭头到特征值",
+      "file": "shelf_files/线性代数：从箭头到特征值.html",
       "cover": "",
-      "note": "同济七版 · 六章全覆盖 · 期末冲刺 + 竞赛拔高",
+      "note": "插图讲解版 · 向量、行列式、方程组、相关性与特征值 · 21 幅几何插图",
       "pinned": false,
       "created": 7
     }
