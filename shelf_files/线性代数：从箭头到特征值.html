@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>线性代数：从箭头到特征值</title><style>
+:root{
+  --bg:#ffffff;--bg2:#f7f8fa;--panel:#f4f6f8;--panel2:#eef2f6;--border:#d8dee6;
+  --ink:#1a1d21;--muted:#5b6672;--accent:#3f6fa8;--accent2:#3f6fa8;--warn:#8a5a2b;
+  --ok:#2f6b4f;--font:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);
+  color:var(--ink);font-family:var(--font);line-height:1.85;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr);max-width:1560px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:26px 16px 60px;border-right:1px solid var(--border);background:var(--bg2)}
+nav h2{font-size:12px;letter-spacing:.18em;color:var(--accent);margin:0 0 14px}
+nav a{display:block;color:var(--muted);font-size:12.5px;padding:4px 9px;border-radius:6px;line-height:1.6}
+nav a:hover{background:var(--panel);color:var(--ink);text-decoration:none}
+nav a.lv1{color:var(--accent);font-weight:650;font-size:13px;margin-top:14px;letter-spacing:.02em}
+nav a.lv3{padding-left:24px;font-size:11.8px;color:#84909d}
+main{padding:44px clamp(20px,4vw,64px) 110px;min-width:0}
+main > *{max-width:780px}
+main > table,main > .svgbox,main > figure{max-width:920px}
+.hero{border-bottom:1px solid var(--border);padding-bottom:26px;margin-bottom:10px;max-width:920px}
+.tag{display:inline-block;font-size:11px;letter-spacing:.16em;color:var(--accent);border:1px solid rgba(63,111,168,.28);
+  background:rgba(63,111,168,.05);border-radius:999px;padding:4px 12px}
+h1{font-size:clamp(30px,4.4vw,52px);line-height:1.14;margin:18px 0 10px;letter-spacing:-.035em}
+.hero p{color:var(--muted);margin:6px 0;font-size:15px}
+h1[id]{font-size:clamp(26px,3.6vw,40px);margin:74px 0 8px;padding-top:26px;border-top:1px solid var(--border);letter-spacing:-.03em}
+h1[id]:after{content:"";display:block;width:56px;height:3px;margin-top:14px;border-radius:2px;background:var(--accent)}
+h2{font-size:23px;margin:44px 0 14px;letter-spacing:-.02em;color:var(--ink)}
+h3{font-size:18px;margin:30px 0 10px;color:var(--accent)}
+h4{font-size:15.5px;margin:22px 0 8px;color:#33404f}
+h4.ex{font-size:16.5px;margin:30px 0 13px;padding:6px 0 6px 13px;border-left:3px solid var(--accent);color:var(--accent);letter-spacing:.01em}
+p{margin:12px 0}
+ul,ol{padding-left:24px;margin:12px 0}
+li{margin:6px 0}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#284b73;background:rgba(63,111,168,.06);
+  padding:1px 5px;border-radius:4px;font-size:.94em}
+strong{color:var(--ink);font-weight:650}
+sup,sub{font-size:.72em;line-height:0}
+table{border-collapse:collapse;width:100%;margin:18px 0;font-size:13.6px;background:#fff}
+th,td{border:1px solid var(--border);padding:9px 12px;vertical-align:top;text-align:left}
+th{background:var(--panel2);color:var(--ink);font-weight:650}
+tr:nth-child(even) td{background:var(--bg2)}
+.note{border-left:3px solid var(--accent);background:rgba(63,111,168,.05);padding:11px 16px;margin:18px 0;
+  border-radius:0 8px 8px 0;color:#37414d;font-size:14.6px}
+.warn{border-left-color:var(--warn);background:rgba(138,90,43,.05);color:#6d5236}
+.ok{border-left-color:var(--ok);background:rgba(47,107,79,.05);color:#335846}
+figure{margin:26px 0}
+.svgbox{border:1px solid var(--border);border-radius:8px;background:#fff;padding:14px 14px 4px}
+.svgbox svg{display:block;width:100%;height:auto}
+figcaption{margin-top:10px;padding-left:2px;color:var(--muted);font-size:13.2px;line-height:1.7}
+figcaption b{color:var(--accent);font-weight:650;margin-right:2px}
+.foot{margin-top:80px;padding-top:22px;border-top:1px solid var(--border);color:var(--muted);font-size:12.5px}
+.progress{position:fixed;left:0;top:0;height:3px;background:var(--accent);z-index:99;width:0}
+.top{position:fixed;right:22px;bottom:26px;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);
+  background:#fff;color:var(--accent);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;opacity:0;pointer-events:none;transition:.25s;font-size:15px}
+.top.on{opacity:1;pointer-events:auto}
+@media(min-width:1081px) and (max-width:1380px){
+  .layout{grid-template-columns:238px minmax(0,1fr)}
+  nav{padding:22px 12px 50px}
+  nav a{font-size:12px}
+}
+@media(max-width:1080px){
+  .layout{grid-template-columns:1fr}
+  nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border);padding:14px;max-height:44vh}
+  main{padding:26px 18px 80px}
+  h1[id]{margin-top:52px}
+}
+@media print{
+  nav,.progress,.top{display:none}
+  body{background:#fff;color:#111}
+  .layout{display:block}
+  main{padding:0}
+  main > *{max-width:none}
+  figure{break-inside:avoid}
+  table{font-size:11px}
+}
+</style></head><body>
+<div class="progress" id="pg"></div>
+<div class="layout"><nav><h2>目 录</h2><a class="lv2" href="#前言-一条主线">前言：一条主线</a>
+<a class="lv3" href="#记号约定">记号约定</a>
+<a class="lv1" href="#第零章-向量-组合与秩">第零章　向量、组合与秩</a>
+<a class="lv2" href="#0-1-向量是箭头">0.1 向量是箭头</a>
+<a class="lv2" href="#0-2-线性组合">0.2 线性组合</a>
+<a class="lv2" href="#0-3-张成">0.3 张成</a>
+<a class="lv2" href="#0-4-矩阵的两个视角">0.4 矩阵的两个视角</a>
+<a class="lv2" href="#0-5-秩-独立方向的个数">0.5 秩：独立方向的个数</a>
+<a class="lv2" href="#0-6-矩阵是动作-不是表格">0.6 矩阵是动作，不是表格</a>
+<a class="lv2" href="#0-7-四个子空间-先看地图">0.7 四个子空间：先看地图</a>
+<a class="lv2" href="#0-8-术语索引">0.8 术语索引</a>
+<a class="lv1" href="#第一章-行列式">第一章　行列式</a>
+<a class="lv2" href="#1-1-行列式是体积">1.1 行列式是体积</a>
+<a class="lv2" href="#1-2-三条性质就是三种动作">1.2 三条性质就是三种动作</a>
+<a class="lv2" href="#1-3-降阶展开-为什么是余子式">1.3 降阶展开：为什么是余子式</a>
+<a class="lv2" href="#1-4-十二种算法-按识别信号取用">1.4 十二种算法：按识别信号取用</a>
+<a class="lv3" href="#方法一-化三角形">方法一：化三角形</a>
+<a class="lv3" href="#方法二-造零-降阶">方法二：造零 + 降阶</a>
+<a class="lv3" href="#方法三-特殊形状套公式">方法三：特殊形状套公式</a>
+<a class="lv3" href="#方法四-范德蒙德">方法四：范德蒙德</a>
+<a class="lv3" href="#方法五-爪型">方法五：爪型</a>
+<a class="lv3" href="#方法六-各行之和相等">方法六：各行之和相等</a>
+<a class="lv3" href="#方法七-加边法">方法七：加边法</a>
+<a class="lv3" href="#方法八-递推">方法八：递推</a>
+<a class="lv3" href="#方法九-拆项">方法九：拆项</a>
+<a class="lv3" href="#方法十-归纳">方法十：归纳</a>
+<a class="lv3" href="#方法十一-抽象行列式的五个公式">方法十一：抽象行列式的五个公式</a>
+<a class="lv3" href="#方法十二-用特征值算">方法十二：用特征值算</a>
+<a class="lv2" href="#1-5-易错清单">1.5 易错清单</a>
+<a class="lv2" href="#1-6-本章关系网">1.6 本章关系网</a>
+<a class="lv1" href="#第二章-矩阵与线性变换">第二章　矩阵与线性变换</a>
+<a class="lv2" href="#2-1-矩阵乘法是复合">2.1 矩阵乘法是复合</a>
+<a class="lv2" href="#2-2-三条-没有-及其根源">2.2 三条"没有"及其根源</a>
+<a class="lv2" href="#2-3-转置-为什么顺序要反过来">2.3 转置：为什么顺序要反过来</a>
+<a class="lv2" href="#2-4-逆矩阵-撤销">2.4 逆矩阵：撤销</a>
+<a class="lv3" href="#求逆的五种方法">求逆的五种方法</a>
+<a class="lv2" href="#2-5-伴随矩阵">2.5 伴随矩阵</a>
+<a class="lv2" href="#2-6-矩阵的幂">2.6 矩阵的幂</a>
+<a class="lv3" href="#秩-1-矩阵">秩 1 矩阵</a>
+<a class="lv3" href="#可对角化矩阵">可对角化矩阵</a>
+<a class="lv3" href="#二项式展开">二项式展开</a>
+<a class="lv2" href="#2-7-易错清单">2.7 易错清单</a>
+<a class="lv1" href="#第三章-线性方程组">第三章　线性方程组</a>
+<a class="lv2" href="#3-1-同一件事的两张图">3.1 同一件事的两张图</a>
+<a class="lv2" href="#3-2-秩与解的存在性">3.2 秩与解的存在性</a>
+<a class="lv2" href="#3-3-解的结构">3.3 解的结构</a>
+<a class="lv2" href="#3-4-消元的六个步骤">3.4 消元的六个步骤</a>
+<a class="lv2" href="#3-5-基础解系">3.5 基础解系</a>
+<a class="lv2" href="#3-6-含参数的讨论">3.6 含参数的讨论</a>
+<a class="lv2" href="#3-7-克拉默法则">3.7 克拉默法则</a>
+<a class="lv2" href="#3-8-易错清单">3.8 易错清单</a>
+<a class="lv1" href="#第四章-向量组的线性相关性">第四章　向量组的线性相关性</a>
+<a class="lv2" href="#4-1-相关就是有冗余">4.1 相关就是有冗余</a>
+<a class="lv2" href="#4-2-判定方法">4.2 判定方法</a>
+<a class="lv2" href="#4-3-用定义证无关">4.3 用定义证无关</a>
+<a class="lv2" href="#4-4-极大无关组">4.4 极大无关组</a>
+<a class="lv2" href="#4-5-向量组等价">4.5 向量组等价</a>
+<a class="lv2" href="#4-6-必背结论">4.6 必背结论</a>
+<a class="lv2" href="#4-7-易错清单">4.7 易错清单</a>
+<a class="lv1" href="#第五章-特征值-相似与二次型">第五章　特征值、相似与二次型</a>
+<a class="lv2" href="#5-1-特征向量-不转向的方向">5.1 特征向量：不转向的方向</a>
+<a class="lv2" href="#5-2-计算流程">5.2 计算流程</a>
+<a class="lv2" href="#5-3-两个必做的验算">5.3 两个必做的验算</a>
+<a class="lv2" href="#5-4-特征值的运算性质">5.4 特征值的运算性质</a>
+<a class="lv2" href="#5-5-相似-同一个变换换了坐标">5.5 相似：同一个变换换了坐标</a>
+<a class="lv2" href="#5-6-可对角化">5.6 可对角化</a>
+<a class="lv2" href="#5-7-实对称矩阵">5.7 实对称矩阵</a>
+<a class="lv2" href="#5-8-施密特正交化">5.8 施密特正交化</a>
+<a class="lv2" href="#5-9-二次型的矩阵写法">5.9 二次型的矩阵写法</a>
+<a class="lv2" href="#5-10-化标准形">5.10 化标准形</a>
+<a class="lv2" href="#5-11-正定">5.11 正定</a>
+<a class="lv2" href="#5-12-相似-合同-等价">5.12 相似、合同、等价</a>
+<a class="lv2" href="#5-13-易错清单">5.13 易错清单</a>
+<a class="lv1" href="#第六章-线性空间与线性变换">第六章　线性空间与线性变换</a>
+<a class="lv2" href="#6-1-从箭头到向量">6.1 从箭头到向量</a>
+<a class="lv2" href="#6-2-基与坐标">6.2 基与坐标</a>
+<a class="lv2" href="#6-3-过渡矩阵">6.3 过渡矩阵</a>
+<a class="lv2" href="#6-4-线性变换的矩阵">6.4 线性变换的矩阵</a>
+<a class="lv2" href="#6-5-核与像">6.5 核与像</a>
+<a class="lv2" href="#6-6-同构">6.6 同构</a>
+<a class="lv2" href="#6-7-易错清单">6.7 易错清单</a>
+<a class="lv1" href="#第七章-证明题的六种走法">第七章　证明题的六种走法</a>
+<a class="lv2" href="#7-1-证线性无关">7.1 证线性无关</a>
+<a class="lv2" href="#7-2-证可逆">7.2 证可逆</a>
+<a class="lv2" href="#7-3-证秩相等">7.3 证秩相等</a>
+<a class="lv2" href="#7-4-证正定">7.4 证正定</a>
+<a class="lv2" href="#7-5-证相似与合同">7.5 证相似与合同</a>
+<a class="lv2" href="#7-6-举反例">7.6 举反例</a>
+<a class="lv2" href="#7-7-六种走法的选择">7.7 六种走法的选择</a></nav>
+<main><header class="hero"><span class="tag">同济《工程数学·线性代数》第七版</span>
+<h1>线性代数：从箭头到特征值</h1>
+<p>从箭头、张成、秩一路讲到特征值与二次型，每个概念先讲清几何来历，再给算法与例题。</p>
+<p>全书 21 幅插图，都放在概念第一次出现的地方；40 道例题跟着知识点走，讲完即练。</p>
+</header>
+<h2 id="前言-一条主线">前言：一条主线</h2>
+<p>线性代数看起来是一堆互不相干的计算：行列式、矩阵、秩、方程组、特征值。它们其实是同一个问题的五种问法。</p>
+<p>给定一个矩阵 <code>A</code> 和一个向量 <code>b</code>，问 <code>Ax=b</code> 有没有解、有几个解。这个问题可以翻译成：<code>b</code> 是否落在 <code>A</code> 的各列所能拼出的范围里？那个范围有多大？有几维？于是有了<strong>秩</strong>和<strong>列空间</strong>。若解不唯一，多出来的解长什么样？于是有了<strong>零空间</strong>和<strong>基础解系</strong>。当 <code>b=0</code> 时，非零解存在与否，等价于各列是否<strong>线性相关</strong>，也等价于 <code>det(A)</code> 是否为 0。而 <code>det(A)</code> 同时又是体积放大率，是矩阵可逆的判据。再往下一层，"反复做同一个变换会怎样"，就得到<strong>特征值</strong>；"换一组坐标描述同一个变换"，就得到<strong>相似</strong>；"把二次型化简成平方和"，就得到<strong>合同</strong>与<strong>正定</strong>。</p>
+<p>这条链上的每个概念，都是同一件事的另一种语言。全书按这条链展开，而不是按教材章节平均用力。</p>
+<p>读懂这本书需要两个准备：一是接受"矩阵是空间的一个动作"，二是习惯在行视角和列视角之间切换。第零章专门做这两件事，如果对向量和秩还很陌生，请从那里开始。</p>
+<h3 id="记号约定">记号约定</h3>
+<table><thead><tr><th>本书写法</th><th>教材写法</th><th>名称</th><th>含义与前提</th></tr></thead><tbody>
+<tr><td><code>det(A)</code></td><td><code>|A|</code></td><td>行列式</td><td>方阵对应的一个数，几何上是体积放大率</td></tr>
+<tr><td><code>adj(A)</code></td><td><code>A*</code></td><td>伴随矩阵</td><td>代数余子式转置拼成，满足 <code>adj(A)A=det(A)E</code></td></tr>
+<tr><td><code>A⁻¹</code></td><td>同</td><td>逆矩阵</td><td>满足 <code>AA⁻¹=E</code>，存在条件是 <code>det(A)≠0</code></td></tr>
+<tr><td><code>Aᵀ</code></td><td>同</td><td>转置</td><td>行列互换</td></tr>
+<tr><td><code>Aᵏ</code></td><td>同</td><td>矩阵的幂</td><td><code>k</code> 个 <code>A</code> 连乘，<code>A</code> 为方阵；<code>A⁰=E</code></td></tr>
+<tr><td><code>E</code></td><td>同</td><td>单位矩阵</td><td>对角线为 1，其余为 0</td></tr>
+<tr><td><code>O</code></td><td>同</td><td>零矩阵</td><td>元素全为 0</td></tr>
+<tr><td><code>r(A)</code></td><td>同</td><td>秩</td><td>独立方向的个数</td></tr>
+<tr><td><code>tr(A)</code></td><td>同</td><td>迹</td><td>主对角线元素之和，也等于特征值之和</td></tr>
+<tr><td><code>‖α‖</code></td><td>同</td><td>向量长度</td><td><code>√(αᵀα)</code>，是数，<strong>不是行列式</strong></td></tr>
+<tr><td><code>N(A)</code></td><td>同</td><td>零空间</td><td><code>Ax=0</code> 的全部解</td></tr>
+</tbody></table>
+<div class="note warn">两个容易混的记号：<code>det(A)</code> 是方阵的行列式，<code>‖α‖</code> 是向量的长度。二者都用到竖线，含义完全不同，<code>‖βᵢ‖</code> 绝不能当成行列式。</div>
+<h1 id="第零章-向量-组合与秩">第零章　向量、组合与秩</h1>
+<h2 id="0-1-向量是箭头">0.1 向量是箭头</h2>
+<p>一个 <code>n</code> 维列向量就是一列有序的数：</p>
+<p><code>α = (a₁, a₂, …, aₙ)ᵀ</code></p>
+<p>书写上竖排，是为了配合矩阵乘法的形状规则：<code>(m×n)(n×1)=(m×1)</code>。教材把列向量定为默认，<code>Ax=b</code> 里的 <code>x</code>、<code>b</code> 才能和 <code>A</code> 的列自然对齐。行向量只是把它横过来写，转置就是这次翻转。</p>
+<p>但一列数并不是它最重要的身份。几何上，<code>n</code> 维列向量是从原点出发的一根箭头，箭头尖的坐标就是这列数。<code>(3,2)ᵀ</code> 是平面上指向右上方的那根箭头；<code>(1,1,1)ᵀ</code> 是空间里穿过立方体的体对角线。</p>
+<figure class="fig" data-fig="vec-add"><div class="svgbox"><svg viewBox="0 35.2 680 191.8" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><path d="M54.0 208.0L54.0 68.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M82.0 208.0L82.0 68.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M110.0 208.0L110.0 68.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M138.0 208.0L138.0 68.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M166.0 208.0L166.0 68.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M194.0 208.0L194.0 68.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M222.0 208.0L222.0 68.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M54.0 208.0L222.0 208.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M54.0 180.0L222.0 180.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M54.0 152.0L222.0 152.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M54.0 124.0L222.0 124.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M54.0 96.0L222.0 96.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M54.0 68.0L222.0 68.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M54.0 180.0L222.0 180.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M110.0 208.0L110.0 68.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><polygon points="110.0,180.0 194.0,152.0 222.0,96.0 138.0,124.0" fill="rgba(138,90,43,.10)" stroke="#d8dee6" stroke-width="1" opacity="1" stroke-dasharray="4 3"/><path d="M110.0 180.0L185.9 154.7" stroke="#3f6fa8" stroke-width="2.4" fill="none" stroke-linecap="round"/><polygon points="194.0,152.0 187.0,157.8 184.9,151.6" fill="#3f6fa8"/><path d="M194.0 152.0L218.2 103.6" stroke="#3f6fa8" stroke-width="2.4" fill="none" stroke-linecap="round"/><polygon points="222.0,96.0 221.1,105.0 215.3,102.2" fill="#3f6fa8"/><path d="M110.0 180.0L134.2 131.6" stroke="#8a5a2b" stroke-width="2.4" fill="none" stroke-linecap="round"/><polygon points="138.0,124.0 137.1,133.0 131.3,130.2" fill="#8a5a2b"/><path d="M138.0 124.0L213.9 98.7" stroke="#8a5a2b" stroke-width="2.4" fill="none" stroke-linecap="round"/><polygon points="222.0,96.0 215.0,101.8 212.9,95.6" fill="#8a5a2b"/><path d="M110.0 180.0L215.2 101.1" stroke="#2f6b4f" stroke-width="2.6" fill="none" stroke-linecap="round"/><polygon points="222.0,96.0 217.1,103.7 213.3,98.5" fill="#2f6b4f"/><rect x="176.1" y="153.5" width="14.9" height="19.5" rx="3" fill="#ffffff" opacity=".9"/><text x="188.0" y="168.0" fill="#3f6fa8" font-size="12.5" text-anchor="end" font-weight="600" opacity="1">a</text><rect x="131.0" y="101.5" width="14.9" height="19.5" rx="3" fill="#ffffff" opacity=".9"/><text x="134.0" y="116.0" fill="#8a5a2b" font-size="12.5" text-anchor="start" font-weight="600" opacity="1">b</text><rect x="223.0" y="72.0" width="27.8" height="19.0" rx="3" fill="#ffffff" opacity=".9"/><text x="226.0" y="86.0" fill="#2f6b4f" font-size="12" text-anchor="start" font-weight="600" opacity="1">a+b</text><text x="250.0" y="118.0" fill="#5b6672" font-size="11" text-anchor="start" font-weight="400" opacity="1">a、b 首尾相接</text><text x="250.0" y="138.0" fill="#5b6672" font-size="11" text-anchor="start" font-weight="400" opacity="1">和就是从原点到对角的箭头</text><text x="250.0" y="164.0" fill="#8a5a2b" font-size="11.5" text-anchor="start" font-weight="400" opacity="1">(3,1) + (1,2) = (4,3)</text><text x="250.0" y="184.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">坐标直接对应相加</text><path d="M453.0 206.0L453.0 102.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M479.0 206.0L479.0 102.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M505.0 206.0L505.0 102.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M531.0 206.0L531.0 102.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M557.0 206.0L557.0 102.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M583.0 206.0L583.0 102.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M453.0 206.0L583.0 206.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M453.0 180.0L583.0 180.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M453.0 154.0L583.0 154.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M453.0 128.0L583.0 128.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M453.0 102.0L583.0 102.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M453.0 180.0L583.0 180.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M505.0 206.0L505.0 102.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M505.0 180.0L551.0 134.0" stroke="#3f6fa8" stroke-width="2.4" fill="none" stroke-linecap="round"/><polygon points="557.0,128.0 553.3,136.3 548.7,131.7" fill="#3f6fa8"/><path d="M505.0 180.0L485.0 200.0" stroke="#9c4a3c" stroke-width="2.4" fill="none" stroke-linecap="round"/><polygon points="479.0,206.0 482.7,197.7 487.3,202.3" fill="#9c4a3c"/><text x="455.0" y="60.0" fill="#5b6672" font-size="11" text-anchor="start" font-weight="400" opacity="1">数乘：方向不变，只改长度</text><rect x="558.0" y="116.0" width="21.2" height="19.0" rx="3" fill="#ffffff" opacity=".9"/><text x="561.0" y="130.0" fill="#3f6fa8" font-size="12" text-anchor="start" font-weight="600" opacity="1">2a</text><rect x="447.4" y="196.0" width="26.6" height="19.0" rx="3" fill="#ffffff" opacity=".9"/><text x="471.0" y="210.0" fill="#9c4a3c" font-size="12" text-anchor="end" font-weight="600" opacity="1">−a</text></svg></div><figcaption><b>图 0-1</b>　向量加法与数乘。两根箭头首尾相接，和就是从原点到对角的箭头，坐标逐个相加；数乘只改变长度，负系数把方向反过来。</figcaption></figure>
+<p>这个视角一旦建立，"向量加"就不再是机械地加坐标，而是把两根箭头接起来；"数乘"也不再是乘一个数，而是沿原方向伸缩。后面所有的线性组合、张成、线性变换，都建立在这两个动作上。</p>
+<h4 id="例-0-1-向量加法与数乘的坐标运算" class="ex">例 0-1　向量加法与数乘的坐标运算</h4>
+<p>设 <code>α=(1,2)ᵀ</code>，<code>β=(3,−1)ᵀ</code>，求 <code>2α−β</code> 并在图上说明。</p>
+<p><strong>解</strong>　逐坐标运算：</p>
+<p><code>2α−β = 2(1,2)ᵀ − (3,−1)ᵀ = (2−3, 4+1)ᵀ = (−1,5)ᵀ</code></p>
+<p>几何上，先把 <code>α</code> 沿原方向拉长到 2 倍得 <code>(2,4)ᵀ</code>，再把 <code>β</code> 反向得 <code>(−3,1)ᵀ</code>，两根首尾相接，终点是 <code>(−1,5)ᵀ</code>。</p>
+<div class="note ok">检验：结果加上 <code>β</code> 应回到 <code>2α</code>，即 <code>(−1,5)+(3,1)=(2,4)=2α</code> ✓</div>
+<h2 id="0-2-线性组合">0.2 线性组合</h2>
+<p>给一组向量 <code>α₁,…,αₛ</code> 和一组数 <code>k₁,…,kₛ</code>，把每根箭头按自己的系数伸缩再首尾相接，得到</p>
+<p><code>k₁α₁ + k₂α₂ + ⋯ + kₛαₛ</code></p>
+<p>这叫这组向量的一个<strong>线性组合</strong>。系数可以取任意实数，包括 0 和负数，所以"组合"能到达的地方往往比原来的箭头多得多。</p>
+<p>矩阵乘向量 <code>Ax</code> 就是一次线性组合：把 <code>A</code> 的列向量按 <code>x</code> 的分量加权相加。写开来看，</p>
+<p><code>Ax = x₁α₁ + x₂α₂ + ⋯ + xₙαₙ</code></p>
+<p>其中 <code>αⱼ</code> 是 <code>A</code> 的第 <code>j</code> 列。这条式子是整门课最有用的一行字：它把"矩阵乘向量"从一堆乘法加法，变成了"用 <code>x</code> 的分量去调配 <code>A</code> 的各列"。</p>
+<h4 id="例-0-2-用线性组合表示向量" class="ex">例 0-2　用线性组合表示向量</h4>
+<p>设 <code>α₁=(1,2,1)ᵀ</code>，<code>α₂=(2,3,1)ᵀ</code>，<code>α₃=(1,1,0)ᵀ</code>，<code>β=(3,4,2)ᵀ</code>。问 <code>β</code> 能否由 <code>α₁,α₂,α₃</code> 线性表示？</p>
+<p><strong>解</strong>　按列拼成 <code>A=(α₁,α₂,α₃)</code>，解 <code>Ax=β</code>：</p>
+<p><code>[A|β] = [[1,2,1,3],[2,3,1,4],[1,1,0,2]]</code></p>
+<p><code>r₂−2r₁</code>、<code>r₃−r₁</code> 得 <code>[[1,2,1,3],[0,−1,−1,−2],[0,−1,−1,−1]]</code>；再 <code>r₃−r₂</code> 得 <code>[[1,2,1,3],[0,−1,−1,−2],[0,0,0,1]]</code>。</p>
+<p>最后一行是 <code>0=1</code>，矛盾，故方程组无解，<code>β</code> <strong>不能</strong>由这三个向量线性表示。</p>
+<div class="note ok">几何解释：<code>α₃=α₂−α₁</code>，三向量共面；而 <code>α₁</code> 满足 <code>x₁−x₂+x₃=0</code>，<code>β</code> 代入得 <code>3−4+2=1≠0</code>，不在该平面上。行变换冒出的 <code>0=1</code>，正是"<code>β</code> 不在张成空间里"的代数回声。</div>
+<h2 id="0-3-张成">0.3 张成</h2>
+<p>所有可能的线性组合堆成的集合，叫这组向量<strong>张成的空间</strong>，记作 <code>span{α₁,…,αₛ}</code>。</p>
+<ul>
+<li>只有一根非零箭头，无论怎么伸缩都跳不出它所在的那条直线，张成的是一条线。</li>
+<li>两根不共线的箭头，可以拼出它们所在平面上的任何一点，张成整张平面。</li>
+<li>三根不共面的箭头，可以到达空间任何一点，张成整个 <code>ℝ³</code>。</li>
+</ul>
+<figure class="fig" data-fig="span"><div class="svgbox"><svg viewBox="0 53.0 680 154.1" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><path d="M74.0 171.0L74.0 67.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M100.0 171.0L100.0 67.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M126.0 171.0L126.0 67.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M152.0 171.0L152.0 67.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M178.0 171.0L178.0 67.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M74.0 171.0L178.0 171.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M74.0 145.0L178.0 145.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M74.0 119.0L178.0 119.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M74.0 93.0L178.0 93.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M74.0 67.0L178.0 67.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M74.0 145.0L178.0 145.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M100.0 171.0L100.0 67.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M74.0 171.0L175.4 69.6" stroke="#3f6fa8" stroke-width="3.4" fill="none" opacity="0.5"/><path d="M100.0 145.0L146.0 99.0" stroke="#3f6fa8" stroke-width="2.4" fill="none" stroke-linecap="round"/><polygon points="152.0,93.0 148.3,101.3 143.7,96.7" fill="#3f6fa8"/><text x="28.0" y="192.0" fill="#5b6672" font-size="11" text-anchor="start" font-weight="400" opacity="1">一根向量 → 一条直线</text><polygon points="276.0,169.0 372.0,169.0 372.0,73.0 276.0,73.0" fill="rgba(63,111,168,.12)" stroke="none" stroke-width="2" opacity="1"/><path d="M276.0 169.0L276.0 73.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M300.0 169.0L300.0 73.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M324.0 169.0L324.0 73.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M348.0 169.0L348.0 73.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M372.0 169.0L372.0 73.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M276.0 169.0L372.0 169.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M276.0 145.0L372.0 145.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M276.0 121.0L372.0 121.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M276.0 97.0L372.0 97.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M276.0 73.0L372.0 73.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M276.0 145.0L372.0 145.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M300.0 169.0L300.0 73.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M300.0 145.0L339.9 133.0" stroke="#3f6fa8" stroke-width="2.4" fill="none" stroke-linecap="round"/><polygon points="348.0,130.6 340.8,136.1 338.9,129.9" fill="#3f6fa8"/><path d="M300.0 145.0L312.0 105.1" stroke="#8a5a2b" stroke-width="2.4" fill="none" stroke-linecap="round"/><polygon points="314.4,97.0 315.1,106.1 308.9,104.2" fill="#8a5a2b"/><text x="238.0" y="192.0" fill="#5b6672" font-size="11" text-anchor="start" font-weight="400" opacity="1">两根不共线 → 整张平面</text><path d="M494.0 171.0L494.0 67.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M520.0 171.0L520.0 67.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M546.0 171.0L546.0 67.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M572.0 171.0L572.0 67.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M598.0 171.0L598.0 67.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M494.0 171.0L598.0 171.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M494.0 145.0L598.0 145.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M494.0 119.0L598.0 119.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M494.0 93.0L598.0 93.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M494.0 67.0L598.0 67.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M494.0 145.0L598.0 145.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M520.0 171.0L520.0 67.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M494.0 176.2L577.2 67.0" stroke="#8a5a2b" stroke-width="3.4" fill="none" opacity="0.5"/><path d="M520.0 145.0L567.1 79.1" stroke="#3f6fa8" stroke-width="2.4" fill="none" stroke-linecap="round"/><polygon points="572.0,72.2 569.7,81.0 564.4,77.2" fill="#3f6fa8"/><path d="M520.0 145.0L509.1 161.3" stroke="#8a5a2b" stroke-width="2.4" fill="none" stroke-linecap="round"/><polygon points="504.4,168.4 506.4,159.5 511.8,163.1" fill="#8a5a2b"/><text x="452.0" y="192.0" fill="#5b6672" font-size="11" text-anchor="start" font-weight="400" opacity="1">两根共线 → 还是一条直线</text></svg></div><figcaption><b>图 0-2</b>　张成的三种情形。一根向量张成直线；两根不共线张成平面；两根共线仍然只是一条直线——共线的那一根没有带来新方向。</figcaption></figure>
+<p>判断张成空间有多大，只需问一句：这些箭头里，有几根是真正独立的方向？如果第三根箭头落在前两根张成的平面里，它只是前两根的某种组合，加进去也不会让张成空间变大。这个"独立方向的个数"，就是下一节的秩。</p>
+<h2 id="0-4-矩阵的两个视角">0.4 矩阵的两个视角</h2>
+<p>同一个矩阵，可以横着读，也可以竖着读。</p>
+<table><thead><tr><th>视角</th><th>怎么读</th><th>用在哪</th></tr></thead><tbody>
+<tr><td>行视角</td><td>每一行是一个方程、一个约束</td><td>解方程组、初等行变换</td></tr>
+<tr><td>列视角</td><td>每一列是一根箭头、一个去向</td><td>秩、线性相关、解的结构</td></tr>
+</tbody></table>
+<p>行视角对应"联立方程"：<code>m</code> 行就是 <code>m</code> 个条件，解要同时满足所有条件。列视角对应"拼箭头"：<code>Ax</code> 是各列按 <code>x</code> 的分量拼出来的结果，<code>b</code> 能不能被拼出来，就是方程有没有解。</p>
+<p>整门课的大量困难，都来自该换视角时没换。求秩、判相关、看解空间，用列视角；消元、讨论参数、求基础解系，用行视角。</p>
+<h2 id="0-5-秩-独立方向的个数">0.5 秩：独立方向的个数</h2>
+<p><strong>秩就是矩阵里真正独立的方向有几个。</strong></p>
+<p>三种等价读法，各有各的用处：</p>
+<ul>
+<li>行阶梯形中非零行的行数——用来<strong>算</strong>。</li>
+<li>列向量张成空间的维数——用来说明<strong>意思</strong>。</li>
+<li>最高阶非零子式的阶数——用来<strong>证</strong>。</li>
+</ul>
+<p>矩阵的列可以看作一组箭头，秩就是这组箭头里独立方向的个数。<code>r(A)=2</code> 意味着所有列都躺在一个二维平面里，不管有多少列。</p>
+<figure class="fig" data-fig="rank"><div class="svgbox"><svg viewBox="0 16.7 680 186.2" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><path d="M80.0 180.0L80.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M110.0 180.0L110.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M140.0 180.0L140.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M170.0 180.0L170.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M80.0 180.0L170.0 180.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M80.0 150.0L170.0 150.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M80.0 120.0L170.0 120.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M80.0 90.0L170.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><polygon points="110.0,150.0 140.0,150.0 140.0,120.0 110.0,120.0" fill="none" stroke="#9aa6b3" stroke-width="1.2" opacity="1" stroke-dasharray="4 3"/><polygon points="110.0,150.0 149.0,144.0 156.5,109.5 117.5,115.5" fill="rgba(138,90,43,.10)" stroke="#3f6fa8" stroke-width="1.8" opacity="1"/><text x="28.0" y="42.0" fill="#3f6fa8" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">满秩</text><text x="28.0" y="188.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">r = 2：平面还是平面</text><path d="M300.0 180.0L300.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M330.0 180.0L330.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M360.0 180.0L360.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M390.0 180.0L390.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M300.0 180.0L390.0 180.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M300.0 150.0L390.0 150.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M300.0 120.0L390.0 120.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M300.0 90.0L390.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><polygon points="330.0,150.0 360.0,150.0 360.0,120.0 330.0,120.0" fill="none" stroke="#9aa6b3" stroke-width="1.2" opacity="1" stroke-dasharray="4 3"/><polygon points="330.0,150.0 372.0,129.0 381.0,124.5 339.0,145.5" fill="rgba(138,90,43,.10)" stroke="#8a5a2b" stroke-width="1.8" opacity="1"/><text x="248.0" y="42.0" fill="#8a5a2b" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">降秩</text><text x="248.0" y="188.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">r = 1：压成一条线</text><path d="M515.0 180.0L515.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M545.0 180.0L545.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M575.0 180.0L575.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M605.0 180.0L605.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M515.0 180.0L605.0 180.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M515.0 150.0L605.0 150.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M515.0 120.0L605.0 120.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M515.0 90.0L605.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><polygon points="545.0,150.0 575.0,150.0 575.0,120.0 545.0,120.0" fill="none" stroke="#9aa6b3" stroke-width="1.2" opacity="1" stroke-dasharray="4 3"/><circle cx="545.0" cy="150.0" r="4" fill="#9c4a3c"/><text x="463.0" y="42.0" fill="#9c4a3c" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">零秩</text><text x="463.0" y="188.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">r = 0：压成一个点</text></svg></div><figcaption><b>图 0-3</b>　秩就是像的维数。满秩时平面还是平面；降秩时整个平面被压成一条线；零秩时全部压到原点。</figcaption></figure>
+<p>秩刻画的是"变换之后还剩几维"。这句话在第三章会变成解的自由度，在第五章会变成特征值 0 的重数，在第六章会变成线性空间的维数。</p>
+<h4 id="例-0-3-求矩阵的秩并解释几何意义" class="ex">例 0-3　求矩阵的秩并解释几何意义</h4>
+<p>求 <code>A=[[1,2,3],[2,4,6],[1,0,1]]</code> 的秩，说明它的三列在几何上是什么关系。</p>
+<p><strong>解</strong>　<code>r₂−2r₁ → (0,0,0)</code>，<code>r₃−r₁ → (0,−2,−2)</code>，得 <code>[[1,2,3],[0,−2,−2],[0,0,0]]</code>。非零行两行，故 <code>r(A)=2</code>。</p>
+<p>三列 <code>α₁=(1,2,1)ᵀ</code>、<code>α₂=(2,4,0)ᵀ</code>、<code>α₃=(3,6,1)ᵀ</code> 落在同一张二维平面里。核对 <code>α₁+α₂=(3,6,1)=α₃</code>，确实共面。这个变换把三维空间压扁成一张平面，垂直于该平面的方向都被压成零。</p>
+<div class="note warn">求秩只能用行变换。若做列变换，秩虽不变，但"哪几列独立"的关系会被打乱，而那恰是常问的内容。</div>
+<h2 id="0-6-矩阵是动作-不是表格">0.6 矩阵是动作，不是表格</h2>
+<p>把矩阵 <code>A</code> 乘在一个向量上，得到另一个向量。所以 <code>A</code> 的作用可以理解为：把空间里的每一点搬到另一点。这个动作有两个特点——原点不动，直线仍是直线，平行四边形仍是平行四边形。满足这两点的映射叫<strong>线性变换</strong>，而矩阵就是它的记账本。</p>
+<p>记账的方式很简单：只要知道基向量被搬到哪里，整个变换就确定了。在标准基 <code>e₁,…,eₙ</code> 下，<code>Aeⱼ</code> 恰好是 <code>A</code> 的第 <code>j</code> 列：</p>
+<p><code>Ae₁ = (a₁₁, a₂₁, …, aₘ₁)ᵀ</code></p>
+<p>也就是说，<strong>矩阵的每一列，记录了对应基向量被搬到的位置</strong>。想知道 <code>(1,0)ᵀ</code> 去哪了，看第一列；想知道 <code>(0,1)ᵀ</code> 去哪了，看第二列。其余的点由线性性决定：<code>A(x₁e₁+x₂e₂)=x₁Ae₁+x₂Ae₂</code>。</p>
+<figure class="fig" data-fig="columns"><div class="svgbox"><svg viewBox="0 43.6 680 179.6" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><path d="M108.0 192.0L108.0 64.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M140.0 192.0L140.0 64.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M172.0 192.0L172.0 64.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M204.0 192.0L204.0 64.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M236.0 192.0L236.0 64.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M108.0 192.0L236.0 192.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M108.0 160.0L236.0 160.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M108.0 128.0L236.0 128.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M108.0 96.0L236.0 96.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M108.0 64.0L236.0 64.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M108.0 160.0L236.0 160.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M140.0 192.0L140.0 64.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M140.0 160.0L163.5 160.0" stroke="#3f6fa8" stroke-width="2.2" fill="none" stroke-linecap="round"/><polygon points="172.0,160.0 163.5,163.2 163.5,156.8" fill="#3f6fa8"/><path d="M140.0 160.0L140.0 136.5" stroke="#8a5a2b" stroke-width="2.2" fill="none" stroke-linecap="round"/><polygon points="140.0,128.0 143.2,136.5 136.8,136.5" fill="#8a5a2b"/><rect x="171.0" y="138.5" width="25.8" height="18.5" rx="3" fill="#ffffff" opacity=".9"/><text x="174.0" y="152.0" fill="#3f6fa8" font-size="11.5" text-anchor="start" font-weight="400" opacity="1">e₁</text><rect x="111.2" y="118.5" width="25.8" height="18.5" rx="3" fill="#ffffff" opacity=".9"/><text x="134.0" y="132.0" fill="#8a5a2b" font-size="11.5" text-anchor="end" font-weight="400" opacity="1">e₂</text><path d="M250.0 100.0L287.5 100.0" stroke="#5b6672" stroke-width="1.8" fill="none" stroke-linecap="round"/><polygon points="296.0,100.0 287.5,103.2 287.5,96.8" fill="#5b6672"/><text x="252.0" y="88.0" fill="#5b6672" font-size="12" text-anchor="start" font-weight="600" opacity="1">A</text><path d="M384.8 211.2L466.4 81.6" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M432.8 203.2L514.4 73.6" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M480.8 195.2L562.4 65.6" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M528.8 187.2L610.4 57.6" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M384.8 211.2L528.8 187.2" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M412.0 168.0L556.0 144.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M439.2 124.8L583.2 100.8" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M466.4 81.6L610.4 57.6" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><polygon points="460.0,160.0 508.0,152.0 535.2,108.8 487.2,116.8" fill="rgba(138,90,43,.10)" stroke="#8a5a2b" stroke-width="1.8" opacity="1"/><path d="M460.0 160.0L499.6 153.4" stroke="#3f6fa8" stroke-width="2.2" fill="none" stroke-linecap="round"/><polygon points="508.0,152.0 500.1,156.6 499.1,150.2" fill="#3f6fa8"/><path d="M460.0 160.0L482.7 124.0" stroke="#8a5a2b" stroke-width="2.2" fill="none" stroke-linecap="round"/><polygon points="487.2,116.8 485.4,125.7 479.9,122.3" fill="#8a5a2b"/><rect x="513.0" y="157.0" width="31.1" height="18.0" rx="3" fill="#ffffff" opacity=".9"/><text x="516.0" y="170.0" fill="#3f6fa8" font-size="11" text-anchor="start" font-weight="400" opacity="1">列 1</text><rect x="451.1" y="105.8" width="31.1" height="18.0" rx="3" fill="#ffffff" opacity=".9"/><text x="479.2" y="118.8" fill="#8a5a2b" font-size="11" text-anchor="end" font-weight="400" opacity="1">列 2</text><text x="24.0" y="208.0" fill="#5b6672" font-size="11" text-anchor="start" font-weight="400" opacity="1">左：标准网格。右：同一个矩阵作用后，两列就是 e₁、e₂ 的新位置</text></svg></div><figcaption><b>图 0-4</b>　矩阵的两列就是基向量的去向。左边是标准网格，右边是同一个矩阵作用后的网格：格子被整体拉伸、倾斜，但网格线仍平行等距。</figcaption></figure>
+<p>有了这个视角，矩阵乘法为什么那样定义、为什么 <code>AB≠BA</code>、为什么逆矩阵是"撤销"，都不再需要背，画一张网格图就明白了。</p>
+<h4 id="例-0-4-由矩阵列读出基向量的去向" class="ex">例 0-4　由矩阵列读出基向量的去向</h4>
+<p>设 <code>A=[[2,0],[1,3]]</code>，<code>T(x)=Ax</code>。求 <code>T(e₁)</code>、<code>T(e₂)</code> 与 <code>T(1,1)ᵀ</code>。</p>
+<p><strong>解</strong>　矩阵的列就是基向量的像：</p>
+<p><code>T(e₁) = A</code> 第 1 列 <code>= (2,1)ᵀ</code>，<code>T(e₂) = A</code> 第 2 列 <code>= (0,3)ᵀ</code>。</p>
+<p>由线性性，<code>T(1,1)ᵀ = T(e₁)+T(e₂) = (2,4)ᵀ</code>。</p>
+<div class="note ok">直接验证：<code>A(1,1)ᵀ = (2·1+0·1, 1·1+3·1)ᵀ = (2,4)ᵀ</code>，与分解计算一致。</div>
+<h2 id="0-7-四个子空间-先看地图">0.7 四个子空间：先看地图</h2>
+<p>在深入学习之前，先记住与 <code>A</code> 有关的四个空间。设 <code>A</code> 是 <code>m×n</code> 矩阵，秩为 <code>r</code>：</p>
+<table><thead><tr><th>空间</th><th>定义</th><th>维数</th><th>直观</th></tr></thead><tbody>
+<tr><td>列空间 <code>C(A)</code></td><td>所有 <code>Ax</code> 的集合</td><td><code>r</code></td><td>变换能到达的地方</td></tr>
+<tr><td>零空间 <code>N(A)</code></td><td>所有 <code>Ax=0</code> 的解</td><td><code>n−r</code></td><td>被压成 0 的方向</td></tr>
+<tr><td>行空间 <code>C(Aᵀ)</code></td><td>行向量张成的空间</td><td><code>r</code></td><td>与零空间正交</td></tr>
+<tr><td>左零空间 <code>N(Aᵀ)</code></td><td>所有 <code>Aᵀy=0</code> 的解</td><td><code>m−r</code></td><td>与列空间正交</td></tr>
+</tbody></table>
+<figure class="fig" data-fig="subspaces"><div class="svgbox"><svg viewBox="0 5.7 680 229.2" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><text x="24.0" y="30.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">定义域 ℝⁿ</text><text x="366.0" y="30.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">到达空间 ℝᵐ</text><rect x="24" y="44" width="280" height="70" rx="10" fill="rgba(255,255,255,.03)" stroke="#3f6fa8"/><text x="40.0" y="70.0" fill="#3f6fa8" font-size="12.5" text-anchor="start" font-weight="600" opacity="1">行空间 C(Aᵀ)</text><text x="40.0" y="92.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">dim = r，被 A 一一搬到列空间</text><rect x="366" y="44" width="290" height="70" rx="10" fill="rgba(255,255,255,.03)" stroke="#8a5a2b"/><text x="382.0" y="70.0" fill="#8a5a2b" font-size="12.5" text-anchor="start" font-weight="600" opacity="1">列空间 C(A)</text><text x="382.0" y="92.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">dim = r，所有 Ax 能到达的地方</text><rect x="24" y="130" width="280" height="70" rx="10" fill="rgba(255,255,255,.03)" stroke="#9c4a3c"/><text x="40.0" y="156.0" fill="#9c4a3c" font-size="12.5" text-anchor="start" font-weight="600" opacity="1">零空间 N(A)</text><text x="40.0" y="178.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">dim = n − r，被压成 0 的方向</text><rect x="366" y="130" width="290" height="70" rx="10" fill="rgba(255,255,255,.03)" stroke="#2f6b4f"/><text x="382.0" y="156.0" fill="#2f6b4f" font-size="12.5" text-anchor="start" font-weight="600" opacity="1">左零空间 N(Aᵀ)</text><text x="382.0" y="178.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">dim = m − r，与列空间正交</text><path d="M308.0 79.0L351.5 79.0" stroke="#5b6672" stroke-width="1.6" fill="none" stroke-linecap="round"/><polygon points="360.0,79.0 351.5,82.2 351.5,75.8" fill="#5b6672"/><text x="316.0" y="70.0" fill="#5b6672" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">A</text><text x="24.0" y="220.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">r + (n − r) = n，r + (m − r) = m：两边的维数各自配平</text></svg></div><figcaption><b>图 0-5</b>　四个基本子空间。定义域被分成"行空间 + 零空间"两块，到达空间被分成"列空间 + 左零空间"两块；<code>A</code> 把行空间一一搬到列空间，把零空间压成一点。</figcaption></figure>
+<p>两个维数等式值得单独记住：<code>r+(n−r)=n</code>，<code>r+(m−r)=m</code>。它们说的是同一件事——定义域和到达空间各自被完整地分成两块，没有遗漏，也没有重叠。方程 <code>Ax=b</code> 有解，当且仅当 <code>b</code> 落在列空间里；解的个数，取决于零空间有多大。</p>
+<h2 id="0-8-术语索引">0.8 术语索引</h2>
+<table><thead><tr><th>术语</th><th>讲解位置</th></tr></thead><tbody>
+<tr><td>线性无关／线性相关</td><td>4.1</td></tr>
+<tr><td>极大无关组</td><td>4.4</td></tr>
+<tr><td>特征值／特征向量</td><td>5.1</td></tr>
+<tr><td>相似</td><td>5.5</td></tr>
+<tr><td>可对角化</td><td>5.6</td></tr>
+<tr><td>二次型</td><td>5.8</td></tr>
+<tr><td>正定／惯性指数</td><td>5.10</td></tr>
+<tr><td>合同</td><td>5.11</td></tr>
+<tr><td>基／维数／坐标</td><td>6.2</td></tr>
+<tr><td>过渡矩阵</td><td>6.3</td></tr>
+</tbody></table>
+<h1 id="第一章-行列式">第一章　行列式</h1>
+<h2 id="1-1-行列式是体积">1.1 行列式是体积</h2>
+<p>对一个 <code>n</code> 阶方阵，把它的 <code>n</code> 个列向量看成 <code>n</code> 根箭头。这 <code>n</code> 根箭头张成一个 <code>n</code> 维平行体——二维时是平行四边形，三维时是平行六面体。<strong>行列式就是这个平行体的有向体积。</strong></p>
+<p>二维时最直观：<code>2×2</code> 矩阵的两列是平面上的两根箭头，它们围出一个平行四边形，<code>det(A)</code> 就是这个平行四边形的面积，符号表示方向。</p>
+<figure class="fig" data-fig="det-area"><div class="svgbox"><svg viewBox="0 0.0 680 208.0" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><path d="M102.0 196.0L102.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M140.0 196.0L140.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M178.0 196.0L178.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M216.0 196.0L216.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M102.0 196.0L216.0 196.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M102.0 158.0L216.0 158.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M102.0 120.0L216.0 120.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M102.0 82.0L216.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M102.0 158.0L216.0 158.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M140.0 196.0L140.0 82.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><polygon points="140.0,158.0 178.0,158.0 178.0,120.0 140.0,120.0" fill="rgba(63,111,168,.12)" stroke="#3f6fa8" stroke-width="2" opacity="1"/><text x="150.0" y="150.0" fill="#3f6fa8" font-size="11.5" text-anchor="start" font-weight="400" opacity="1">1</text><text x="96.0" y="190.0" fill="#5b6672" font-size="11" text-anchor="start" font-weight="400" opacity="1">单位方格，面积 1</text><path d="M8120.0 -3642.0L9707.5 -3642.0" stroke="#5b6672" stroke-width="1.6" fill="none" stroke-linecap="round"/><polygon points="9716.0,-3642.0 9707.5,-3638.8 9707.5,-3645.2" fill="#5b6672"/><path d="M352.0 196.0L352.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M390.0 196.0L390.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M428.0 196.0L428.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M466.0 196.0L466.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M352.0 196.0L466.0 196.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M352.0 158.0L466.0 158.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M352.0 120.0L466.0 120.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M352.0 82.0L466.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M352.0 158.0L466.0 158.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M390.0 196.0L390.0 82.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><polygon points="390.0,158.0 466.0,142.8 488.8,97.2 412.8,112.4" fill="rgba(138,90,43,.10)" stroke="#8a5a2b" stroke-width="2" opacity="1"/><text x="452.0" y="74.0" fill="#8a5a2b" font-size="11.5" text-anchor="start" font-weight="400" opacity="1">面积 = |det A| = 2.16</text><text x="300.0" y="190.0" fill="#5b6672" font-size="11" text-anchor="start" font-weight="400" opacity="1">A 把方格拉成平行四边形，面积放大 |det A| 倍</text></svg></div><figcaption><b>图 1-1</b>　行列式是面积放大率。单位方格被 <code>A</code> 拉成平行四边形，面积放大了 <code>|det A|</code> 倍；符号表示是否翻面。</figcaption></figure>
+<p>于是"行列式等于 0"有了一句人话：<strong>有一维被压没了</strong>。两根箭头共线，平行四边形退化成线段，面积是 0；三根箭头共面，平行六面体退化成一张纸，体积是 0。这正是 4.1 节"线性相关"的几何版本。</p>
+<figure class="fig" data-fig="det-zero"><div class="svgbox"><svg viewBox="0 41.2 680 162.8" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><path d="M160.0 192.0L160.0 72.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M200.0 192.0L200.0 72.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M240.0 192.0L240.0 72.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M280.0 192.0L280.0 72.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M160.0 192.0L280.0 192.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M160.0 152.0L280.0 152.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M160.0 112.0L280.0 112.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M160.0 72.0L280.0 72.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M160.0 152.0L280.0 152.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M200.0 192.0L200.0 72.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M200.0 152.0L300.0 102.0" stroke="rgba(255,138,138,.45)" stroke-width="2.5" fill="none" stroke-dasharray="6 5" opacity="1"/><path d="M200.0 156.0L272.4 119.8" stroke="#3f6fa8" stroke-width="2.4" fill="none" stroke-linecap="round"/><polygon points="280.0,116.0 273.8,122.7 271.0,116.9" fill="#3f6fa8"/><path d="M200.0 148.0L232.4 131.8" stroke="#8a5a2b" stroke-width="2.4" fill="none" stroke-linecap="round"/><polygon points="240.0,128.0 233.8,134.7 231.0,128.9" fill="#8a5a2b"/><text x="348.0" y="66.0" fill="#5b6672" font-size="11" text-anchor="start" font-weight="400" opacity="1">第二列 = ½ × 第一列</text><text x="348.0" y="86.0" fill="#5b6672" font-size="11" text-anchor="start" font-weight="400" opacity="1">两根箭头落在同一条直线上（示意上稍作错开）</text><text x="348.0" y="112.0" fill="#9c4a3c" font-size="12" text-anchor="start" font-weight="600" opacity="1">面积 = 0，det A = 0</text><text x="348.0" y="132.0" fill="#5b6672" font-size="11" text-anchor="start" font-weight="400" opacity="1">于是两列线性相关</text></svg></div><figcaption><b>图 1-2</b>　行列式为零就是压扁。两列共线时，平行四边形塌成一条线段，没有面积；矩阵也就没有逆，因为压扁之后无法反推原来的图形。</figcaption></figure>
+<p><code>2×2</code> 的公式 <code>det(A)=ad−bc</code> 也可以从面积读出来：<code>ad</code> 是两根轴方向上的"主矩形"，<code>bc</code> 是斜出去又被减掉的那一块。两列共线时两者相等，差为 0。</p>
+<h4 id="例-1-1-二阶行列式就是面积" class="ex">例 1-1　二阶行列式就是面积</h4>
+<p>求 <code>A=[[2,1],[1,3]]</code> 的行列式，说明它把单位方格的面积变成多少。</p>
+<p><strong>解</strong>　<code>det(A) = 2·3 − 1·1 = 5</code>。</p>
+<p>几何上，<code>A</code> 的两列 <code>(2,1)ᵀ</code> 与 <code>(1,2)ᵀ</code>——注意第二列是 <code>(1,3)ᵀ</code>——围成一个平行四边形，面积是单位方格的 5 倍，且方向不变（行列式为正）。</p>
+<div class="note ok">行列式为 0 时面积塌陷。这里 5&gt;0，既没有压扁，也没有翻面。</div>
+<h2 id="1-2-三条性质就是三种动作">1.2 三条性质就是三种动作</h2>
+<p>教材列出的六条性质里，真正支撑计算的只有三条，而它们各自对应一种几何动作。</p>
+<table><thead><tr><th>性质</th><th>操作</th><th>对行列式</th><th>几何</th></tr></thead><tbody>
+<tr><td>换行（列）</td><td><code>rᵢ↔rⱼ</code></td><td>变号</td><td>翻面，体积不变</td></tr>
+<tr><td>倍乘</td><td><code>rᵢ×k</code></td><td>乘 <code>k</code></td><td>单向拉伸 <code>k</code> 倍</td></tr>
+<tr><td>倍加</td><td><code>rⱼ+k rᵢ</code></td><td>不变</td><td>剪切，底和高都不变</td></tr>
+</tbody></table>
+<figure class="fig" data-fig="det-ops"><div class="svgbox"><svg viewBox="0 16.7 680 220.5" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><path d="M71.0 194.0L71.0 92.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M105.0 194.0L105.0 92.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M139.0 194.0L139.0 92.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M173.0 194.0L173.0 92.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M71.0 194.0L173.0 194.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M71.0 160.0L173.0 160.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M71.0 126.0L173.0 126.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M71.0 92.0L173.0 92.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M71.0 160.0L173.0 160.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M105.0 194.0L105.0 92.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><polygon points="105.0,160.0 139.0,160.0 139.0,126.0 105.0,126.0" fill="none" stroke="#9aa6b3" stroke-width="1.2" opacity="1" stroke-dasharray="4 3"/><polygon points="105.0,160.0 139.0,160.0 173.0,126.0 139.0,126.0" fill="rgba(63,111,168,.12)" stroke="#3f6fa8" stroke-width="2" opacity="1"/><text x="26.0" y="42.0" fill="#3f6fa8" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">倍加：剪切</text><text x="26.0" y="60.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">底与高都不变，det 不变</text><path d="M296.0 194.0L296.0 92.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M330.0 194.0L330.0 92.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M364.0 194.0L364.0 92.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M398.0 194.0L398.0 92.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M296.0 194.0L398.0 194.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M296.0 160.0L398.0 160.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M296.0 126.0L398.0 126.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M296.0 92.0L398.0 92.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M296.0 160.0L398.0 160.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M330.0 194.0L330.0 92.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><polygon points="330.0,160.0 387.8,160.0 343.6,115.8" fill="rgba(125,211,252,.14)" stroke="#3f6fa8" stroke-width="1.8" opacity="1"/><polygon points="330.0,160.0 387.8,160.0 343.6,204.2" fill="rgba(255,138,138,.14)" stroke="#9c4a3c" stroke-width="1.8" opacity="1"/><path d="M375.9 134.5L375.9 177.0" stroke="#1a1d21" stroke-width="1.6" fill="none" stroke-linecap="round"/><polygon points="375.9,185.5 372.7,177.0 379.1,177.0" fill="#1a1d21"/><rect x="332.4" y="97.3" width="18.5" height="17.5" rx="3" fill="#ffffff" opacity=".9"/><text x="341.6" y="109.8" fill="#3f6fa8" font-size="10.5" text-anchor="middle" font-weight="400" opacity="1">原</text><rect x="327.1" y="207.7" width="29.0" height="17.5" rx="3" fill="#ffffff" opacity=".9"/><text x="341.6" y="220.2" fill="#9c4a3c" font-size="10.5" text-anchor="middle" font-weight="400" opacity="1">镜像</text><text x="250.0" y="42.0" fill="#9c4a3c" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">换行：翻面</text><text x="250.0" y="60.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">面积不变，有向面积取负</text><path d="M511.0 194.0L511.0 92.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M545.0 194.0L545.0 92.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M579.0 194.0L579.0 92.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M613.0 194.0L613.0 92.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M511.0 194.0L613.0 194.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M511.0 160.0L613.0 160.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M511.0 126.0L613.0 126.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M511.0 92.0L613.0 92.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M511.0 160.0L613.0 160.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M545.0 194.0L545.0 92.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><polygon points="545.0,160.0 579.0,160.0 579.0,126.0 545.0,126.0" fill="none" stroke="#9aa6b3" stroke-width="1.2" opacity="1" stroke-dasharray="4 3"/><polygon points="545.0,160.0 579.0,160.0 579.0,92.0 545.0,92.0" fill="rgba(47,107,79,.10)" stroke="#2f6b4f" stroke-width="2" opacity="1"/><text x="464.0" y="42.0" fill="#2f6b4f" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">倍乘一行</text><text x="464.0" y="60.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">单向拉伸，det 乘 k</text></svg></div><figcaption><b>图 1-3</b>　三种初等变换的几何效果。剪切不改变底和高，面积不变；翻面面积不变但方向取负；单向拉伸把面积按比例放大。</figcaption></figure>
+<p>倍加不变是最容易被怀疑的一条：把一行加上另一行的若干倍，形状明明变了，为什么面积不变？因为这是沿着一根箭头方向做的"错切"——底边长度没变，高也没变，平行四边形只是被推斜了。就像把一摞纸斜推一下，纸的厚度和每张纸的面积都不变。</p>
+<p>由此可以推出另外三条常用性质：</p>
+<ul>
+<li><strong>转置不变</strong>：<code>det(A)=det(Aᵀ)</code>。同一组箭头，按行写和按列写描述的是同一个平行体。</li>
+<li><strong>两行成比例则行列式为 0</strong>：一根箭头被另一根吸收，维度塌陷。</li>
+<li><strong>可拆行</strong>：若某一行每个元素都是两数之和，行列式可拆成两个行列式之和。几何上就是体积沿这个方向线性可分。</li>
+</ul>
+<div class="note warn">拆项必须<strong>整行</strong>都能拆。只有某一行的一部分元素是两数之和就拆开，是错的。</div>
+<h4 id="例-1-2-用倍加不改变行列式求值" class="ex">例 1-2　用倍加不改变行列式求值</h4>
+<p>计算 <code>D = det([[1,2],[3,4]])</code>。</p>
+<p><strong>解</strong>　直接用公式：<code>D = 1·4 − 2·3 = −2</code>。</p>
+<p>用"倍加不变"验证：<code>r₂−3r₁</code> 得 <code>det([[1,2],[0,−2]]) = 1·(−2) − 2·0 = −2</code>，两次一致。</p>
+<div class="note ok">倍加（把一行的倍数加到另一行）不改变行列式，这是化简三阶以上行列式最安全的动作；倍乘则要记得把系数乘回去。</div>
+<h2 id="1-3-降阶展开-为什么是余子式">1.3 降阶展开：为什么是余子式</h2>
+<p>按第 <code>i</code> 行展开的公式是</p>
+<p><code>det(A) = aᵢ₁Aᵢ₁ + aᵢ₂Aᵢ₂ + ⋯ + aᵢₙAᵢₙ</code></p>
+<p>其中 <code>Aᵢⱼ=(−1)<sup>i+j</sup>Mᵢⱼ</code>，<code>Mᵢⱼ</code> 是删去第 <code>i</code> 行第 <code>j</code> 列后的 <code>n−1</code> 阶行列式，叫余子式。</p>
+<p>为什么长这样？行列式对第 <code>i</code> 行是线性的，可以把这一行拆成 <code>n</code> 个"只有一个非零元"的行列式之和。每个这样的行列式，把那个非零元提到第一行第一列要经过若干次行、列交换，每次交换变一次号，累计的符号恰好是 <code>(−1)<sup>i+j</sup></code>；剩下的部分就是 <code>Mᵢⱼ</code>。所以展开式不过是"逐项拆行 + 数交换次数"的结果。</p>
+<p>棋盘格符号从左上行开始为正，交错排列：</p>
+<p>```<br>+ − + −<br>− + − +<br>+ − + −<br>```</p>
+<p>选择展开的行列有一条实用原则：<strong>挑零最多的那行（列）</strong>。每多一个零，就少算一个 <code>n−1</code> 阶行列式，工作量成倍下降。</p>
+<h4 id="例-1-3-按零最多的行展开" class="ex">例 1-3　按零最多的行展开</h4>
+<p>计算 <code>D = det([[3,2,1],[0,1,4],[0,−2,5]])</code>。</p>
+<p><strong>解</strong>　第一列有两个零，按第一列展开最省事：</p>
+<p><code>D = 3·(−1)<sup>1+1</sup>·det([[1,4],[−2,5]]) = 3·(1·5 − 4·(−2)) = 3·13 = 39</code></p>
+<div class="note ok">硬按第一行展开要做三个二阶行列式；挑零最多的列一步就得结果。这就是"选零多的行列展开"的价值。</div>
+<h2 id="1-4-十二种算法-按识别信号取用">1.4 十二种算法：按识别信号取用</h2>
+<p>真正做题时，先看形状，再定动作。下面十二种方法按"看到什么就用什么"排列。</p>
+<h3 id="方法一-化三角形">方法一：化三角形</h3>
+<p><strong>识别</strong>：纯数字，看不出特殊结构。</p>
+<p><strong>动作</strong>：只用倍加，把主对角线下方清零，然后对角线相乘。</p>
+<p>选主元有三条原则：</p>
+<ol>
+<li>第一列有 <code>±1</code>，直接用，不要换行。</li>
+<li>没有 <code>±1</code>，找能整除其他元素的数换到主元位。</li>
+<li>都没有，先做一次倍加"造"出 1，或两行相减把数值降下来。</li>
+</ol>
+<div class="note warn">两个高频失误：换了行却忘记变号；用倍乘化简后没有把系数乘回去。</div>
+<h4 id="例-1-4-三阶行列式的两种算法" class="ex">例 1-4　三阶行列式的两种算法</h4>
+<p>计算 <code>D = det([[1,2,3],[4,5,6],[7,8,10]])</code>。</p>
+<p><strong>解法一（化三角）</strong>　<code>r₂−4r₁</code>、<code>r₃−7r₁</code>：</p>
+<p><code>D = det([[1,2,3],[0,−3,−6],[0,−6,−11]]) = 1·det([[−3,−6],[−6,−11]]) = 33−36 = −3</code></p>
+<p><strong>解法二（按第一行展开）</strong></p>
+<p><code>D = 1·(5·10−6·8) − 2·(4·10−6·7) + 3·(4·8−5·7) = 2 + 4 − 9 = −3</code></p>
+<div class="note ok">验证：交换第一、二行后再算应得 <code>3</code>；若两次相同，必有一处算错。</div>
+<h3 id="方法二-造零-降阶">方法二：造零 + 降阶</h3>
+<p><strong>识别</strong>：某行某列零很多，或能轻易造出很多零。</p>
+<p><strong>动作</strong>：先用倍加造零，再按这一行（列）展开。</p>
+<p>什么时候必须展开而不是化三角：含参数 <code>λ,a</code> 时化三角容易产生分式；某行整行为 0；四阶以上但零很多。分式是错误的主要来源，能避开就避开。</p>
+<h3 id="方法三-特殊形状套公式">方法三：特殊形状套公式</h3>
+<table><thead><tr><th>形状</th><th>结果</th></tr></thead><tbody>
+<tr><td>上三角、下三角、对角</td><td>主对角线相乘</td></tr>
+<tr><td>副对角线三角</td><td><code>(−1)<sup>n(n−1)/2</sup></code> × 副对角线相乘</td></tr>
+<tr><td>分块三角 <code>[[A,C],[O,B]]</code></td><td><code>det(A)·det(B)</code></td></tr>
+<tr><td>分块对角</td><td><code>det(A)·det(B)</code></td></tr>
+</tbody></table>
+<div class="note warn">副对角线的符号最容易漏：<code>n=2</code> 为 <code>−1</code>，<code>n=3</code> 为 <code>−1</code>，<code>n=4</code> 为 <code>+1</code>。先数阶数再写符号。</div>
+<h3 id="方法四-范德蒙德">方法四：范德蒙德</h3>
+<p><strong>识别</strong>：某一行（列）全是 1，其余各行是某个数的 1 次、2 次……幂。</p>
+<p><code>Vₙ = ∏ (xᵢ − xⱼ)</code>，连乘取遍所有 <code>1 ≤ j &lt; i ≤ n</code></p>
+<p>结果必须是大下标减小下标的连乘。常见变形是先提公因子，或转置后再套。</p>
+<h4 id="例-1-5-范德蒙德行列式" class="ex">例 1-5　范德蒙德行列式</h4>
+<p>计算 <code>V = det([[1,1,1],[1,2,3],[1,4,9]])</code>。</p>
+<p><strong>解</strong>　这是 <code>x₁=1, x₂=2, x₃=3</code> 的范德蒙德行列式（第二行是各数的一次幂，第三行是平方）：</p>
+<p><code>V = ∏(xᵢ−xⱼ), 1≤j&lt;i≤3 = (2−1)(3−1)(3−2) = 1·2·1 = 2</code></p>
+<div class="note warn">结果必须是大下标减小下标。若写成 <code>(xⱼ−xᵢ)</code>，符号会反。数一下：三阶共 3 个因子。</div>
+<h3 id="方法五-爪型">方法五：爪型</h3>
+<p><strong>识别</strong>：只有第一行、第一列、主对角线非零，形状像一只爪。</p>
+<p><strong>动作</strong>：用主对角线元素把第一列的 <code>cᵢ</code> 逐个消掉，化成三角形。要求 <code>aᵢ≠0</code>。</p>
+<p><code>Dₙ = (a₁ − Σ bᵢcᵢ/aᵢ) · ∏ aᵢ</code>，求和与连乘都从 <code>i=2</code> 取到 <code>n</code></p>
+<h3 id="方法六-各行之和相等">方法六：各行之和相等</h3>
+<p><strong>识别</strong>：每一行的元素加起来是同一个数。</p>
+<p><strong>动作</strong>：把所有列加到第一列，提出这个公因子，再用第一行消元。</p>
+<p>经典结果（对角线为 <code>a</code>，其余全为 <code>b</code>）：</p>
+<p><code>det = [a+(n−1)b]·(a−b)<sup>n−1</sup></code></p>
+<p>这个公式不必死记，记住"先把列加起来"这个动作，两步就能推出来。</p>
+<h3 id="方法七-加边法">方法七：加边法</h3>
+<p><strong>识别</strong>：除对角线外，各行元素相同或成倍数；要求 <code>aᵢ≠0</code>。</p>
+<p><strong>动作</strong>：加一行一列，凑成 <code>n+1</code> 阶，新行列式的值与原来相同，但结构变得可以消元。这一步相当于把一个"看上去没有公因子"的行列式，改写成能提出公因子的形状。</p>
+<p>典型结果（对角线 <code>1+aᵢ</code>，其余全 1）：</p>
+<p><code>Dₙ = a₁a₂⋯aₙ·(1 + Σ 1/aᵢ)</code></p>
+<h3 id="方法八-递推">方法八：递推</h3>
+<p><strong>识别</strong>：三对角，或 <code>Dₙ</code> 与 <code>Dₙ₋₁</code> 结构相同、只差阶数。</p>
+<p><strong>动作</strong>：按第一行（列）展开，得到 <code>Dₙ = aDₙ₋₁ − bcDₙ₋₂</code>，再解这个二阶线性递推。</p>
+<p>特征方程是 <code>λ² − aλ + bc = 0</code>，常数项为 <code>+bc</code>。两根 <code>α≠β</code> 时</p>
+<p><code>Dₙ = (α<sup>n+1</sup> − β<sup>n+1</sup>)/(α − β)</code></p>
+<p>重根 <code>λ</code> 时 <code>Dₙ=(n+1)λⁿ</code>。</p>
+<div class="note warn">特征方程的常数项符号最容易写反。展开时 <code>(−1)<sup>1+1</sup></code> 与 <code>(−1)<sup>1+2</sup></code> 各出现一次，负负得正，所以是 <code>+bc</code>。</div>
+<h3 id="方法九-拆项">方法九：拆项</h3>
+<p><strong>识别</strong>：某行元素明显是两组数之和，拆开后有一组为零或极易算。</p>
+<p><strong>动作</strong>：整行拆成两个行列式，分别处理。典型用于 <code>det(A+B)</code> 型抽象题。</p>
+<h3 id="方法十-归纳">方法十：归纳</h3>
+<p><strong>动作</strong>：算 <code>D₁,D₂,D₃</code>，猜 <code>Dₙ</code>，再用数学归纳法证明。猜测阶段不要怕算错，<code>D₃</code> 与 <code>D₄</code> 一比，规律通常就出来了。</p>
+<h3 id="方法十一-抽象行列式的五个公式">方法十一：抽象行列式的五个公式</h3>
+<table><thead><tr><th>公式</th><th>条件</th></tr></thead><tbody>
+<tr><td><code>det(kA)=kⁿdet(A)</code></td><td><code>A</code> 为 <code>n</code> 阶，是 <code>kⁿ</code> 不是 <code>k</code></td></tr>
+<tr><td><code>det(AB)=det(A)det(B)</code></td><td>同阶方阵</td></tr>
+<tr><td><code>det(Aᵀ)=det(A)</code></td><td>恒成立</td></tr>
+<tr><td><code>det(A⁻¹)=1/det(A)</code></td><td><code>A</code> 可逆</td></tr>
+<tr><td><code>det(adj(A))=det(A)<sup>n−1</sup></code></td><td><code>A</code> 为 <code>n</code> 阶</td></tr>
+<tr><td><code>det(Aᵏ)=det(A)ᵏ</code></td><td><code>A</code> 为方阵</td></tr>
+</tbody></table>
+<p>前两条的几何解释很直接：<code>kA</code> 把每个方向都放大 <code>k</code> 倍，<code>n</code> 维体积就放大 <code>kⁿ</code> 倍；<code>AB</code> 是先做 <code>B</code> 再做 <code>A</code>，体积先放大 <code>det(B)</code> 倍，再放大 <code>det(A)</code> 倍。</p>
+<p>第五个公式来自 <code>A·adj(A)=det(A)E</code>。两边取行列式，左边是 <code>det(A)·det(adj(A))</code>，右边是 <code>det(A)ⁿ</code>，于是 <code>det(adj(A))=det(A)<sup>n−1</sup></code>。</p>
+<p><strong>"强行提出 A"是怎么回事</strong>：题目给 <code>det(A)</code>，要求 <code>det(A+kE)</code>。直接算无从下手，但若 <code>A</code> 可逆，可以恒等变形</p>
+<p><code>A+kE = A(E+kA⁻¹)</code></p>
+<p>两边取行列式得 <code>det(A+kE)=det(A)·det(E+kA⁻¹)</code>，括号里只剩 <code>E</code> 和 <code>A⁻¹</code>，若 <code>A⁻¹</code> 的信息已知就能算。这不是凑数，因为把右边乘回去恰好等于左边。</p>
+<p>若 <code>A</code> 不可逆，<code>A⁻¹</code> 不存在，改走两条路：提出 <code>k</code> 得 <code>det(A+kE)=kⁿdet(E+k⁻¹A)</code>（要求 <code>k≠0</code>）；或用特征值 <code>det(A+kE)=∏(λᵢ+k)</code>。</p>
+<p>例：已知 <code>det(A)=2</code>，<code>A</code> 为三阶，求 <code>det(2adj(A)−3A⁻¹)</code>。</p>
+<p>由 <code>adj(A)=det(A)A⁻¹=2A⁻¹</code>，得</p>
+<p><code>2adj(A)−3A⁻¹ = 4A⁻¹−3A⁻¹ = A⁻¹</code></p>
+<p>所以 <code>det(2adj(A)−3A⁻¹)=det(A⁻¹)=1/2</code>。</p>
+<h4 id="例-1-6-抽象行列式的四条性质" class="ex">例 1-6　抽象行列式的四条性质</h4>
+<p>设 <code>A</code> 为四阶矩阵，<code>det(A)=2</code>。求 (1) <code>det(2A)</code>；(2) <code>det(A²)</code>；(3) <code>det(A⁻¹)</code>；(4) <code>det(adj(A))</code>。</p>
+<p><strong>解</strong></p>
+<p>(1) <code>det(kA)=kⁿdet(A)</code>，<code>n=4</code>，故 <code>det(2A)=2⁴·2=32</code>。注意是 <code>kⁿ</code> 不是 <code>k</code>。</p>
+<p>(2) <code>det(A²)=det(A)²=4</code>。</p>
+<p>(3) <code>det(A⁻¹)=1/det(A)=1/2</code>。</p>
+<p>(4) 由 <code>A·adj(A)=det(A)E</code> 取行列式：<code>det(A)·det(adj(A))=det(A)⁴</code>，故 <code>det(adj(A))=det(A)³=8</code>。</p>
+<div class="note warn">第 (4) 问最易写成 <code>det(adj(A))=det(A)</code>。<code>adj(A)</code> 的元素是 <code>n−1</code> 阶子式，整体提一次行列式自然得到 <code>n−1</code> 次方。</div>
+<h3 id="方法十二-用特征值算">方法十二：用特征值算</h3>
+<p><code>det(A)=λ₁λ₂⋯λₙ</code>。识别信号：题目给了特征值，或给了 <code>A²=A</code> 这类多项式关系。</p>
+<p>例：<code>A</code> 为三阶，<code>A²=A</code>，<code>r(A)=1</code>，求 <code>det(A+2E)</code>。</p>
+<p>幂等矩阵的特征值只能是 0 或 1；<code>r(A)=1</code> 说明 1 是单根、0 是二重根。于是 <code>A+2E</code> 的特征值是 3、2、2，<code>det(A+2E)=12</code>。</p>
+<h4 id="例-1-7-含参行列式与临界值" class="ex">例 1-7　含参行列式与临界值</h4>
+<p>设 <code>A = [[1,2,3],[2,λ,4],[3,4,5]]</code>。问 <code>λ</code> 取何值时 <code>A</code> 可逆？何时 <code>r(A)=2</code>？</p>
+<p><strong>解</strong>　按第一行展开：</p>
+<p><code>det(A) = 1·(5λ−16) − 2·(10−12) + 3·(8−3λ) = 5λ−16 + 4 + 24−9λ = 12−4λ = −4(λ−3)</code></p>
+<ul>
+<li><code>λ≠3</code>：<code>det(A)≠0</code>，<code>A</code> 可逆，<code>r(A)=3</code>。</li>
+<li><code>λ=3</code>：代入得 <code>A=[[1,2,3],[2,3,4],[3,4,5]]</code>，前两行不成比例，故 <code>r(A)=2</code>。</li>
+</ul>
+<div class="note ok">二阶子式 <code>det([[1,2],[2,3]])=−1≠0</code> 直接说明秩至少为 2；配合行列式为 0，夹出秩恰为 2。</div>
+<h2 id="1-5-易错清单">1.5 易错清单</h2>
+<table><thead><tr><th>#</th><th>错误</th><th>正解</th></tr></thead><tbody>
+<tr><td>1</td><td>换行后忘记变号</td><td>换一次记一个负号，最后乘回去</td></tr>
+<tr><td>2</td><td><code>det(kA)=k det(A)</code></td><td>是 <code>kⁿdet(A)</code></td></tr>
+<tr><td>3</td><td><code>det(A+B)=det(A)+det(B)</code></td><td>无此公式，只有整行可拆</td></tr>
+<tr><td>4</td><td><code>det(adj(A))=det(A)</code></td><td>是 <code>det(A)<sup>n−1</sup></code></td></tr>
+<tr><td>5</td><td>副对角线符号漏掉</td><td>先数阶数，<code>(−1)<sup>n(n−1)/2</sup></code></td></tr>
+<tr><td>6</td><td>范德蒙德写成 <code>(xⱼ−xᵢ)</code></td><td>必须大下标减小下标</td></tr>
+<tr><td>7</td><td>四阶用对角线法则</td><td>对角线法则只对二、三阶有效</td></tr>
+<tr><td>8</td><td>拆分只拆部分元素</td><td>必须整行（列）都拆</td></tr>
+</tbody></table>
+<h2 id="1-6-本章关系网">1.6 本章关系网</h2>
+<figure class="fig" data-fig="chain"><div class="svgbox"><svg viewBox="0 0.2 680 186.7" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><rect x="30" y="42" width="124" height="72" rx="10" fill="rgba(255,255,255,.03)" stroke="#3f6fa8"/><text x="92.0" y="72.0" fill="#3f6fa8" font-size="13" text-anchor="middle" font-weight="600" opacity="1">行列式</text><text x="92.0" y="94.0" fill="#5b6672" font-size="10" text-anchor="middle" font-weight="400" opacity="1">det A ≠ 0</text><rect x="190" y="42" width="124" height="72" rx="10" fill="rgba(255,255,255,.03)" stroke="#2f6b4f"/><text x="252.0" y="72.0" fill="#2f6b4f" font-size="13" text-anchor="middle" font-weight="600" opacity="1">可逆</text><text x="252.0" y="94.0" fill="#5b6672" font-size="10" text-anchor="middle" font-weight="400" opacity="1">A⁻¹ 存在</text><rect x="350" y="42" width="124" height="72" rx="10" fill="rgba(255,255,255,.03)" stroke="#8a5a2b"/><text x="412.0" y="72.0" fill="#8a5a2b" font-size="13" text-anchor="middle" font-weight="600" opacity="1">满秩</text><text x="412.0" y="94.0" fill="#5b6672" font-size="10" text-anchor="middle" font-weight="400" opacity="1">r(A) = n</text><rect x="510" y="42" width="124" height="72" rx="10" fill="rgba(255,255,255,.03)" stroke="#9c4a3c"/><text x="572.0" y="72.0" fill="#9c4a3c" font-size="13" text-anchor="middle" font-weight="600" opacity="1">唯一解</text><text x="572.0" y="94.0" fill="#5b6672" font-size="10" text-anchor="middle" font-weight="400" opacity="1">解唯一</text><path d="M156.0 78.0L179.5 78.0" stroke="#5b6672" stroke-width="1.6" fill="none" stroke-linecap="round"/><polygon points="188.0,78.0 179.5,81.2 179.5,74.8" fill="#5b6672"/><path d="M316.0 78.0L339.5 78.0" stroke="#5b6672" stroke-width="1.6" fill="none" stroke-linecap="round"/><polygon points="348.0,78.0 339.5,81.2 339.5,74.8" fill="#5b6672"/><path d="M476.0 78.0L499.5 78.0" stroke="#5b6672" stroke-width="1.6" fill="none" stroke-linecap="round"/><polygon points="508.0,78.0 499.5,81.2 499.5,74.8" fill="#5b6672"/><text x="340.0" y="26.0" fill="#1a1d21" font-size="12" text-anchor="middle" font-weight="600" opacity="1">同一件事的几种说法</text><text x="340.0" y="148.0" fill="#8a5a2b" font-size="11.5" text-anchor="middle" font-weight="400" opacity="1">Ax = 0 只有零解　⇔　列向量线性无关　⇔　特征值全不为 0</text><text x="340.0" y="172.0" fill="#5b6672" font-size="10.5" text-anchor="middle" font-weight="400" opacity="1">解方程、数秩、判相关、算行列式、求特征值，问的是同一个问题</text></svg></div><figcaption><b>图 1-4</b>　行列式在全书中的位置。它不是孤立的一个数，而是"可逆—满秩—唯一解—列无关"这条等价链上的一环。</figcaption></figure>
+<p>行列式是这条链上最容易计算的一环，所以常被用来做判据：<code>det(A)≠0</code> 一句话，等于同时确认了可逆、满秩、列无关、零空间只有零向量。反过来，只要其中任何一条成立，行列式必不为零。</p>
+<h1 id="第二章-矩阵与线性变换">第二章　矩阵与线性变换</h1>
+<h2 id="2-1-矩阵乘法是复合">2.1 矩阵乘法是复合</h2>
+<p>按定义，<code>(AB)ᵢⱼ</code> 等于 <code>A</code> 的第 <code>i</code> 行与 <code>B</code> 的第 <code>j</code> 列对应相乘再相加：</p>
+<p><code>(AB)ᵢⱼ = Σₖ aᵢₖbₖⱼ</code></p>
+<p>这个定义看起来只是"行乘列"，但它的来历是复合。设 <code>B</code> 是先把空间变一次，<code>A</code> 是再变一次，那么合起来的效果 <code>A(Bx)</code> 也是一个线性变换，它的矩阵就是 <code>AB</code>。验证一列就够：</p>
+<p><code>(AB)的第 j 列 = A·(B的第 j 列)</code></p>
+<p><code>B</code> 的第 <code>j</code> 列是 <code>B</code> 把 <code>eⱼ</code> 送到的地方；再用 <code>A</code> 搬一次，就是 <code>AB</code> 把 <code>eⱼ</code> 送到的地方。而 <code>AB</code> 的第 <code>j</code> 列按定义正是它把 <code>eⱼ</code> 送到的地方。两边一致，乘法法则由此确定。</p>
+<p>所以 <code>AB</code> 要读作"<strong>先 B 后 A</strong>"，作用顺序从右往左。</p>
+<figure class="fig" data-fig="compose"><div class="svgbox"><svg viewBox="0 15.2 680 185.9" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><path d="M80.0 180.0L80.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M110.0 180.0L110.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M140.0 180.0L140.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M170.0 180.0L170.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M80.0 180.0L170.0 180.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M80.0 150.0L170.0 150.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M80.0 120.0L170.0 120.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M80.0 90.0L170.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><polygon points="110.0,150.0 140.0,150.0 140.0,120.0 110.0,120.0" fill="none" stroke="#5b6672" stroke-width="1.8" opacity="1"/><text x="34.0" y="40.0" fill="#5b6672" font-size="11" text-anchor="start" font-weight="600" opacity="1">单位网格</text><path d="M300.0 180.0L300.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M330.0 180.0L330.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M360.0 180.0L360.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M390.0 180.0L390.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M300.0 180.0L390.0 180.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M300.0 150.0L390.0 150.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M300.0 120.0L390.0 120.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M300.0 90.0L390.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><polygon points="330.0,150.0 366.0,135.0 354.0,108.0 318.0,123.0" fill="none" stroke="#3f6fa8" stroke-width="1.8" opacity="1"/><text x="254.0" y="40.0" fill="#3f6fa8" font-size="11" text-anchor="start" font-weight="600" opacity="1">先做 B</text><path d="M515.0 180.0L515.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M545.0 180.0L545.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M575.0 180.0L575.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M605.0 180.0L605.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M515.0 180.0L605.0 180.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M515.0 150.0L605.0 150.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M515.0 120.0L605.0 120.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M515.0 90.0L605.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><polygon points="545.0,150.0 590.9,129.9 604.4,101.4 558.5,121.5" fill="none" stroke="#8a5a2b" stroke-width="1.8" opacity="1"/><text x="469.0" y="40.0" fill="#8a5a2b" font-size="11" text-anchor="start" font-weight="600" opacity="1">再做 A：合成 AB</text><path d="M200.0 100.0L233.5 100.0" stroke="#5b6672" stroke-width="1.6" fill="none" stroke-linecap="round"/><polygon points="242.0,100.0 233.5,103.2 233.5,96.8" fill="#5b6672"/><path d="M420.0 100.0L453.5 100.0" stroke="#5b6672" stroke-width="1.6" fill="none" stroke-linecap="round"/><polygon points="462.0,100.0 453.5,103.2 453.5,96.8" fill="#5b6672"/><text x="300.0" y="186.0" fill="#5b6672" font-size="11" text-anchor="start" font-weight="400" opacity="1">ABx = A(Bx)：写在右边的最先作用</text></svg></div><figcaption><b>图 2-1</b>　矩阵乘法是复合。单位网格先被 <code>B</code> 变形，再被 <code>A</code> 变形，两次的净效果就是 <code>AB</code>；写在前面的后作用。</figcaption></figure>
+<p>这个顺序不是人为规定。写 <code>ABx</code> 时，<code>x</code> 紧挨着 <code>B</code>，所以 <code>B</code> 先动手——记号本身就在提示顺序。</p>
+<h4 id="例-2-1-矩阵乘法不满足交换律" class="ex">例 2-1　矩阵乘法不满足交换律</h4>
+<p>设 <code>A=[[1,2],[0,1]]</code>，<code>B=[[3,0],[1,2]]</code>，求 <code>AB</code> 与 <code>BA</code>。</p>
+<p><strong>解</strong></p>
+<p><code>AB = [[1·3+2·1, 1·0+2·2],[0·3+1·1, 0·0+1·2]] = [[5,4],[1,2]]</code></p>
+<p><code>BA = [[3·1+0·0, 3·2+0·1],[1·1+2·0, 1·2+2·1]] = [[3,6],[1,4]]</code></p>
+<p><code>AB≠BA</code>。</p>
+<div class="note ok"><code>AB</code> 读作"先 B 后 A"。两个变换的先后次序交换，结果一般不同——先旋转再拉伸，与先拉伸再旋转，形状不一样。</div>
+<h2 id="2-2-三条-没有-及其根源">2.2 三条"没有"及其根源</h2>
+<p>矩阵乘法有三条与实数直觉相冲突的性质：</p>
+<table><thead><tr><th>你以为有</th><th>实际</th><th>反例</th></tr></thead><tbody>
+<tr><td><code>AB=BA</code></td><td>一般不成立</td><td>旋转与拉伸不可交换</td></tr>
+<tr><td><code>AB=O ⇒ A=O</code> 或 <code>B=O</code></td><td>不成立</td><td><code>A=B=[[0,1],[0,0]]</code></td></tr>
+<tr><td><code>AB=AC ⇒ B=C</code></td><td>不成立</td><td><code>A=O</code> 时任意 <code>B,C</code></td></tr>
+</tbody></table>
+<p>这三条失效的原因只有一个：<strong>矩阵可能把空间压扁</strong>。</p>
+<ul>
+<li><code>AB=O</code> 而 <code>A,B≠O</code>：<code>B</code> 先把平面压成一条线，<code>A</code> 再把这条线压成一点。两次都没有把整个平面压成点，但合起来是。</li>
+<li>消去律失效：<code>A(B−C)=O</code>，只要 <code>A</code> 有非平凡的零空间，<code>B−C</code> 的列就可以躲在零空间里，不必是零矩阵。</li>
+<li><code>AB≠BA</code>：先旋转再拉伸，与先拉伸再旋转，结果不同。把一张方格纸先转 45° 再横向拉长，和先拉长再转 45°，纸上的格子形状完全不同。</li>
+</ul>
+<p>反过来，只要 <code>A</code> 可逆（没有压扁），三条全部恢复：<code>A</code> 可逆时从 <code>AB=AC</code> 左乘 <code>A⁻¹</code> 即得 <code>B=C</code>。所以有一句话可以概括：<strong>可逆就是有消去律</strong>。</p>
+<h4 id="例-2-2-消去律失效的反例" class="ex">例 2-2　消去律失效的反例</h4>
+<p>取 <code>A=[[0,1],[0,0]]</code>，<code>B=[[1,0],[0,1]]</code>，<code>C=[[0,0],[0,1]]</code>。验证 <code>AB=AC</code> 但 <code>B≠C</code>。</p>
+<p><strong>解</strong></p>
+<p><code>AB = [[0,1],[0,0]]</code>，<code>AC = [[0,1],[0,0]]</code>，两者相等，而 <code>B≠C</code>。</p>
+<p>根源是 <code>A</code> 把平面压成一条线：<code>B</code> 与 <code>C</code> 的差 <code>B−C=[[1,0],[0,0]]</code>，乘 <code>A</code> 后 <code>A(B−C)=O</code>，因为 <code>B−C</code> 的列躲进了 <code>A</code> 的零空间。</p>
+<div class="note ok">只要 <code>A</code> 可逆，消去律立刻恢复：从 <code>AB=AC</code> 左乘 <code>A⁻¹</code> 即得 <code>B=C</code>。一句话概括：<strong>可逆就是有消去律</strong>。</div>
+<h2 id="2-3-转置-为什么顺序要反过来">2.3 转置：为什么顺序要反过来</h2>
+<table><thead><tr><th>公式</th><th>说明</th></tr></thead><tbody>
+<tr><td><code>(Aᵀ)ᵀ=A</code></td><td>翻两次回到原样</td></tr>
+<tr><td><code>(A+B)ᵀ=Aᵀ+Bᵀ</code></td><td>逐元素操作</td></tr>
+<tr><td><code>(AB)ᵀ=BᵀAᵀ</code></td><td>顺序反转</td></tr>
+<tr><td><code>(kA)ᵀ=kAᵀ</code></td><td>—</td></tr>
+</tbody></table>
+<p><code>(AB)ᵀ=BᵀAᵀ</code> 与 <code>(AB)⁻¹=B⁻¹A⁻¹</code> 是同一个道理：复合的动作要撤销，必须倒着来。先穿袜子再穿鞋，脱的时候先脱鞋。</p>
+<p>用内积看更清楚。<code>(AB)ᵀ</code> 的定义是让等式</p>
+<p><code>⟨ABx, y⟩ = ⟨x, (AB)ᵀy⟩</code></p>
+<p>对一切 <code>x,y</code> 成立。左边展开是 <code>⟨Bx, Aᵀy⟩</code>，再展开是 <code>⟨x, BᵀAᵀy⟩</code>。所以 <code>(AB)ᵀ=BᵀAᵀ</code>，顺序必须反过来。</p>
+<p>转置还有一个几何含义：它把"行"和"列"互换，也就是把"约束"和"箭头"互换。这也是为什么 <code>r(A)=r(Aᵀ)</code> 不是巧合——行空间的维数等于列空间的维数，同一批独立方向，只是读法不同。</p>
+<h4 id="例-2-3-转置的顺序反转" class="ex">例 2-3　转置的顺序反转</h4>
+<p>设 <code>A=[[1,2],[3,4]]</code>，<code>B=[[0,1],[1,0]]</code>。验证 <code>(AB)ᵀ=BᵀAᵀ</code>。</p>
+<p><strong>解</strong>　<code>AB = [[2,1],[4,3]]</code>，故 <code>(AB)ᵀ = [[2,4],[1,3]]</code>。</p>
+<p>又 <code>Bᵀ=B=[[0,1],[1,0]]</code>，<code>Aᵀ=[[1,3],[2,4]]</code>，</p>
+<p><code>BᵀAᵀ = [[0·1+1·2, 0·3+1·4],[1·1+0·2, 1·3+0·4]] = [[2,4],[1,3]]</code>，两边一致。</p>
+<div class="note ok">与 <code>(AB)⁻¹=B⁻¹A⁻¹</code> 同一道理：复合的动作要撤销或转置，都得倒着来。先穿袜子再穿鞋，脱时先脱鞋。</div>
+<h2 id="2-4-逆矩阵-撤销">2.4 逆矩阵：撤销</h2>
+<p>若存在 <code>B</code> 使 <code>AB=BA=E</code>，则称 <code>A</code> 可逆，<code>B=A⁻¹</code>。</p>
+<p>几何上，<code>A</code> 是一个变换，<code>A⁻¹</code> 就是把它倒放回去。既然 <code>A</code> 把 <code>e₁</code> 搬到第一列，<code>A⁻¹</code> 就要把第一列搬回 <code>e₁</code>。这也是求逆公式 <code>A⁻¹=adj(A)/det(A)</code> 里那个 <code>1/det(A)</code> 的来历：体积被放大了 <code>det(A)</code> 倍，倒放就要缩回去。</p>
+<figure class="fig" data-fig="inverse"><div class="svgbox"><svg viewBox="0 15.2 680 197.9" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><path d="M100.0 175.0L100.0 85.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M130.0 175.0L130.0 85.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M160.0 175.0L160.0 85.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M190.0 175.0L190.0 85.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M100.0 175.0L190.0 175.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M100.0 145.0L190.0 145.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M100.0 115.0L190.0 115.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M100.0 85.0L190.0 85.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><polygon points="130.0,145.0 160.0,145.0 160.0,115.0 130.0,115.0" fill="rgba(63,111,168,.12)" stroke="#3f6fa8" stroke-width="1.8" opacity="1"/><text x="70.0" y="40.0" fill="#5b6672" font-size="11" text-anchor="start" font-weight="600" opacity="1">起点</text><path d="M273.0 184.0L327.0 85.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="0.9"/><path d="M312.0 178.0L366.0 79.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="0.9"/><path d="M351.0 172.0L405.0 73.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="0.9"/><path d="M390.0 166.0L444.0 67.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="0.9"/><path d="M273.0 184.0L390.0 166.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="0.9"/><path d="M291.0 151.0L408.0 133.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="0.9"/><path d="M309.0 118.0L426.0 100.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="0.9"/><path d="M327.0 85.0L444.0 67.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="0.9"/><polygon points="330.0,145.0 369.0,139.0 387.0,106.0 348.0,112.0" fill="rgba(138,90,43,.10)" stroke="#8a5a2b" stroke-width="1.8" opacity="1"/><text x="262.0" y="40.0" fill="#8a5a2b" font-size="11" text-anchor="start" font-weight="600" opacity="1">A 之后</text><path d="M196.0 90.0L231.5 90.0" stroke="#8a5a2b" stroke-width="1.7" fill="none" stroke-linecap="round"/><polygon points="240.0,90.0 231.5,93.2 231.5,86.8" fill="#8a5a2b"/><text x="202.0" y="80.0" fill="#8a5a2b" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">A</text><path d="M510.0 175.0L510.0 85.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M540.0 175.0L540.0 85.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M570.0 175.0L570.0 85.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M600.0 175.0L600.0 85.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M510.0 175.0L600.0 175.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M510.0 145.0L600.0 145.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M510.0 115.0L600.0 115.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M510.0 85.0L600.0 85.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><polygon points="540.0,145.0 570.0,145.0 570.0,115.0 540.0,115.0" fill="rgba(47,107,79,.10)" stroke="#2f6b4f" stroke-width="1.8" opacity="1"/><text x="468.0" y="40.0" fill="#2f6b4f" font-size="11" text-anchor="start" font-weight="600" opacity="1">再乘 A⁻¹</text><path d="M398.0 90.0L433.5 90.0" stroke="#2f6b4f" stroke-width="1.7" fill="none" stroke-linecap="round"/><polygon points="442.0,90.0 433.5,93.2 433.5,86.8" fill="#2f6b4f"/><text x="396.0" y="80.0" fill="#2f6b4f" font-size="10.5" text-anchor="start" font-weight="600" opacity="1">A⁻¹</text><text x="288.0" y="198.0" fill="#5b6672" font-size="11" text-anchor="start" font-weight="400" opacity="1">AA⁻¹ = A⁻¹A = E：逆矩阵是撤销，来回一趟回到原样</text></svg></div><figcaption><b>图 2-2</b>　逆矩阵是撤销。<code>A</code> 把单位方格变成平行四边形，<code>A⁻¹</code> 把它变回方格；两者相乘等于单位矩阵，也就是"什么都没做"。</figcaption></figure>
+<p>只有方阵才谈逆，而且必须满秩。一旦 <code>det(A)=0</code>，就有方向被压成 0，压扁的信息无法复原——你无法知道原来的箭头指向哪里。</p>
+<h3 id="求逆的五种方法">求逆的五种方法</h3>
+<p><strong>方法一：二阶速记公式</strong></p>
+<p>若 <code>A=[[a,b],[c,d]]</code> 且 <code>ad−bc≠0</code>，则</p>
+<p><code>A⁻¹ = 1/(ad−bc) · [[d,−b],[−c,a]]</code></p>
+<p>主对角线对调，副对角线变号，整体除以行列式。</p>
+<p><strong>方法二：伴随矩阵法</strong></p>
+<p><code>A⁻¹ = adj(A)/det(A)</code>，前提 <code>det(A)≠0</code>。</p>
+<p>四步：算 <code>det(A)</code>，算各代数余子式，乘符号，转置，再除以 <code>det(A)</code>。</p>
+<div class="note warn">伴随矩阵必须转置，这是最常见的错误。算完立刻验 <code>A·adj(A)=det(A)E</code>，一次乘法就能发现。</div>
+<p><strong>方法三：初等行变换</strong></p>
+<p><code>(A|E) → 只做行变换 → (E|A⁻¹)</code></p>
+<p>为什么只能用行变换：<code>(A|E)</code> 是横排的，行贯通左右两段，列不贯通。一次行变换相当于左乘一个初等矩阵 <code>P</code>，于是 <code>P(A|E)=(PA|PE)</code>。当 <code>PA=E</code> 时，<code>P</code> 就是 <code>A⁻¹</code>，它自动落在右块。若用列变换，等于右乘，会把左右两段的对应关系打乱。</p>
+<p><strong>方法四：分块求逆</strong></p>
+<p>以下三式都要求相应子块可逆：</p>
+<p><code>[[A,O],[O,B]]⁻¹ = [[A⁻¹,O],[O,B⁻¹]]</code></p>
+<p><code>[[A,O],[C,B]]⁻¹ = [[A⁻¹,O],[−B⁻¹CA⁻¹,B⁻¹]]</code></p>
+<p><code>[[A,C],[O,B]]⁻¹ = [[A⁻¹,−A⁻¹CB⁻¹],[O,B⁻¹]]</code></p>
+<p>副对角线分块 <code>[[O,A],[B,O]]⁻¹=[[O,B⁻¹],[A⁻¹,O]]</code>，连位置也要对调。</p>
+<p>这些公式不必死记。以 <code>[[A,O],[C,B]]</code> 为例，设逆为 <code>[[X,O],[Y,Z]]</code>，直接相乘：</p>
+<p><code>[[A,O],[C,B]][[X,O],[Y,Z]] = [[AX,O],[CX+BZ,BZ]] = [[E,O],[O,E]]</code></p>
+<p>于是 <code>X=A⁻¹</code>，<code>Z=B⁻¹</code>，再由 <code>CX+BZ=O</code> 得 <code>Y=−B⁻¹CA⁻¹</code>。三行推完，比背公式可靠。</p>
+<p><strong>方法五：定义法</strong></p>
+<p>要证 <code>B=A⁻¹</code>，只需验 <code>AB=E</code>。因为 <code>det(A)det(B)=1</code>，故 <code>det(A)≠0</code>，<code>A⁻¹</code> 存在，两边左乘 <code>A⁻¹</code> 即得 <code>B=A⁻¹</code>。不必再验 <code>BA=E</code>。</p>
+<h4 id="例-2-4-由矩阵等式求逆" class="ex">例 2-4　由矩阵等式求逆</h4>
+<p>设 <code>n</code> 阶矩阵 <code>A</code> 满足 <code>A²+2A−3E=O</code>。证明 <code>A</code> 可逆并求 <code>A⁻¹</code>。</p>
+<p><strong>解</strong>　把等式凑成 <code>A·B=E</code> 的形状：</p>
+<p><code>A²+2A = 3E ⇒ A(A+2E) = 3E ⇒ A·[(A+2E)/3] = E</code></p>
+<p>由定义立得 <code>A⁻¹ = (A+2E)/3</code>。</p>
+<div class="note ok">通法是"凑因式"：含 <code>A</code> 的项集中到一边，常数项留在另一边，再除以常数系数。若常数项为 0（如 <code>A²−A=O</code>），则不能证可逆——那恰是不可逆的特征。</div>
+<h2 id="2-5-伴随矩阵">2.5 伴随矩阵</h2>
+<p><code>adj(A)</code> 的第 <code>(i,j)</code> 元是 <code>A</code> 删去第 <code>j</code> 行第 <code>i</code> 列后的代数余子式 <code>Aᵢⱼ</code>。注意下标是转置的：先算余子式，再转置。</p>
+<p>它的全部价值集中在一个公式上：</p>
+<p><code>A·adj(A) = adj(A)·A = det(A)E</code></p>
+<p>为什么成立：<code>adj(A)</code> 的第 <code>j</code> 列由各行的代数余子式组成，与 <code>A</code> 的第 <code>i</code> 行做内积，当 <code>i=j</code> 时得到按行展开的 <code>det(A)</code>，当 <code>i≠j</code> 时相当于把两行换成相同的一行再展开，结果为 0。于是乘积是对角阵，对角元全是 <code>det(A)</code>。</p>
+<p>由此得到一组常用结论：</p>
+<table><thead><tr><th>公式</th><th>说明</th></tr></thead><tbody>
+<tr><td><code>adj(A)=det(A)A⁻¹</code></td><td><code>A</code> 可逆时成立</td></tr>
+<tr><td><code>det(adj(A))=det(A)<sup>n−1</sup></code></td><td>取行列式即得</td></tr>
+<tr><td><code>adj(adj(A))=det(A)<sup>n−2</sup>A</code></td><td><code>n≥2</code></td></tr>
+<tr><td><code>adj(kA)=k<sup>n−1</sup>adj(A)</code></td><td>每个元素提 <code>k<sup>n−1</sup></code></td></tr>
+<tr><td><code>(adj(A))ᵀ=adj(Aᵀ)</code></td><td>—</td></tr>
+<tr><td><code>adj(AB)=adj(B)adj(A)</code></td><td>顺序反转</td></tr>
+</tbody></table>
+<p><code>adj(A)</code> 的秩有三种情形，常出现在选择题里：</p>
+<p><code>r(A)=n ⇒ r(adj(A))=n</code>；<code>r(A)=n−1 ⇒ r(adj(A))=1</code>；<code>r(A)&lt;n−1 ⇒ r(adj(A))=0</code>。</p>
+<p>中间那种最需要理解：<code>adj(A)</code> 的元素是 <code>n−1</code> 阶子式。<code>r(A)=n−1</code> 说明存在非零的 <code>n−1</code> 阶子式，所以 <code>adj(A)≠O</code>；同时 <code>det(A)=0</code>，故 <code>A·adj(A)=O</code>，用零积秩不等式得 <code>r(A)+r(adj(A))≤n</code>，于是 <code>r(adj(A))≤1</code>。两头一夹，只能是 1。</p>
+<h4 id="例-2-5-二阶伴随与逆矩阵" class="ex">例 2-5　二阶伴随与逆矩阵</h4>
+<p>设 <code>A=[[1,2],[0,3]]</code>。求 <code>det(A)</code>、<code>adj(A)</code> 与 <code>A⁻¹</code>。</p>
+<p><strong>解</strong>　<code>det(A)=1·3−2·0=3</code>。</p>
+<p>二阶伴随的速记法"主对角线对调、副对角线变号"：<code>adj(A)=[[3,−2],[0,1]]</code>。</p>
+<p>于是 <code>A⁻¹ = adj(A)/det(A) = (1/3)[[3,−2],[0,1]] = [[1,−2/3],[0,1/3]]</code>。</p>
+<div class="note ok">验 <code>A·adj(A) = [[1,2],[0,3]][[3,−2],[0,1]] = [[3,0],[0,3]] = det(A)E</code> ✓，一次乘法就能发现伴随是否漏了转置。</div>
+<h2 id="2-6-矩阵的幂">2.6 矩阵的幂</h2>
+<h3 id="秩-1-矩阵">秩 1 矩阵</h3>
+<p>若 <code>A=αβᵀ</code>（列乘行），记 <code>k=βᵀα</code>，则</p>
+<p><code>Aⁿ = k<sup>n−1</sup>A</code></p>
+<p>为什么：<code>A²=(αβᵀ)(αβᵀ)=α(βᵀα)βᵀ=kA</code>，归纳即得。这里 <code>βᵀα</code> 是一个数，等于 <code>tr(A)</code>。</p>
+<p>识别信号：每一行都成比例。例：<code>A=[[1,2],[2,4]]=(1,2)ᵀ(1,2)</code>，<code>k=5</code>，故 <code>Aⁿ=5<sup>n−1</sup>A</code>。</p>
+<h3 id="可对角化矩阵">可对角化矩阵</h3>
+<p><code>A=PΛP⁻¹ ⇒ Aⁿ=PΛⁿP⁻¹</code>。几何上：换到特征向量这组坐标后，变换只是沿各轴伸缩；做 <code>n</code> 次，就是把每个伸缩倍数取 <code>n</code> 次幂，再换回原坐标。</p>
+<h4 id="例-2-6-秩-1-矩阵的幂" class="ex">例 2-6　秩 1 矩阵的幂</h4>
+<p>设 <code>A=[[1,2],[3,6]]</code>，求 <code>A¹⁰⁰</code>。</p>
+<p><strong>解</strong>　第二行是第一行的 3 倍，这是秩 1 矩阵。写成 <code>A=αβᵀ</code>，<code>α=(1,3)ᵀ</code>，<code>β=(1,2)ᵀ</code>，则 <code>k=βᵀα=1+6=7</code>。</p>
+<p>由公式 <code>Aⁿ=k<sup>n−1</sup>A</code>：</p>
+<p><code>A¹⁰⁰ = 7⁹⁹ A = 7⁹⁹ [[1,2],[3,6]]</code></p>
+<div class="note ok">公式来自 <code>A²=(αβᵀ)(αβᵀ)=α(βᵀα)βᵀ=kA</code>，其中 <code>βᵀα</code> 是一个数，可提到前面；反复乘即得 <code>k<sup>n−1</sup>A</code>。检验 <code>A²=[[7,14],[21,42]]=7A</code> ✓</div>
+<h3 id="二项式展开">二项式展开</h3>
+<p>若 <code>AB=BA</code>，则 <code>(A+B)ⁿ=Σ C(n,k)A<sup>n−k</sup>Bᵏ</code>。典型用法是 <code>A=λE+N</code>，其中 <code>N</code> 幂零：</p>
+<p><code>A=[[1,1],[0,1]]=E+N</code>，<code>N=[[0,1],[0,0]]</code>，<code>N²=O</code>，故 <code>Aⁿ=E+nN=[[1,n],[0,1]]</code>。</p>
+<p>这里 <code>E</code> 与任何矩阵都可交换，所以二项式定理可以照搬。剪切矩阵反复作用会线性累积，几何上就是"每做一次，斜得更多一点"。</p>
+<div class="note ok">验算：算出 <code>Aⁿ</code> 后代 <code>n=1</code> 看是否等于 <code>A</code>，代 <code>n=2</code> 看是否等于 <code>A²</code>。两步能抓住绝大多数错误。</div>
+<h4 id="例-2-7-幂零矩阵与二项式展开" class="ex">例 2-7　幂零矩阵与二项式展开</h4>
+<p>设 <code>A=[[2,1],[0,2]]</code>，求 <code>Aⁿ</code>。</p>
+<p><strong>解</strong>　写成 <code>A=2E+N</code>，其中 <code>N=[[0,1],[0,0]]</code>，<code>N²=O</code>。因为 <code>2E</code> 与 <code>N</code> 可交换，二项式定理照搬：</p>
+<p><code>Aⁿ = (2E+N)ⁿ = 2ⁿE + n·2<sup>n−1</sup>N = [[2ⁿ, n·2<sup>n−1</sup>],[0, 2ⁿ]]</code></p>
+<div class="note ok">代 <code>n=1</code> 得 <code>[[2,1],[0,2]]=A</code> ✓；代 <code>n=2</code> 得 <code>[[4,4],[0,4]]</code>，与直接相乘一致。剪切矩阵反复作用，偏移量线性累积。</div>
+<h2 id="2-7-易错清单">2.7 易错清单</h2>
+<table><thead><tr><th>#</th><th>错误</th><th>正解</th></tr></thead><tbody>
+<tr><td>1</td><td><code>(AB)ᵀ=AᵀBᵀ</code></td><td><code>BᵀAᵀ</code></td></tr>
+<tr><td>2</td><td><code>(AB)⁻¹=A⁻¹B⁻¹</code></td><td><code>B⁻¹A⁻¹</code></td></tr>
+<tr><td>3</td><td><code>adj(A)</code> 不转置</td><td>必须转置</td></tr>
+<tr><td>4</td><td><code>det(adj(A))=det(A)</code></td><td><code>det(A)<sup>n−1</sup></code></td></tr>
+<tr><td>5</td><td>二阶求逆漏掉 <code>1/(ad−bc)</code></td><td>分母不能省</td></tr>
+<tr><td>6</td><td><code>A²=O ⇒ A=O</code></td><td>反例 <code>[[0,1],[0,0]]</code></td></tr>
+<tr><td>7</td><td><code>(A+B)²=A²+2AB+B²</code></td><td>只有 <code>AB=BA</code> 时成立</td></tr>
+<tr><td>8</td><td>求逆时混用列变换</td><td><code>(A|E)</code> 只能做行变换</td></tr>
+</tbody></table>
+<h1 id="第三章-线性方程组">第三章　线性方程组</h1>
+<h2 id="3-1-同一件事的两张图">3.1 同一件事的两张图</h2>
+<p><code>Ax=b</code> 有两种画法，各有各的用处。</p>
+<p><strong>行图像</strong>：把每一行看成一个方程。两个未知数时，每个方程是一条直线；三个未知数时，每个方程是一张平面。解就是这些直线（平面）的公共交点。</p>
+<p><strong>列图像</strong>：把每一列看成一根箭头。<code>Ax=b</code> 问的是，能否用 <code>A</code> 的各列按 <code>x</code> 的分量拼出 <code>b</code>。</p>
+<figure class="fig" data-fig="row-col"><div class="svgbox"><svg viewBox="0 4.7 680 257.3" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><path d="M110.0 210.0L110.0 50.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M150.0 210.0L150.0 50.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M190.0 210.0L190.0 50.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M230.0 210.0L230.0 50.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M270.0 210.0L270.0 50.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M110.0 210.0L270.0 210.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M110.0 170.0L270.0 170.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M110.0 130.0L270.0 130.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M110.0 90.0L270.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M110.0 50.0L270.0 50.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M110.0 170.0L270.0 170.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M150.0 210.0L150.0 50.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><defs><clipPath id="rc-clip"><rect x="110.0" y="50.0" width="160.0" height="160.0"/></clipPath></defs><g clip-path="url(#rc-clip)"><path d="M126.0 26.0L290.0 190.0" stroke="#3f6fa8" stroke-width="1.9" fill="none" opacity="1"/><path d="M134.0 226.0L278.0 82.0" stroke="#8a5a2b" stroke-width="1.9" fill="none" opacity="1"/><path d="M186.0 42.0L278.0 186.0" stroke="#2f6b4f" stroke-width="1.6" fill="none" stroke-dasharray="5 4" opacity="1"/></g><circle cx="230.0" cy="130.0" r="4.6" fill="#1a1d21"/><text x="28.0" y="30.0" fill="#3f6fa8" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">行图像</text><text x="28.0" y="46.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">每个方程一条线，解是公共交点</text><rect x="237.0" y="103.0" width="55.3" height="18.0" rx="3" fill="#ffffff" opacity=".9"/><text x="240.0" y="116.0" fill="#1a1d21" font-size="11" text-anchor="start" font-weight="600" opacity="1">解 (2,1)</text><text x="24.0" y="236.0" fill="#3f6fa8" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">x + y = 3</text><text x="112.0" y="236.0" fill="#8a5a2b" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">x − y = 1</text><text x="202.0" y="236.0" fill="#2f6b4f" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">2x + y = 5</text><path d="M278.0 100.0L303.5 100.0" stroke="#5b6672" stroke-width="1.6" fill="none" stroke-linecap="round"/><polygon points="312.0,100.0 303.5,103.2 303.5,96.8" fill="#5b6672"/><path d="M398.0 250.0L398.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M438.0 250.0L438.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M478.0 250.0L478.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M518.0 250.0L518.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M558.0 250.0L558.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M398.0 250.0L558.0 250.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M398.0 210.0L558.0 210.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M398.0 170.0L558.0 170.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M398.0 130.0L558.0 130.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M398.0 90.0L558.0 90.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M398.0 170.0L558.0 170.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M438.0 250.0L438.0 90.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M438.0 170.0L518.0 90.0" stroke="#5b6672" stroke-width="1.2" fill="none" stroke-dasharray="4 3" opacity="1"/><path d="M438.0 170.0L478.0 210.0" stroke="#5b6672" stroke-width="1.2" fill="none" stroke-dasharray="4 3" opacity="1"/><path d="M518.0 90.0L558.0 130.0" stroke="#5b6672" stroke-width="1.2" fill="none" stroke-dasharray="4 3" opacity="1"/><path d="M478.0 210.0L558.0 130.0" stroke="#5b6672" stroke-width="1.2" fill="none" stroke-dasharray="4 3" opacity="1"/><path d="M438.0 170.0L472.0 136.0" stroke="#3f6fa8" stroke-width="2.3" fill="none" stroke-linecap="round"/><polygon points="478.0,130.0 474.3,138.3 469.7,133.7" fill="#3f6fa8"/><path d="M438.0 170.0L472.0 204.0" stroke="#8a5a2b" stroke-width="2.3" fill="none" stroke-linecap="round"/><polygon points="478.0,210.0 469.7,206.3 474.3,201.7" fill="#8a5a2b"/><path d="M438.0 170.0L549.9 132.7" stroke="#2f6b4f" stroke-width="2.7" fill="none" stroke-linecap="round"/><polygon points="558.0,130.0 551.0,135.8 548.9,129.6" fill="#2f6b4f"/><text x="342.0" y="30.0" fill="#2f6b4f" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">列图像</text><text x="342.0" y="46.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">b 能否由各列拼出</text><rect x="461.0" y="115.0" width="25.1" height="18.0" rx="3" fill="#ffffff" opacity=".9"/><text x="464.0" y="128.0" fill="#3f6fa8" font-size="11" text-anchor="start" font-weight="600" opacity="1">c₁</text><rect x="459.0" y="209.0" width="25.1" height="18.0" rx="3" fill="#ffffff" opacity=".9"/><text x="462.0" y="222.0" fill="#8a5a2b" font-size="11" text-anchor="start" font-weight="600" opacity="1">c₂</text><rect x="561.0" y="112.5" width="14.3" height="18.5" rx="3" fill="#ffffff" opacity=".9"/><text x="564.0" y="126.0" fill="#2f6b4f" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">b</text><text x="352.0" y="236.0" fill="#2f6b4f" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">b = 2c₁ + 1c₂</text></svg></div><figcaption><b>图 3-1</b>　同一个方程组的两种画法。左：三条直线交于一点；右：<code>b</code> 由两列按系数 2 与 1 拼出。</figcaption></figure>
+<p>两张图给出同一个答案，但看问题的角度不同。行图像适合判断"有几个解"——三条线交于一点是唯一解，交于一条线是无穷多解，平行错开是无解。列图像适合判断"有没有解"——<code>b</code> 落在各列张成的空间里才有解，落不进去就无解。</p>
+<p>三个未知数时，行图像是三张平面的相交，讨论起来容易画不清；列图像则始终是"几根箭头能不能拼出目标"。这也是为什么解的结构要用列视角讲。</p>
+<h2 id="3-2-秩与解的存在性">3.2 秩与解的存在性</h2>
+<p>设 <code>A</code> 为 <code>m×n</code>，<code>Ax=b</code>。</p>
+<table><thead><tr><th>条件</th><th>结论</th><th>几何（三个未知数）</th></tr></thead><tbody>
+<tr><td><code>r(A)&lt;r(A,b)</code></td><td>无解</td><td>平面平行错开，无公共点</td></tr>
+<tr><td><code>r(A)=r(A,b)=n</code></td><td>唯一解</td><td>三平面交于一点</td></tr>
+<tr><td><code>r(A)=r(A,b)&lt;n</code></td><td>无穷多解，自由变量 <code>n−r</code> 个</td><td>交于一条线或一张面</td></tr>
+</tbody></table>
+<p>为什么增广矩阵的秩能判断有解：<code>r(A,b)</code> 比 <code>r(A)</code> 多出来的那一维，只能来自 <code>b</code>。若 <code>b</code> 能被各列拼出，加上它不会增加独立方向数，两个秩相等；若拼不出，<code>b</code> 就是一个新的独立方向，秩增加 1。</p>
+<p>齐次方程组 <code>Ax=0</code> 永远有解，至少有零解。所以只有两种情形：<code>r(A)=n</code> 时只有零解；<code>r(A)&lt;n</code> 时有无穷多解，基础解系含 <code>n−r(A)</code> 个向量。</p>
+<div class="note warn">齐次方程组不可能无解。看到"无解"两个字就应当想到：题目是非齐次的，或者自己算错了。</div>
+<h4 id="例-3-1-用秩判断解的情况" class="ex">例 3-1　用秩判断解的情况</h4>
+<p>判断方程组 <code>x₁+2x₂=3</code>、<code>2x₁+4x₂=6</code> 的解的情况。</p>
+<p><strong>解</strong>　系数矩阵 <code>A=[[1,2],[2,4]]</code>，<code>det(A)=1·4−2·2=0</code>，两行成比例，故 <code>r(A)=1</code>。</p>
+<p>增广矩阵 <code>[[1,2,3],[2,4,6]]</code> 的第二行也是第一行 2 倍，<code>r(A,b)=1</code>。于是 <code>r(A)=r(A,b)=1&lt;2</code>（未知量个数），方程组有无穷多解，自由变量 <code>2−1=1</code> 个。</p>
+<p>取 <code>x₂=t</code>，得 <code>x₁=3−2t</code>，通解 <code>x=(3,0)ᵀ+t(−2,1)ᵀ</code>。</p>
+<div class="note warn">若常数项不成比例，如第二式改为 <code>2x₁+4x₂=7</code>，则 <code>r(A)=1</code> 而 <code>r(A,b)=2</code>，无解。判断的关键就在增广列是否也成比例。</div>
+<h2 id="3-3-解的结构">3.3 解的结构</h2>
+<p>齐次方程组的解集是零空间，它是一个线性空间：两个解相加仍是解，一个解乘上常数仍是解，零向量也在里面。几何上，它是过原点的一个子空间——平面里是一条过原点的直线，空间里是过原点的一张平面或一条直线。</p>
+<p>非齐次方程组的解集不是线性空间，因为它不含原点（除非 <code>b=0</code>）。它是零空间平移一个特解得到的：</p>
+<p><code>x = x* + k₁ξ₁ + ⋯ + k<sub>n−r</sub>ξ<sub>n−r</sub></code></p>
+<figure class="fig" data-fig="solution-set"><div class="svgbox"><svg viewBox="0 8.2 680 232.7" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><path d="M97.0 218.0L97.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M131.0 218.0L131.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M165.0 218.0L165.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M199.0 218.0L199.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M233.0 218.0L233.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M97.0 218.0L233.0 218.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M97.0 184.0L233.0 184.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M97.0 150.0L233.0 150.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M97.0 116.0L233.0 116.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M97.0 82.0L233.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M97.0 150.0L233.0 150.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M165.0 218.0L165.0 82.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M97.0 184.0L233.0 116.0" stroke="#3f6fa8" stroke-width="2.4" fill="none" opacity="1"/><circle cx="165.0" cy="150.0" r="3.6" fill="#1a1d21"/><rect x="74.5" y="158.7" width="31.1" height="17.5" rx="3" fill="#ffffff" opacity=".9"/><text x="102.6" y="171.2" fill="#3f6fa8" font-size="10.5" text-anchor="end" font-weight="600" opacity="1">N(A)</text><text x="26.0" y="34.0" fill="#3f6fa8" font-size="12" text-anchor="start" font-weight="600" opacity="1">Ax = 0</text><text x="26.0" y="52.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">解集是过原点的直线</text><text x="26.0" y="226.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">零空间：含零解，对加法与数乘封闭</text><path d="M246.0 120.0L279.5 120.0" stroke="#5b6672" stroke-width="1.6" fill="none" stroke-linecap="round"/><polygon points="288.0,120.0 279.5,123.2 279.5,116.8" fill="#5b6672"/><path d="M364.0 218.0L364.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M398.0 218.0L398.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M432.0 218.0L432.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M466.0 218.0L466.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M500.0 218.0L500.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M364.0 218.0L500.0 218.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M364.0 184.0L500.0 184.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M364.0 150.0L500.0 150.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M364.0 116.0L500.0 116.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M364.0 82.0L500.0 82.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M364.0 150.0L500.0 150.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M432.0 218.0L432.0 82.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M364.0 150.0L500.0 82.0" stroke="#8a5a2b" stroke-width="2.4" fill="none" opacity="1"/><path d="M432.0 150.0L432.0 124.5" stroke="#9c4a3c" stroke-width="2.4" fill="none" stroke-linecap="round"/><polygon points="432.0,116.0 435.2,124.5 428.8,124.5" fill="#9c4a3c"/><path d="M432.0 116.0L458.4 102.8" stroke="#8a5a2b" stroke-width="2.4" fill="none" stroke-linecap="round"/><polygon points="466.0,99.0 459.8,105.7 457.0,99.9" fill="#8a5a2b"/><rect x="404.9" y="93.0" width="20.1" height="18.0" rx="3" fill="#ffffff" opacity=".9"/><text x="422.0" y="106.0" fill="#9c4a3c" font-size="11" text-anchor="end" font-weight="600" opacity="1">x*</text><rect x="448.0" y="110.0" width="19.0" height="18.0" rx="3" fill="#ffffff" opacity=".9"/><text x="464.0" y="123.0" fill="#8a5a2b" font-size="11" text-anchor="end" font-weight="600" opacity="1">ξ</text><text x="340.0" y="34.0" fill="#8a5a2b" font-size="12" text-anchor="start" font-weight="600" opacity="1">Ax = b</text><text x="340.0" y="52.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">解集是平移过的直线，不过原点</text><text x="340.0" y="226.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">x = x* + kξ：特解加上零空间的全部方向</text></svg></div><figcaption><b>图 3-2</b>　齐次解与非齐次解的关系。左边过原点是零空间；右边把整条线平移一个特解 <code>x*</code>，得到非齐次方程组的解集。</figcaption></figure>
+<p>由此得到两条常用性质：</p>
+<ul>
+<li>两个非齐次解之差是齐次解：<code>Ax₁=b</code>、<code>Ax₂=b</code> ⇒ <code>A(x₁−x₂)=0</code>。</li>
+<li>非齐次解加齐次解仍是非齐次解。</li>
+</ul>
+<p>这两条性质说明：只要找到一个特解，再找到零空间的一组基，全部解就到手了。所谓"解方程组"，本质就是做这两件事。</p>
+<h2 id="3-4-消元的六个步骤">3.4 消元的六个步骤</h2>
+<ol>
+<li>写出增广矩阵 <code>(A|b)</code>。</li>
+<li>只做行变换，化为行阶梯形。</li>
+<li>读出 <code>r(A)</code> 与 <code>r(A,b)</code>，判断解的情况。</li>
+<li>继续化为行最简形（主元为 1，主元所在列其余元素为 0）。</li>
+<li>选自由未知量，令其为 <code>k₁,k₂,…</code>，写出基础解系。</li>
+<li>通解 = 特解 + 齐次通解。</li>
+</ol>
+<p>第三步只判断"有没有解、有几个"，第四步才开始求具体数值。把两件事分开做，可以避免在无解的情形下白算一通。</p>
+<div class="note warn">解方程组时绝对不能做列变换。列变换会改变未知量与列的对应关系，解就变了。求秩可以用列变换，解方程不行。</div>
+<h2 id="3-5-基础解系">3.5 基础解系</h2>
+<p>基础解系就是零空间的一组基，含 <code>n−r(A)</code> 个向量。求法只有三步：</p>
+<ol>
+<li>化行最简形，确定主元列与自由列。</li>
+<li>令自由变量依次取 <code>(1,0,…)</code>、<code>(0,1,…)</code> 等。</li>
+<li>回代求主变量。</li>
+</ol>
+<p>例：解方程组</p>
+<p><code>x₁+x₂−x₃−x₄=0</code><br><code>2x₁−2x₂−x₃+x₄=0</code></p>
+<p>行变换 <code>r₂−2r₁</code> 得</p>
+<p><code>[[1,1,−1,−1],[0,−4,1,3]]</code></p>
+<p>由第二行得 <code>x₃=4x₂−3x₄</code>，代回第一行得 <code>x₁=3x₂−2x₄</code>。自由变量是 <code>x₂,x₄</code>。</p>
+<ul>
+<li>取 <code>x₂=1,x₄=0</code>，得 <code>ξ₁=(3,1,4,0)ᵀ</code>。</li>
+<li>取 <code>x₂=0,x₄=1</code>，得 <code>ξ₂=(−2,0,−3,1)ᵀ</code>。</li>
+</ul>
+<p>通解 <code>x=k₁ξ₁+k₂ξ₂</code>，<code>k₁,k₂</code> 为任意常数。</p>
+<p>求完必须代回原方程组逐条验算。这一步看似多余，实际能抓住绝大部分符号错误——基础解系代回后某一行的结果不是 0，说明回代时算错了。</p>
+<div class="note warn">通解后面必须写明"<code>kᵢ</code> 为任意常数"。少了这句，解集就从无穷多个退化成一个。</div>
+<h4 id="例-3-2-基础解系与解的结构" class="ex">例 3-2　基础解系与解的结构</h4>
+<p>求方程组 <code>x₁+x₂+x₃=0</code>、<code>x₁−x₂+2x₃=0</code> 的基础解系与通解。</p>
+<p><strong>解</strong>　<code>r₂−r₁</code> 得 <code>[[1,1,1],[0,−2,1]]</code>。由第二行 <code>x₃=2x₂</code>，代入第一行得 <code>x₁=−x₂−x₃=−3x₂</code>。自由变量是 <code>x₂</code>。</p>
+<p>取 <code>x₂=1</code>，得 <code>x₃=2</code>、<code>x₁=−3</code>，基础解系 <code>ξ=(−3,1,2)ᵀ</code>。</p>
+<p>通解 <code>x=kξ</code>，<code>k</code> 为任意常数。解空间是一条过原点的直线。</p>
+<div class="note ok">检验：<code>ξ</code> 代入第一个方程 <code>−3+1+2=0</code> ✓，第二个 <code>−3−1+4=0</code> ✓。代回原方程是抓符号错误最有效的办法。基础解系只含 1 个向量，符合 <code>n−r(A)=3−2=1</code>。</div>
+<h2 id="3-6-含参数的讨论">3.6 含参数的讨论</h2>
+<p>含参方程组的临界值，由消元后主元是否为零决定，不能只看表面系数。</p>
+<p>看两个只差一个系数的例子：</p>
+<p><code>x₁+4x₂+7x₃=λ</code> 消元后第三行变成 <code>0 0 0 | λ−4</code>，于是 <code>λ=4</code> 时无穷多解，<code>λ≠4</code> 时无解。</p>
+<p><code>x₁+4x₂+9x₃=λ</code> 消元后第三行系数是 <code>0 0 2</code>，主元始终存在，对任意 <code>λ</code> 都有唯一解。</p>
+<p>例：讨论</p>
+<p><code>x₁+x₂+x₃=1</code><br><code>x₁+2x₂+3x₃=2</code><br><code>x₁+4x₂+7x₃=λ</code></p>
+<p>增广矩阵消元：<code>r₂−r₁, r₃−r₁</code> 得 <code>[[1,1,1,1],[0,1,2,1],[0,3,6,λ−1]]</code>，再 <code>r₃−3r₂</code> 得 <code>[[1,1,1,1],[0,1,2,1],[0,0,0,λ−4]]</code>。</p>
+<ul>
+<li><code>λ≠4</code>：<code>r(A)=2</code>，<code>r(A,b)=3</code>，无解。</li>
+<li><code>λ=4</code>：<code>r(A)=r(A,b)=2&lt;3</code>，无穷多解，自由变量一个。</li>
+</ul>
+<div class="note warn">含参题的判断点在消元之后：系数部分出现全零行、增广列非零，才是无解；系数全零且增广列也为零，才产生自由变量。中途不要凭系数行列式为零就下结论。</div>
+<h4 id="例-3-3-含参方程组讨论" class="ex">例 3-3　含参方程组讨论</h4>
+<p>讨论方程组 <code>x₁+2x₂−x₃=1</code>、<code>2x₁+4x₂−2x₃=2</code>、<code>x₁+x₂+x₃=λ</code> 的解，有解时写出通解。</p>
+<p><strong>解</strong>　增广矩阵行变换：</p>
+<p><code>[[1,2,−1,1],[2,4,−2,2],[1,1,1,λ]]</code> → <code>r₂−2r₁, r₃−r₁</code> → <code>[[1,2,−1,1],[0,0,0,0],[0,−1,2,λ−1]]</code> → 交换两行 → <code>[[1,2,−1,1],[0,−1,2,λ−1],[0,0,0,0]]</code></p>
+<p><code>r(A)=r(A,b)=2&lt;3</code>，对任意 <code>λ</code> 都有无穷多解。继续化行最简形 <code>r₁+2r₂</code> 得 <code>[[1,0,3,2λ−1],[0,1,−2,1−λ],[0,0,0,0]]</code>。</p>
+<p>令 <code>x₃=t</code>：<code>x₁=2λ−1−3t</code>，<code>x₂=1−λ+2t</code>，即 <code>x=(2λ−1, 1−λ, 0)ᵀ + t(−3,2,1)ᵀ</code>。</p>
+<div class="note warn">第二行是第一行 2 倍（系数与常数项都成比例），消元后整行变零。若常数项不成比例，就会冒出 <code>0=非零</code> 而无解。</div>
+<h2 id="3-7-克拉默法则">3.7 克拉默法则</h2>
+<p>当 <code>A</code> 为 <code>n</code> 阶方阵且 <code>det(A)≠0</code> 时，</p>
+<p><code>xⱼ = Dⱼ/D</code></p>
+<p>其中 <code>D=det(A)</code>，<code>Dⱼ</code> 是把第 <code>j</code> 列换成 <code>b</code> 后的行列式。</p>
+<p>为什么成立：把 <code>x</code> 写成 <code>A⁻¹b</code>，再用 <code>A⁻¹=adj(A)/det(A)</code>，比较第 <code>j</code> 个分量，分子恰好是按第 <code>j</code> 列展开的 <code>det(A)</code>（列被换成了 <code>b</code>）。几何上，<code>Dⱼ/D</code> 是两个体积之比：<code>D</code> 是各列张成的体积，<code>Dⱼ</code> 是把其中一列换成 <code>b</code> 之后的体积，比值就是这一列方向上需要的倍数。</p>
+<p>它给出解的显式公式，但计算量大，实际解题几乎都用消元。它真正的用处是理论推导，例如证明解对参数的连续性、证明某些行列式恒等式。</p>
+<div class="note warn">用克拉默法则必须同时满足两条：<code>m=n</code>，且 <code>det(A)≠0</code>。<code>m≠n</code> 时根本没有行列式。</div>
+<h4 id="例-3-4-克拉默法则求二元方程组" class="ex">例 3-4　克拉默法则求二元方程组</h4>
+<p>用克拉默法则解 <code>2x+y=5</code>、<code>x−3y=−1</code>。</p>
+<p><strong>解</strong>　系数行列式 <code>D = det([[2,1],[1,−3]]) = −6−1 = −7 ≠0</code>，可用克拉默法则。</p>
+<p><code>D₁ = det([[5,1],[−1,−3]]) = −15+1 = −14</code>，<code>D₂ = det([[2,5],[1,−1]]) = −2−5 = −7</code>。</p>
+<p><code>x = D₁/D = (−14)/(−7) = 2</code>，<code>y = D₂/D = (−7)/(−7) = 1</code>。</p>
+<div class="note ok">代回原方程：<code>2·2+1=5</code> ✓，<code>2−3·1=−1</code> ✓。克拉默法则计算量大，实际解题多用消元；它的价值在理论推导。</div>
+<h2 id="3-8-易错清单">3.8 易错清单</h2>
+<table><thead><tr><th>#</th><th>错误</th><th>正解</th></tr></thead><tbody>
+<tr><td>1</td><td>解方程组用列变换</td><td>禁止，会改解</td></tr>
+<tr><td>2</td><td><code>r(A)=r(A,b)</code> 就认为唯一</td><td>还要看是否等于 <code>n</code></td></tr>
+<tr><td>3</td><td>认为齐次方程组可能无解</td><td>至少零解</td></tr>
+<tr><td>4</td><td>基础解系个数写成 <code>n</code></td><td>是 <code>n−r(A)</code></td></tr>
+<tr><td>5</td><td>通解漏写"<code>k</code> 为任意常数"</td><td>解集不完整</td></tr>
+<tr><td>6</td><td>含参讨论漏临界值</td><td>因式分解要完整</td></tr>
+<tr><td>7</td><td>把行阶梯形当行最简形</td><td>求特解必须化到行最简形</td></tr>
+<tr><td>8</td><td><code>r(AᵀA)=r(A)</code> 记成 <code>r(A)²</code></td><td>是相等，不是平方</td></tr>
+</tbody></table>
+<h1 id="第四章-向量组的线性相关性">第四章　向量组的线性相关性</h1>
+<h2 id="4-1-相关就是有冗余">4.1 相关就是有冗余</h2>
+<p><code>α₁,…,αₛ</code> 线性相关，指的是存在<strong>不全为零</strong>的数 <code>k₁,…,kₛ</code>，使</p>
+<p><code>k₁α₁ + k₂α₂ + ⋯ + kₛαₛ = 0</code></p>
+<p>若这样的系数只有全零一组，就叫线性无关。</p>
+<p>这个定义初看抽象，几何上只有一句话：<strong>有冗余</strong>。相关意味着至少有一根箭头落在其余箭头张成的空间里——它不贡献新方向，可以被别的箭头拼出来。无关意味着每一根都带来了新方向，谁也替代不了谁。</p>
+<figure class="fig" data-fig="dependence"><div class="svgbox"><svg viewBox="0 14.7 680 228.2" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><polygon points="108.0,182.0 204.0,182.0 204.0,86.0 108.0,86.0" fill="rgba(63,111,168,.12)" stroke="none" stroke-width="2" opacity="1"/><path d="M108.0 182.0L108.0 86.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M140.0 182.0L140.0 86.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M172.0 182.0L172.0 86.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M204.0 182.0L204.0 86.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M108.0 182.0L204.0 182.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M108.0 150.0L204.0 150.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M108.0 118.0L204.0 118.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M108.0 86.0L204.0 86.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M108.0 150.0L204.0 150.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M140.0 182.0L140.0 86.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M140.0 150.0L195.8 136.1" stroke="#3f6fa8" stroke-width="2.3" fill="none" stroke-linecap="round"/><polygon points="204.0,134.0 196.5,139.2 195.0,132.9" fill="#3f6fa8"/><path d="M140.0 150.0L153.9 94.2" stroke="#8a5a2b" stroke-width="2.3" fill="none" stroke-linecap="round"/><polygon points="156.0,86.0 157.1,95.0 150.8,93.5" fill="#8a5a2b"/><rect x="205.0" y="114.5" width="31.0" height="18.5" rx="3" fill="#ffffff" opacity=".9"/><text x="208.0" y="128.0" fill="#3f6fa8" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">α₁</text><rect x="159.0" y="66.5" width="31.0" height="18.5" rx="3" fill="#ffffff" opacity=".9"/><text x="162.0" y="80.0" fill="#8a5a2b" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">α₂</text><text x="24.0" y="40.0" fill="#3f6fa8" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">α₁、α₂ 无关</text><text x="24.0" y="58.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">两个方向撑满整张平面</text><text x="24.0" y="228.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">不在同一条线上，就各自贡献新方向</text><path d="M438.0 182.0L438.0 86.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M470.0 182.0L470.0 86.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M502.0 182.0L502.0 86.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M534.0 182.0L534.0 86.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M438.0 182.0L534.0 182.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M438.0 150.0L534.0 150.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M438.0 118.0L534.0 118.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M438.0 86.0L534.0 86.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M438.0 150.0L534.0 150.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M470.0 182.0L470.0 86.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M438.0 174.0L534.0 102.0" stroke="#8a5a2b" stroke-width="4" fill="none" opacity="0.4"/><path d="M470.0 150.0L527.2 107.1" stroke="#8a5a2b" stroke-width="2.3" fill="none" stroke-linecap="round"/><polygon points="534.0,102.0 529.1,109.7 525.3,104.5" fill="#8a5a2b"/><path d="M470.0 150.0L495.2 131.1" stroke="#3f6fa8" stroke-width="2.3" fill="none" stroke-linecap="round"/><polygon points="502.0,126.0 497.1,133.7 493.3,128.5" fill="#3f6fa8"/><rect x="537.0" y="82.5" width="31.0" height="18.5" rx="3" fill="#ffffff" opacity=".9"/><text x="540.0" y="96.0" fill="#8a5a2b" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">α₁</text><rect x="507.0" y="128.5" width="31.0" height="18.5" rx="3" fill="#ffffff" opacity=".9"/><text x="510.0" y="142.0" fill="#3f6fa8" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">α₂</text><text x="356.0" y="40.0" fill="#8a5a2b" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">α₂ = ½α₁：相关</text><text x="356.0" y="58.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">第二根躺在第一根的张成里</text><text x="356.0" y="228.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">1·α₁ − 2·α₂ = 0，系数不全为零</text></svg></div><figcaption><b>图 4-1</b>　相关与无关。左边两根箭头不共线，各自贡献一个方向；右边第二根是第一根的一半，躺在第一根的张成里，去掉它不会少任何方向。</figcaption></figure>
+<p>把这句话翻译成方程语言：相关意味着齐次方程组有非零解。设 <code>A=(α₁,…,αₛ)</code>，则</p>
+<p><code>Ax=0</code> 有非零解 ⇔ 各列线性相关</p>
+<p>于是"相关"与"<code>det=0</code>"、"<code>r(A)&lt;s</code>"、"<code>A</code> 不可逆（方阵时）"是同一件事的不同说法。</p>
+<h2 id="4-2-判定方法">4.2 判定方法</h2>
+<p>按从快到慢排列：</p>
+<table><thead><tr><th>方法</th><th>适用</th><th>操作</th></tr></thead><tbody>
+<tr><td>观察</td><td>个数大于维数</td><td><code>n+1</code> 个 <code>n</code> 维向量必相关</td></tr>
+<tr><td>含零向量</td><td>组里有零向量</td><td>必相关</td></tr>
+<tr><td>行列式</td><td><code>n</code> 个 <code>n</code> 维向量</td><td><code>det=0</code> 相关，<code>det≠0</code> 无关</td></tr>
+<tr><td>求秩</td><td>给具体向量</td><td>按列拼矩阵求秩，<code>r&lt;s</code> 即相关</td></tr>
+<tr><td>定义法</td><td>抽象证明</td><td>设 <code>Σkᵢαᵢ=0</code>，证所有 <code>kᵢ=0</code></td></tr>
+</tbody></table>
+<p>前两条是"一眼看出"，中间两条是"算出结论"，最后一条是"只能这么证"。</p>
+<p>为什么 <code>n+1</code> 个 <code>n</code> 维向量必相关：<code>n</code> 维空间最多只有 <code>n</code> 个独立方向，多出来的那根必然落在前面张成的空间里。用秩说，<code>r(A)≤n&lt;n+1</code>，列数大于秩，必有非零解。</p>
+<h4 id="例-4-1-按判定方法快速判相关" class="ex">例 4-1　按判定方法快速判相关</h4>
+<p>判断下列向量组的相关性：(1) <code>α₁=(1,0,0)ᵀ, α₂=(0,1,0)ᵀ, α₃=(1,1,0)ᵀ</code>；(2) <code>β₁=(1,0)ᵀ, β₂=(2,0)ᵀ</code>。</p>
+<p><strong>解</strong></p>
+<p>(1) 三个三维向量，<code>α₃=α₁+α₂</code>，第三个是前两个的和，落在前两个张成的平面里，故<strong>相关</strong>。按"个数 3 &gt; 维数？"不行（都是 3），但一眼看出冗余即可。</p>
+<p>(2) <code>β₂=2β₁</code>，两向量共线，故<strong>相关</strong>。</p>
+<div class="note ok">常用顺序：先看有无零向量、是否成比例、个数是否超过维数，最后才求秩。前三条"一眼看出"，能省大量计算。</div>
+<h2 id="4-3-用定义证无关">4.3 用定义证无关</h2>
+<p>四步：设 <code>Σkᵢαᵢ=0</code>，用条件做恒等变形，推出所有 <code>kᵢ=0</code>，下结论。</p>
+<p>变形手法有四种：两边左乘某个矩阵、与某个向量做内积、两边取行列式、反证。</p>
+<p>例：设 <code>A</code> 为 <code>n</code> 阶矩阵，<code>α₁≠0</code>，<code>Aα₁=0</code>，<code>Aα₂=α₁</code>，<code>Aα₃=α₂</code>。证明 <code>α₁,α₂,α₃</code> 线性无关。</p>
+<p>证明：设 <code>k₁α₁+k₂α₂+k₃α₃=0</code>。两边左乘 <code>A²</code>：</p>
+<p><code>k₁A²α₁ + k₂A²α₂ + k₃A²α₃ = k₃α₁ = 0</code></p>
+<p>因为 <code>α₁≠0</code>，所以 <code>k₃=0</code>。原式变成 <code>k₁α₁+k₂α₂=0</code>，两边左乘 <code>A</code> 得 <code>k₂α₁=0</code>，故 <code>k₂=0</code>；再代回得 <code>k₁α₁=0</code>，故 <code>k₁=0</code>。三个系数全为零，向量组无关。∎</p>
+<p>这个证明的思路值得记住：<code>A</code> 像一个"降级"操作，把 <code>α₃</code> 打成 <code>α₂</code>，把 <code>α₂</code> 打成 <code>α₁</code>，把 <code>α₁</code> 打成 0。左乘足够多次，每一项都会被打回 <code>α₁</code> 或 0，于是系数被逐个逼出来。</p>
+<div class="note warn">这类命题离不开 <code>α₁≠0</code>。反例：<code>A=[[0,1,0],[0,0,1],[0,0,0]]</code>，<code>α₁=0</code>，<code>α₂=e₁</code>，<code>α₃=e₂</code>，条件全部满足，但三个向量相关。</div>
+<h4 id="例-4-2-抽象向量组的相关性-高频证明题" class="ex">例 4-2　抽象向量组的相关性（高频证明题）</h4>
+<p>设 <code>β₁=α₁+α₂</code>，<code>β₂=α₂+α₃</code>，<code>β₃=α₃+α₁</code>，其中 <code>α₁,α₂,α₃</code> 线性无关。证明 <code>β₁,β₂,β₃</code> 线性无关。</p>
+<p><strong>解</strong>　写成矩阵：</p>
+<p><code>(β₁,β₂,β₃) = (α₁,α₂,α₃) C</code>，<code>C = [[1,0,1],[1,1,0],[0,1,1]]</code></p>
+<p><code>det(C) = 1·(1·1−0·1) − 0 + 1·(1·1−1·0) = 2 ≠ 0</code>，故 <code>C</code> 可逆。</p>
+<p>设 <code>k₁β₁+k₂β₂+k₃β₃=0</code>，即 <code>(α₁,α₂,α₃)Ck=0</code>。因 <code>α</code> 组无关，得 <code>Ck=0</code>；再因 <code>C</code> 可逆得 <code>k=0</code>。故 <code>β</code> 组无关。∎</p>
+<div class="note ok">通法：<code>B=AC</code> 且 <code>C</code> 可逆时，<code>A</code> 与 <code>B</code> 的列向量组相关性完全相同。看到"用另一组向量表示这组向量"，先写成矩阵乘积、再算转换矩阵的行列式。</div>
+<h2 id="4-4-极大无关组">4.4 极大无关组</h2>
+<p>"极大"不是"最大"，而是"再加一个就装不下"。设 <code>M</code> 是向量组 <code>S</code> 中的一部分，若</p>
+<ol>
+<li><code>M</code> 本身线性无关；</li>
+<li>从 <code>S</code> 中任取一个不在 <code>M</code> 里的向量加进去，得到的组都相关，</li>
+</ol>
+<p>则 <code>M</code> 是 <code>S</code> 的一个极大线性无关组。</p>
+<figure class="fig" data-fig="skeleton"><div class="svgbox"><svg viewBox="0 51.5 680 151.5" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><path d="M154.0 191.0L154.0 83.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M190.0 191.0L190.0 83.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M226.0 191.0L226.0 83.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M262.0 191.0L262.0 83.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M154.0 191.0L262.0 191.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M154.0 155.0L262.0 155.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M154.0 119.0L262.0 119.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M154.0 83.0L262.0 83.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M154.0 155.0L262.0 155.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M190.0 191.0L190.0 83.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M190.0 155.0L253.7 142.3" stroke="#3f6fa8" stroke-width="2.4" fill="none" stroke-linecap="round"/><polygon points="262.0,140.6 254.3,145.4 253.0,139.1" fill="#3f6fa8"/><path d="M190.0 155.0L202.7 91.3" stroke="#8a5a2b" stroke-width="2.4" fill="none" stroke-linecap="round"/><polygon points="204.4,83.0 205.9,92.0 199.6,90.7" fill="#8a5a2b"/><path d="M190.0 155.0L234.4 115.7" stroke="#5b6672" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="5 4"/><polygon points="240.4,110.4 236.4,117.9 232.4,113.4" fill="#5b6672"/><rect x="263.0" y="129.1" width="31.0" height="18.5" rx="3" fill="#ffffff" opacity=".9"/><text x="266.0" y="142.6" fill="#3f6fa8" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">α₁</text><rect x="170.4" y="65.5" width="31.0" height="18.5" rx="3" fill="#ffffff" opacity=".9"/><text x="198.4" y="79.0" fill="#8a5a2b" font-size="11.5" text-anchor="end" font-weight="600" opacity="1">α₂</text><rect x="239.4" y="111.4" width="30.0" height="18.0" rx="3" fill="#ffffff" opacity=".9"/><text x="242.4" y="124.4" fill="#5b6672" font-size="11" text-anchor="start" font-weight="400" opacity="1">α₃</text><text x="336.0" y="92.0" fill="#1a1d21" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">α₁、α₂ 是骨架</text><text x="336.0" y="112.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">无关，且能拼出平面里每个向量</text><text x="336.0" y="132.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">α₃ 落在骨架里，去掉不损失方向</text><text x="336.0" y="158.0" fill="#8a5a2b" font-size="11" text-anchor="start" font-weight="400" opacity="1">秩 = 骨架中向量的个数 = 2</text></svg></div><figcaption><b>图 4-2</b>　极大无关组是骨架。<code>α₁、α₂</code> 张成整张平面，<code>α₃</code> 落在平面里，属于冗余；骨架的向量个数就是向量组的秩。</figcaption></figure>
+<p>极大无关组一般不唯一，但所含向量个数唯一，这个数就是向量组的秩。几何上，它是"撑起同一个张成空间所需的最少箭头"。</p>
+<p>求法只有一条正确路径：</p>
+<ol>
+<li>把向量按列拼成矩阵 <code>A=(α₁,…,αₛ)</code>。</li>
+<li>只做行变换，化为行最简形。</li>
+<li>主元所在的列号，就是极大无关组对应的向量编号。</li>
+<li>非零行数就是秩。</li>
+</ol>
+<div class="note warn">只能做行变换。行变换保持列向量之间的线性关系不变，所以"第几列是主元列"始终对应原来的向量；列变换会把列的次序和身份打乱。</div>
+<p>例：<code>α₁=(1,2,3)ᵀ</code>，<code>α₂=(2,4,6)ᵀ</code>，<code>α₃=(1,0,1)ᵀ</code>。拼成矩阵化简后主元在第 1、3 列，所以 <code>{α₁,α₃}</code> 是极大无关组，秩为 2。验证：<code>α₂=2α₁</code>，确实是多余的。</p>
+<h4 id="例-4-3-含参向量组的极大无关组" class="ex">例 4-3　含参向量组的极大无关组</h4>
+<p>设 <code>α₁=(1,2,1)ᵀ</code>，<code>α₂=(2,k,0)ᵀ</code>，<code>α₃=(1,1,0)ᵀ</code>。问 <code>k</code> 取何值时三向量线性相关？</p>
+<p><strong>解</strong>　按列拼矩阵：</p>
+<p><code>A = [[1,2,1],[2,k,1],[1,0,0]]</code></p>
+<p>第三行只有第一个元素非零，按第三行展开最省事：</p>
+<p><code>det(A) = 1·(−1)<sup>3+1</sup>·det([[2,1],[k,1]]) = 2 − k</code></p>
+<p>故 <code>k=2</code> 时相关，<code>k≠2</code> 时无关。此时 <code>α₂=(2,2,0)ᵀ=2α₃</code>，落在 <code>α₃</code> 的方向上，成了冗余。</p>
+<div class="note ok">三阶行列式要挑零最多的一行（列）展开。本题第三行有两个零，一步得结果。</div>
+<h2 id="4-5-向量组等价">4.5 向量组等价</h2>
+<p>两个向量组能互相线性表示，就叫等价。判定的办法是比较三个秩：</p>
+<p><code>r(α₁,…,αₛ) = r(β₁,…,βₜ) = r(α₁,…,αₛ,β₁,…,βₜ)</code></p>
+<p>三个秩全相等，说明两组张成同一个空间，谁也不能多出方向，谁也不少方向。</p>
+<div class="note warn">只证"两个秩相等"不够。取 <code>α</code> 组为 <code>(1,0),(0,1)</code>，<code>β</code> 组为 <code>(1,0),(2,0)</code>，两组秩都是 1 和 2？不，后者秩是 1，前者是 2，一眼不等。真正的陷阱是两组秩相同但张成空间不同：<code>(1,0),(0,1)</code> 与 <code>(1,0),(1,1)</code> 秩都是 2，在 <code>ℝ²</code> 里确实等价；但在 <code>ℝ³</code> 中取 <code>(1,0,0),(0,1,0)</code> 与 <code>(1,0,0),(0,0,1)</code>，秩都是 2，张成的却是两张不同的平面，不等价。第三个秩会变成 3，立刻暴露。</div>
+<h2 id="4-6-必背结论">4.6 必背结论</h2>
+<table><thead><tr><th>结论</th><th>说明</th></tr></thead><tbody>
+<tr><td><code>n+1</code> 个 <code>n</code> 维向量必相关</td><td>个数超过维数</td></tr>
+<tr><td>整组无关 ⇒ 任意部分组无关</td><td>整体没有冗余，部分更不会有</td></tr>
+<tr><td>部分组相关 ⇒ 整组相关</td><td>上面的逆否命题</td></tr>
+<tr><td>整组相关 ⇏ 部分组相关</td><td><code>(1,0),(0,1),(1,1)</code> 相关，前两个无关</td></tr>
+<tr><td>无关组添一个向量后相关 ⇒ 该向量可由原组唯一表示</td><td>扩充定理</td></tr>
+<tr><td><code>r(α₁,…,αₛ) ≤ min{s,n}</code></td><td>秩不超过个数，也不超过维数</td></tr>
+</tbody></table>
+<p>第三条与第四条的区别最值得体会。相关性像一种"传染"：小组有冗余，大组必然有；但大组有冗余，小组未必有——冗余可能是新加进来的那个向量造成的。</p>
+<h4 id="例-4-4-整组无关则部分组无关" class="ex">例 4-4　整组无关则部分组无关</h4>
+<p>设向量组 <code>I: α₁,…,αₛ</code> 线性无关，<code>J</code> 是 <code>I</code> 的任一非空部分组。证明 <code>J</code> 线性无关。</p>
+<p><strong>解</strong>　反证。设 <code>J</code> 相关，则存在不全为零的系数使其线性组合为 0。把 <code>I</code> 中不属于 <code>J</code> 的向量系数一律取 0，就得到 <code>I</code> 的一组不全为零的系数使组合为 0，说明 <code>I</code> 相关，与已知矛盾。故 <code>J</code> 必无关。∎</p>
+<div class="note warn">逆命题不成立：整组相关时，部分组未必相关。例 <code>α₁=(1,0)ᵀ, α₂=(0,1)ᵀ, α₃=(1,1)ᵀ</code> 整组相关，但 <code>{α₁,α₂}</code> 无关。相关性像"传染"：小组有病大组必有，大组有病小组未必。</div>
+<h2 id="4-7-易错清单">4.7 易错清单</h2>
+<table><thead><tr><th>#</th><th>错误</th><th>正解</th></tr></thead><tbody>
+<tr><td>1</td><td>求极大无关组时做列变换</td><td>只能行变换</td></tr>
+<tr><td>2</td><td>把向量组的秩与向量个数混同</td><td>秩 ≤ 个数</td></tr>
+<tr><td>3</td><td>认为相关就是有零向量</td><td>零向量只是充分的</td></tr>
+<tr><td>4</td><td>抽象向量直接说"秩等于个数"</td><td>没有坐标时只能用定义</td></tr>
+<tr><td>5</td><td>向量组等价只看两个秩</td><td>要三个秩都相等</td></tr>
+</tbody></table>
+<h1 id="第五章-特征值-相似与二次型">第五章　特征值、相似与二次型</h1>
+<h2 id="5-1-特征向量-不转向的方向">5.1 特征向量：不转向的方向</h2>
+<p>对一个方阵 <code>A</code>，若存在非零向量 <code>α</code> 和数 <code>λ</code>，使</p>
+<p><code>Aα = λα</code></p>
+<p>则 <code>λ</code> 是特征值，<code>α</code> 是对应的特征向量。</p>
+<p>这句话要按几何读，而不是按代数读：<code>A</code> 作用在 <code>α</code> 上，结果还在 <code>α</code> 所在的那条直线上，只是长度变成了 <code>|λ|</code> 倍。</p>
+<ul>
+<li><code>λ&gt;0</code>：方向不变，长度变为 <code>λ</code> 倍。</li>
+<li><code>0&lt;λ&lt;1</code>：方向不变，被压短。</li>
+<li><code>λ&lt;0</code>：方向反转，长度变为 <code>|λ|</code> 倍。</li>
+<li><code>λ=0</code>：被压成零向量，说明这个方向属于零空间。</li>
+</ul>
+<p>所以准确的说法是"<strong>仍在那条直线上</strong>"，而不是"方向没变"。<code>A=−2E</code> 时任何非零向量都是特征向量，特征值都是 <code>−2</code>，所有箭头都反向。</p>
+<figure class="fig" data-fig="eigen"><div class="svgbox"><svg viewBox="0 67.2 680 183.8" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><path d="M131.0 239.0L131.0 111.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M163.0 239.0L163.0 111.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M195.0 239.0L195.0 111.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M227.0 239.0L227.0 111.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M259.0 239.0L259.0 111.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M131.0 239.0L259.0 239.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M131.0 207.0L259.0 207.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M131.0 175.0L259.0 175.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M131.0 143.0L259.0 143.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M131.0 111.0L259.0 111.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M131.0 175.0L259.0 175.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M195.0 239.0L195.0 111.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M140.6 229.4L249.4 120.6" stroke="#8a5a2b" stroke-width="1.2" fill="none" stroke-dasharray="5 4" opacity="0.7"/><path d="M147.0 127.0L243.0 223.0" stroke="#8a5a2b" stroke-width="1.2" fill="none" stroke-dasharray="5 4" opacity="0.7"/><ellipse cx="195.0" cy="175.0" rx="96.0" ry="32.0" transform="rotate(-45 195.0 175.0)" fill="none" stroke="#3f6fa8" stroke-width="1.6" opacity=".8"/><path d="M195.0 175.0L256.8 113.2" stroke="#8a5a2b" stroke-width="2.6" fill="none" stroke-linecap="round"/><polygon points="262.8,107.2 259.1,115.5 254.5,110.9" fill="#8a5a2b"/><path d="M195.0 175.0L211.6 191.6" stroke="#2f6b4f" stroke-width="2.6" fill="none" stroke-linecap="round"/><polygon points="217.6,197.6 209.3,193.9 213.9,189.3" fill="#2f6b4f"/><path d="M195.0 175.0L195.0 151.0" stroke="#5b6672" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-dasharray="4 3"/><polygon points="195.0,143.0 198.0,151.0 192.0,151.0" fill="#5b6672"/><path d="M195.0 175.0L223.2 118.6" stroke="#9c4a3c" stroke-width="2.2" fill="none" stroke-linecap="round"/><polygon points="227.0,111.0 226.1,120.0 220.3,117.2" fill="#9c4a3c"/><text x="286.0" y="92.0" fill="#8a5a2b" font-size="11" text-anchor="start" font-weight="400" opacity="1">λ₁ = 3：沿 (1,1) 拉长 3 倍</text><text x="286.0" y="112.0" fill="#2f6b4f" font-size="11" text-anchor="start" font-weight="400" opacity="1">λ₂ = 1：沿 (1,−1) 长度不变</text><text x="286.0" y="138.0" fill="#9c4a3c" font-size="11" text-anchor="start" font-weight="400" opacity="1">竖箭头 (0,1) 被转到 (1,2)</text><text x="286.0" y="158.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">方向离开了原直线，不是特征向量</text><text x="286.0" y="178.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">椭圆是单位圆被 A 拉成的像</text></svg></div><figcaption><b>图 5-1</b>　特征向量是不离开原直线的方向。单位圆被 <code>A</code> 拉成椭圆，沿两条主轴方向的箭头只改长度、不改方向；竖着的箭头被转到 (1,2)，离开了原直线。</figcaption></figure>
+<p>一个变换可以把空间揉得很乱，但总有几条特殊的方向，被揉完之后还躺在原来的直线上。找到这些方向，就等于找到了这个变换的"骨架"。</p>
+<p>这也解释了为什么特征值在应用里无处不在：振动分析要找固有频率，主成分分析要找方差最大的方向，马尔可夫链要找稳态分布，PageRank 要找最大的特征向量。它们问的都是同一个问题——<strong>这个系统里有哪些方向是稳定的</strong>。</p>
+<h2 id="5-2-计算流程">5.2 计算流程</h2>
+<ol>
+<li>解特征方程 <code>det(λE−A)=0</code>，得到 <code>n</code> 个特征值（含重根）。</li>
+<li>对每个 <code>λᵢ</code>，解齐次方程组 <code>(λᵢE−A)x=0</code>。</li>
+<li>求基础解系，就是对应的特征向量。</li>
+</ol>
+<p>例：<code>A=[[3,1],[1,3]]</code>。</p>
+<p><code>det(λE−A)=(λ−3)²−1=(λ−2)(λ−4)</code>，故 <code>λ₁=2</code>，<code>λ₂=4</code>。</p>
+<p><code>λ=2</code>：解 <code>[[−1,−1],[−1,−1]]x=0</code>，得 <code>α₁=(1,−1)ᵀ</code>。</p>
+<p><code>λ=4</code>：解 <code>[[1,−1],[−1,1]]x=0</code>，得 <code>α₂=(1,1)ᵀ</code>。</p>
+<p>这两个方向正是图 5-1 里的两条主轴：一条被压到 2 倍，一条被拉到 4 倍。</p>
+<div class="note warn">固定用 <code>det(λE−A)</code>。<code>det(A−λE)</code> 与它只差 <code>(−1)ⁿ</code>，特征值相同，但展开时符号容易错，两套写法混用是错误的高发区。</div>
+<h4 id="例-5-1-求特征值与特征向量-带验算" class="ex">例 5-1　求特征值与特征向量（带验算）</h4>
+<p>求 <code>A = [[4,1],[2,3]]</code> 的特征值与特征向量。</p>
+<p><strong>解</strong>　特征方程：</p>
+<p><code>det(λE−A) = (λ−4)(λ−3) − 2 = λ² − 7λ + 10 = (λ−5)(λ−2) = 0</code></p>
+<p>得 <code>λ₁=5, λ₂=2</code>。验算：<code>5+2=7=tr(A)</code> ✓，<code>5×2=10=det(A)</code> ✓。</p>
+<p>对 <code>λ=5</code>：解 <code>(5E−A)x=0</code>，即 <code>[[1,−1],[−2,2]]x=0</code>，得 <code>x₁=x₂</code>，取 <code>α₁=(1,1)ᵀ</code>。</p>
+<p>对 <code>λ=2</code>：解 <code>(2E−A)x=0</code>，即 <code>[[−2,−1],[−2,−1]]x=0</code>，得 <code>2x₁+x₂=0</code>，取 <code>α₂=(1,−2)ᵀ</code>。</p>
+<div class="note ok">代入验证：<code>Aα₁=(5,5)ᵀ=5α₁</code> ✓；<code>Aα₂=(2,−4)ᵀ=2α₂</code> ✓。求出后立刻代入，能当场抓住符号错误。</div>
+<h2 id="5-3-两个必做的验算">5.3 两个必做的验算</h2>
+<p><code>Σλᵢ = tr(A) = a₁₁+⋯+aₙₙ</code></p>
+<p><code>Πλᵢ = det(A)</code></p>
+<p>第一条来自特征多项式的 <code>λ<sup>n−1</sup></code> 项系数，第二条就是常数项。求完特征值立刻验这两个等式，不合就重算——比重新检查一遍展开式快得多。</p>
+<p>这两个等式还有反用的价值：已知部分特征值，可以用迹与行列式反推剩下的。例如三阶矩阵已知 <code>λ₁=1, λ₂=2</code>，且 <code>tr(A)=6</code>，立刻得 <code>λ₃=3</code>。</p>
+<h4 id="例-5-2-用迹与行列式反推特征值" class="ex">例 5-2　用迹与行列式反推特征值</h4>
+<p>四阶矩阵 <code>A</code> 的三个特征值为 <code>1, −1, 2</code>，且 <code>tr(A)=5</code>。求第四个特征值，并求 <code>det(A)</code>。</p>
+<p><strong>解</strong>　由 <code>Σλᵢ = tr(A)</code>：</p>
+<p><code>λ₄ = 5 − (1 − 1 + 2) = 5 − 2 = 3</code></p>
+<p>再由 <code>Πλᵢ = det(A)</code>：</p>
+<p><code>det(A) = 1·(−1)·2·3 = −6</code></p>
+<div class="note ok">这两个等式来自特征多项式的 <code>λ<sup>n−1</sup></code> 项系数与常数项。求完特征值立刻验，不合就重算，比重新展开特征多项式快得多。</div>
+<h2 id="5-4-特征值的运算性质">5.4 特征值的运算性质</h2>
+<table><thead><tr><th>矩阵</th><th>特征值</th><th>特征向量</th><th>前提</th></tr></thead><tbody>
+<tr><td><code>kA</code></td><td><code>kλ</code></td><td><code>α</code></td><td>—</td></tr>
+<tr><td><code>Aᵏ</code></td><td><code>λᵏ</code></td><td><code>α</code></td><td>—</td></tr>
+<tr><td><code>f(A)</code></td><td><code>f(λ)</code></td><td><code>α</code></td><td><code>f</code> 为多项式</td></tr>
+<tr><td><code>A⁻¹</code></td><td><code>1/λ</code></td><td><code>α</code></td><td><code>A</code> 可逆，故 <code>λ≠0</code></td></tr>
+<tr><td><code>adj(A)</code></td><td><code>det(A)/λ</code></td><td><code>α</code></td><td><code>A</code> 可逆</td></tr>
+<tr><td><code>Aᵀ</code></td><td>相同</td><td>一般不同</td><td>—</td></tr>
+<tr><td><code>P⁻¹AP</code></td><td>相同</td><td><code>P⁻¹α</code></td><td><code>P</code> 可逆</td></tr>
+</tbody></table>
+<p>这些性质都来自同一个式子：若 <code>Aα=λα</code>，则 <code>A²α=λ²α</code>，<code>A⁻¹α=λ⁻¹α</code>，<code>f(A)α=f(λ)α</code>。特征向量始终不变，变的只是那个倍数。</p>
+<div class="note warn">两个常见的错误：<code>Aᵀ</code> 的特征向量一般不等于 <code>A</code> 的；<code>A+B</code> 的特征值不是 <code>λ_A+λ_B</code>，除非两者可同时对角化。</div>
+<h4 id="例-5-3-用特征值求矩阵多项式" class="ex">例 5-3　用特征值求矩阵多项式</h4>
+<p>设三阶矩阵 <code>A</code> 的特征值为 <code>1,2,3</code>。求 <code>det(A³−5A²+7A)</code>。</p>
+<p><strong>解</strong>　多项式映射：<code>f(A)=A³−5A²+7A</code> 的特征值为 <code>f(1),f(2),f(3)</code>。</p>
+<p><code>f(1)=1−5+7=3</code>，<code>f(2)=8−20+14=2</code>，<code>f(3)=27−45+21=3</code>。</p>
+<p>行列式等于特征值之积：<code>det(f(A)) = 3×2×3 = 18</code>。</p>
+<div class="note ok">这类题不必求 <code>A</code> 本身，只需把特征值代进多项式再相乘。特征向量始终不变，变的只是倍数。</div>
+<h2 id="5-5-相似-同一个变换换了坐标">5.5 相似：同一个变换换了坐标</h2>
+<p><code>A∼B</code> 指的是存在可逆矩阵 <code>P</code>，使</p>
+<p><code>P⁻¹AP = B</code></p>
+<p>几何上，<code>A</code> 与 <code>B</code> 是同一个线性变换在两组不同基下的矩阵。变换本身没变，只是记账的坐标系换了。</p>
+<p>相似的必要条件一望即知：特征多项式相同（因为 <code>det(λE−P⁻¹AP)=det(P⁻¹(λE−A)P)=det(λE−A)</code>），于是秩、行列式、迹都相同。</p>
+<p>充分条件要小心。两个矩阵都可对角化且特征多项式相同时，它们相似；但"特征多项式相同"本身远不足够，<code>[[1,1],[0,1]]</code> 与 <code>E</code> 的特征多项式都是 <code>(λ−1)²</code>，却不相似——前者含有剪切成分，后者是纯伸缩。一般的充要条件是 Jordan 标准形相同，这超出本课程范围。</p>
+<h2 id="5-6-可对角化">5.6 可对角化</h2>
+<p><code>A</code> 可对角化，指的是存在可逆 <code>P</code> 使 <code>P⁻¹AP=Λ</code>（<code>Λ</code> 为对角阵）。等价于 <code>A</code> 有 <code>n</code> 个线性无关的特征向量。</p>
+<p>操作判定：对每个重根 <code>λᵢ</code>，要求几何重数等于代数重数，即</p>
+<p><code>n − r(λᵢE−A) = λᵢ 的重数</code></p>
+<figure class="fig" data-fig="diagonal"><div class="svgbox"><svg viewBox="0 15.7 680 178.3" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><path d="M118.0 182.0L118.0 54.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M150.0 182.0L150.0 54.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M182.0 182.0L182.0 54.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M214.0 182.0L214.0 54.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M246.0 182.0L246.0 54.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M118.0 182.0L246.0 182.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M118.0 150.0L246.0 150.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M118.0 118.0L246.0 118.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M118.0 86.0L246.0 86.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M118.0 54.0L246.0 54.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M118.0 150.0L246.0 150.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M150.0 182.0L150.0 54.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><polygon points="150.0,150.0 182.0,150.0 182.0,118.0 150.0,118.0" fill="rgba(63,111,168,.12)" stroke="#3f6fa8" stroke-width="1.8" opacity="1"/><text x="100.0" y="40.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">单位方格</text><path d="M240.0 90.0L281.5 90.0" stroke="#5b6672" stroke-width="1.6" fill="none" stroke-linecap="round"/><polygon points="290.0,90.0 281.5,93.2 281.5,86.8" fill="#5b6672"/><path d="M448.0 182.0L448.0 54.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M480.0 182.0L480.0 54.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M512.0 182.0L512.0 54.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M544.0 182.0L544.0 54.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M576.0 182.0L576.0 54.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M448.0 182.0L576.0 182.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M448.0 150.0L576.0 150.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M448.0 118.0L576.0 118.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M448.0 86.0L576.0 86.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M448.0 54.0L576.0 54.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M448.0 150.0L576.0 150.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M480.0 182.0L480.0 54.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><polygon points="480.0,150.0 576.0,150.0 576.0,118.0 480.0,118.0" fill="rgba(138,90,43,.10)" stroke="#8a5a2b" stroke-width="1.8" opacity="1"/><path d="M480.0 150.0L567.5 150.0" stroke="#8a5a2b" stroke-width="2.2" fill="none" stroke-linecap="round"/><polygon points="576.0,150.0 567.5,153.2 567.5,146.8" fill="#8a5a2b"/><path d="M480.0 150.0L480.0 126.5" stroke="#2f6b4f" stroke-width="2.2" fill="none" stroke-linecap="round"/><polygon points="480.0,118.0 483.2,126.5 476.8,126.5" fill="#2f6b4f"/><text x="546.0" y="138.0" fill="#8a5a2b" font-size="12" text-anchor="start" font-weight="600" opacity="1">×3</text><text x="474.0" y="116.0" fill="#2f6b4f" font-size="12" text-anchor="start" font-weight="600" opacity="1">×1</text><text x="408.0" y="40.0" fill="#8a5a2b" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">Λ = diag(3,1)</text></svg></div><figcaption><b>图 5-2</b>　对角化就是换到特征方向上记账。在标准坐标下 <code>A</code> 可能又转又拉；换到特征向量这组基后，只剩沿两个方向的伸缩，矩阵变成 <code>Λ</code>。</figcaption></figure>
+<p>为什么几何重数可能小于代数重数：重根意味着特征方程在这一处"重复计数"，但对应的特征向量未必有那么多个独立方向。缺一根特征向量，变换里就含有剪切成分，无法完全拆成纯伸缩。</p>
+<p>三条结论要记牢：</p>
+<ul>
+<li><code>n</code> 个互不相同的特征值 ⇒ 一定可对角化。</li>
+<li>有重根时必须逐个验证几何重数。</li>
+<li>几何重数 ≤ 代数重数，永远成立。</li>
+</ul>
+<p>步骤：求特征值 → 无重根直接可对角化 → 有重根验几何重数 → 求特征向量拼成 <code>P</code>，写 <code>Λ=P⁻¹AP</code>。</p>
+<div class="note warn"><code>P</code> 的列序必须与 <code>Λ</code> 的对角元顺序一一对应。第一列放 <code>λ₁</code> 的特征向量，第一个对角元就得是 <code>λ₁</code>。</div>
+<h4 id="例-5-4-由特征向量反求矩阵-高频题" class="ex">例 5-4　由特征向量反求矩阵（高频题）</h4>
+<p>设三阶矩阵 <code>A</code> 满足 <code>Aα=α</code>，<code>Aβ=−β</code>，其中 <code>α=(1,0,1)ᵀ</code>，<code>β=(0,1,−1)ᵀ</code>，又 <code>ξ=(0,0,1)ᵀ</code> 是 <code>Ax=0</code> 的解。求 <code>A</code> 与 <code>A¹⁰⁰</code>。</p>
+<p><strong>解</strong>　<code>α,β,ξ</code> 对应特征值 <code>1,−1,0</code>，且线性无关（<code>det([[1,0,0],[0,1,0],[1,−1,1]])=1≠0</code>），故 <code>A</code> 可对角化。</p>
+<p>令 <code>P=(α,β,ξ)=[[1,0,0],[0,1,0],[1,−1,1]]</code>，<code>P⁻¹=[[1,0,0],[0,1,0],[−1,1,1]]</code>，则 <code>P⁻¹AP=Λ=diag(1,−1,0)</code>。</p>
+<p><code>A = PΛP⁻¹ = [[1,0,0],[0,−1,0],[1,1,0]]</code></p>
+<p><code>Λ¹⁰⁰ = diag(1,1,0)</code>（因 <code>(−1)¹⁰⁰=1</code>），故 <code>A¹⁰⁰ = PΛ¹⁰⁰P⁻¹ = [[1,0,0],[0,1,0],[1,−1,0]]</code>。</p>
+<div class="note ok">奇偶次幂是关键：<code>(−1)¹⁰⁰=1</code> 而 <code>(−1)¹⁰¹=−1</code>。做完把 <code>α,β,ξ</code> 代回验：<code>Aα=α</code>、<code>Aβ=−β</code>、<code>Aξ=0</code>，三个条件都满足才算正确。</div>
+<h2 id="5-7-实对称矩阵">5.7 实对称矩阵</h2>
+<p>实对称矩阵是最好的一类矩阵，三条定理撑起整章：</p>
+<ol>
+<li>特征值全是实数。</li>
+<li>不同特征值对应的特征向量必正交。</li>
+<li>一定存在正交矩阵 <code>Q</code>，使 <code>QᵀAQ=Q⁻¹AQ=Λ</code>。</li>
+</ol>
+<p>正交对角化比一般的相似对角化强：<code>Q</code> 不只是可逆，还是正交的，所以它保持长度和夹角不变。这也是二次型可以用正交变换化成标准形的原因，而且标准形的系数恰好是特征值。</p>
+<p>实对称矩阵永远不会出现"不可对角化"的情形，几何重数恒等于代数重数。</p>
+<h2 id="5-8-施密特正交化">5.8 施密特正交化</h2>
+<p>若 <code>α₁,α₂,α₃</code> 线性无关，正交化的办法是逐个扣掉"已有方向上的分量"：</p>
+<p><code>β₁ = α₁</code></p>
+<p><code>β₂ = α₂ − [(α₂,β₁)/(β₁,β₁)] β₁</code></p>
+<p><code>β₃ = α₃ − [(α₃,β₁)/(β₁,β₁)] β₁ − [(α₃,β₂)/(β₂,β₂)] β₂</code></p>
+<p>然后单位化 <code>ηᵢ=βᵢ/‖βᵢ‖</code>。</p>
+<figure class="fig" data-fig="gram"><div class="svgbox"><svg viewBox="0 6.0 680 210.0" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><path d="M114.0 204.0L114.0 20.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M160.0 204.0L160.0 20.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M206.0 204.0L206.0 20.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M252.0 204.0L252.0 20.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M298.0 204.0L298.0 20.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M114.0 204.0L298.0 204.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M114.0 158.0L298.0 158.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M114.0 112.0L298.0 112.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M114.0 66.0L298.0 66.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M114.0 20.0L298.0 20.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M114.0 158.0L298.0 158.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M160.0 204.0L160.0 20.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M160.0 158.0L224.4 158.0" stroke="rgba(125,211,252,.40)" stroke-width="8" fill="none" opacity="1"/><path d="M160.0 158.0L261.9 158.0" stroke="#8a5a2b" stroke-width="2.6" fill="none" stroke-linecap="round"/><polygon points="270.4,158.0 261.9,161.2 261.9,154.8" fill="#8a5a2b"/><path d="M160.0 158.0L219.0 86.4" stroke="#3f6fa8" stroke-width="2.4" fill="none" stroke-linecap="round"/><polygon points="224.4,79.8 221.5,88.4 216.5,84.3" fill="#3f6fa8"/><path d="M160.0 158.0L160.0 88.3" stroke="#2f6b4f" stroke-width="2.6" fill="none" stroke-linecap="round"/><polygon points="160.0,79.8 163.2,88.3 156.8,88.3" fill="#2f6b4f"/><path d="M224.4 79.8L224.4 158.0" stroke="#5b6672" stroke-width="1.3" fill="none" stroke-dasharray="4 3" opacity="1"/><path d="M160.0 79.8L224.4 79.8" stroke="#5b6672" stroke-width="1.3" fill="none" stroke-dasharray="4 3" opacity="1"/><path d="M170.1 158.0L170.1 147.9L160.0 147.9" fill="none" stroke="#5b6672" stroke-width="1.4"/><rect x="273.4" y="148.0" width="32.0" height="19.0" rx="3" fill="#ffffff" opacity=".9"/><text x="276.4" y="162.0" fill="#8a5a2b" font-size="12" text-anchor="start" font-weight="600" opacity="1">β₁</text><rect x="227.4" y="57.8" width="32.0" height="19.0" rx="3" fill="#ffffff" opacity=".9"/><text x="230.4" y="71.8" fill="#3f6fa8" font-size="12" text-anchor="start" font-weight="600" opacity="1">α₂</text><rect x="123.0" y="67.8" width="32.0" height="19.0" rx="3" fill="#ffffff" opacity=".9"/><text x="152.0" y="81.8" fill="#2f6b4f" font-size="12" text-anchor="end" font-weight="600" opacity="1">β₂</text><text x="330.0" y="78.0" fill="#5b6672" font-size="11" text-anchor="start" font-weight="400" opacity="1">α₂ = 投影 + β₂</text><text x="330.0" y="98.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">投影 = ((α₂,β₁)/(β₁,β₁))·β₁</text><text x="330.0" y="124.0" fill="#2f6b4f" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">β₂ = α₂ − 投影</text><text x="330.0" y="148.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">β₂ 与 β₁ 垂直，再除以 ‖β₂‖ 单位化</text></svg></div><figcaption><b>图 5-3</b>　正交化的几何动作。把 <code>α₂</code> 投影到 <code>β₁</code> 上，减掉这段投影，剩下的 <code>β₂</code> 就与 <code>β₁</code> 垂直。</figcaption></figure>
+<p>那个分式 <code>(α₂,β₁)/(β₁,β₁)</code> 是投影系数：它告诉你 <code>α₂</code> 里有百分之几落在 <code>β₁</code> 的方向上。减掉这一部分，剩下的自然与 <code>β₁</code> 垂直。</p>
+<div class="note warn">单位化的分母是向量长度 <code>‖βᵢ‖=√(βᵢᵀβᵢ)</code>，不是行列式。<code>βᵢ</code> 是向量，没有行列式可言。</div>
+<p>实对称矩阵若特征值互不相同，特征向量天然正交，根本不需要施密特。只有同一个重根对应多个特征向量时，才需要对这几个向量做正交化。</p>
+<h4 id="例-5-5-施密特正交化" class="ex">例 5-5　施密特正交化</h4>
+<p>把 <code>α₁=(1,1,0)ᵀ</code>，<code>α₂=(1,0,1)ᵀ</code> 正交化。</p>
+<p><strong>解</strong>　取 <code>β₁=α₁=(1,1,0)ᵀ</code>。</p>
+<p>投影系数 <code>(α₂,β₁)/(β₁,β₁) = (1·1+0·1+1·0)/(1+1+0) = 1/2</code>。</p>
+<p><code>β₂ = α₂ − (1/2)β₁ = (1,0,1)ᵀ − (1/2,1/2,0)ᵀ = (1/2, −1/2, 1)ᵀ</code>，乘 2 取 <code>β₂=(1,−1,2)ᵀ</code>。</p>
+<div class="note ok">检验内积：<code>(β₁,β₂) = 1·1 + 1·(−1) + 0·2 = 0</code> ✓，两向量垂直。单位化时除以长度 <code>‖β‖=√(βᵀβ)</code>，不是行列式。</div>
+<h2 id="5-9-二次型的矩阵写法">5.9 二次型的矩阵写法</h2>
+<p>二次型是二次齐次多项式：</p>
+<p><code>f(x₁,…,xₙ) = Σᵢⱼ aᵢⱼxᵢxⱼ = xᵀAx</code></p>
+<p>其中 <code>A</code> 取对称矩阵。写法规则只有两条：</p>
+<ul>
+<li>平方项 <code>xᵢ²</code> 的系数，放到对角元 <code>aᵢᵢ</code>。</li>
+<li>交叉项 <code>xᵢxⱼ</code> 的系数，<strong>除以 2</strong> 后放到 <code>aᵢⱼ</code> 和 <code>aⱼᵢ</code>。</li>
+</ul>
+<p>例：<code>f=2x₁²+5x₂²+5x₃²+4x₁x₂−4x₁x₃−8x₂x₃</code>，则</p>
+<p><code>A=[[2,2,−2],[2,5,−4],[−2,−4,5]]</code></p>
+<p>为什么可以总取对称：<code>xᵀAx</code> 的值只取决于 <code>A</code> 的对称部分 <code>(A+Aᵀ)/2</code>，所以不妨一开始就取对称。也正因为如此，交叉项才要除以 2——两个对称位置各贡献一半。</p>
+<div class="note warn">交叉项不除以 2，后面所有特征值都会算错。写完立刻检查 <code>aᵢⱼ=aⱼᵢ</code>。</div>
+<h4 id="例-5-6-把二次型写成矩阵形式" class="ex">例 5-6　把二次型写成矩阵形式</h4>
+<p>写出 <code>f = x₁² + 2x₂² + 3x₃² + 4x₁x₂ − 2x₂x₃</code> 的对称矩阵 <code>A</code>，使 <code>f=xᵀAx</code>。</p>
+<p><strong>解</strong>　平方项系数放对角元：<code>a₁₁=1, a₂₂=2, a₃₃=3</code>。</p>
+<p>交叉项除以 2 后放到两个对称位置：<code>4x₁x₂</code> 给 <code>a₁₂=a₂₁=2</code>；<code>−2x₂x₃</code> 给 <code>a₂₃=a₃₂=−1</code>；没有 <code>x₁x₃</code> 项，故 <code>a₁₃=a₃₁=0</code>。</p>
+<p><code>A = [[1,2,0],[2,2,−1],[0,−1,3]]</code></p>
+<div class="note warn">交叉项不除以 2，后面所有特征值都会算错。写完立刻检查 <code>aᵢⱼ=aⱼᵢ</code>。之所以能取对称，是因为 <code>xᵀAx</code> 只取决于 <code>A</code> 的对称部分。</div>
+<h2 id="5-10-化标准形">5.10 化标准形</h2>
+<p>标准形是没有交叉项的二次型：<code>f=λ₁y₁²+⋯+λₙyₙ²</code>。几何上，这是把二次曲面的主轴转到坐标轴上。</p>
+<p><strong>方法一：正交变换法（六步）</strong></p>
+<ol>
+<li>写出二次型矩阵 <code>A</code>。</li>
+<li>求 <code>A</code> 的全部特征值。</li>
+<li>求每个特征值对应的特征向量。</li>
+<li>重根才做施密特正交化。</li>
+<li>全部单位化。</li>
+<li>令 <code>Q=(η₁,…,ηₙ)</code>，作 <code>x=Qy</code>，得 <code>f=λ₁y₁²+⋯+λₙyₙ²</code>。</li>
+</ol>
+<p>优点是结果唯一，且保持长度与角度；缺点是计算量大。验算点：<code>Σλᵢ=tr(A)</code>，<code>QᵀQ=E</code>。</p>
+<p><strong>方法二：配方法</strong></p>
+<p>含平方项时，把含某个变量的所有项集中起来配成完全平方，再处理剩余部分。</p>
+<p>不含平方项（全是交叉项）时，先做可逆替换造出平方项，例如 <code>x₁=y₁+y₂</code>，<code>x₂=y₁−y₂</code>，<code>x₃=y₃</code>。</p>
+<p>两种方法得到的标准形可能不同，但正项个数与负项个数相同，这叫惯性定理。所以"标准形"不唯一，"惯性指数"唯一。</p>
+<h4 id="例-5-7-正交变换化二次型为标准形" class="ex">例 5-7　正交变换化二次型为标准形</h4>
+<p>用正交变换把 <code>f = 2x₁² + 5x₂² + 5x₃² + 4x₁x₂ − 4x₁x₃ − 8x₂x₃</code> 化为标准形。</p>
+<p><strong>解</strong>　第一步，写二次型矩阵（交叉项除以 2）：</p>
+<p><code>A = [[2,2,−2],[2,5,−4],[−2,−4,5]]</code></p>
+<p>第二步，求特征值：<code>det(λE−A) = (λ−1)²(λ−10)</code>，故 <code>λ₁=λ₂=1</code>（二重），<code>λ₃=10</code>。验算：<code>1+1+10=12=tr(A)</code> ✓，<code>1·1·10=10=det(A)</code> ✓。</p>
+<p>第三步，求特征向量。<code>λ=10</code>：<code>α₃=(1,2,−2)ᵀ</code>，单位化 <code>η₃=α₃/3</code>。<code>λ=1</code>（二重）：<code>α₁=(−2,1,0)ᵀ</code>，<code>α₂=(2,0,1)ᵀ</code>，因 <code>α₁ᵀα₂=−4≠0</code>，施密特正交化得 <code>β₁=(−2,1,0)ᵀ</code>，<code>β₂=(2,4,5)ᵀ</code>，单位化 <code>η₁=β₁/√5</code>，<code>η₂=β₂/√45</code>。</p>
+<p>第四步，令 <code>Q=(η₁,η₂,η₃)</code>，作 <code>x=Qy</code>，得 <code>f = y₁² + y₂² + 10y₃²</code>。</p>
+<div class="note warn">只有重根对应的特征向量才需要施密特正交化；不同特征值的特征向量对实对称矩阵天然正交。这是本题最容易多此一举的地方。</div>
+<h2 id="5-11-正定">5.11 正定</h2>
+<p><code>f</code> 正定，指的是对任意 <code>x≠0</code> 都有 <code>xᵀAx&gt;0</code>（默认 <code>A</code> 实对称）。</p>
+<p>几何上，正定意味着等高线 <code>xᵀAx=c</code> 是一族同心椭圆，原点是最低点，曲面像一个开口向上的碗。</p>
+<figure class="fig" data-fig="quadric"><div class="svgbox"><svg viewBox="0 14.2 680 180.9" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><path d="M42.0 128.0L198.0 128.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M120.0 180.0L120.0 76.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><ellipse cx="120.0" cy="128.0" rx="62.4" ry="31.2" fill="none" stroke="#2f6b4f" stroke-width="1.8" opacity="1"/><ellipse cx="120.0" cy="128.0" rx="41.6" ry="20.8" fill="none" stroke="#2f6b4f" stroke-width="1.8" opacity="0.75"/><ellipse cx="120.0" cy="128.0" rx="20.8" ry="10.4" fill="none" stroke="#2f6b4f" stroke-width="1.8" opacity="0.5"/><text x="56.0" y="40.0" fill="#2f6b4f" font-size="12" text-anchor="start" font-weight="600" opacity="1">正定</text><text x="56.0" y="58.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">x² + 4y² = c</text><path d="M318.0 128.0L422.0 128.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M370.0 180.0L370.0 76.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><defs><clipPath id="qc-hyp"><rect x="318.0" y="76.0" width="104.0" height="104.0"/></clipPath></defs><g clip-path="url(#qc-hyp)"><path d="M425.1 183.1L425.1 183.1L425.1 183.1L425.1 183.1L425.1 183.1L425.1 183.1L425.1 183.1L425.1 183.1L425.1 183.1L425.1 183.1L425.1 177.5L421.2 172.2L417.1 167.2L413.4 162.7L410.1 158.6L407.3 154.7L404.8 151.1L402.6 147.7L400.8 144.6L399.3 141.5L398.1 138.7L397.2 135.9L396.5 133.2L396.1 130.6L396.0 128.0L396.1 125.4L396.5 122.8L397.2 120.1L398.1 117.3L399.3 114.5L400.8 111.4L402.6 108.3L404.8 104.9L407.3 101.3L410.1 97.4L413.4 93.3L417.1 88.8L421.2 83.8L425.1 78.5L425.1 72.9L425.1 72.9L425.1 72.9L425.1 72.9L425.1 72.9L425.1 72.9L425.1 72.9L425.1 72.9L425.1 72.9L425.1 72.9" fill="none" stroke="#9c4a3c" stroke-width="1.8"/><path d="M314.9 183.1L314.9 183.1L314.9 183.1L314.9 183.1L314.9 183.1L314.9 183.1L314.9 183.1L314.9 183.1L314.9 183.1L314.9 183.1L314.9 177.5L318.8 172.2L322.9 167.2L326.6 162.7L329.9 158.6L332.7 154.7L335.2 151.1L337.4 147.7L339.2 144.6L340.7 141.5L341.9 138.7L342.8 135.9L343.5 133.2L343.9 130.6L344.0 128.0L343.9 125.4L343.5 122.8L342.8 120.1L341.9 117.3L340.7 114.5L339.2 111.4L337.4 108.3L335.2 104.9L332.7 101.3L329.9 97.4L326.6 93.3L322.9 88.8L318.8 83.8L314.9 78.5L314.9 72.9L314.9 72.9L314.9 72.9L314.9 72.9L314.9 72.9L314.9 72.9L314.9 72.9L314.9 72.9L314.9 72.9L314.9 72.9" fill="none" stroke="#9c4a3c" stroke-width="1.8"/></g><path d="M320.6 177.4L419.4 78.6" stroke="#d8dee6" stroke-width="1" fill="none" stroke-dasharray="4 4" opacity="1"/><path d="M320.6 78.6L419.4 177.4" stroke="#d8dee6" stroke-width="1" fill="none" stroke-dasharray="4 4" opacity="1"/><text x="300.0" y="40.0" fill="#9c4a3c" font-size="12" text-anchor="start" font-weight="600" opacity="1">不定</text><text x="300.0" y="58.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">x² − y² = 1</text><path d="M554.0 128.0L606.0 128.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M580.0 180.0L580.0 76.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M554.0 172.2L554.0 83.8" stroke="#8a5a2b" stroke-width="1.8" fill="none" opacity="1"/><path d="M606.0 172.2L606.0 83.8" stroke="#8a5a2b" stroke-width="1.8" fill="none" opacity="1"/><text x="510.0" y="40.0" fill="#8a5a2b" font-size="12" text-anchor="start" font-weight="600" opacity="1">半正定</text><text x="510.0" y="58.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">x² = 1</text></svg></div><figcaption><b>图 5-4</b>　正定性看等高线。正定时是一族闭合椭圆；不定时是双曲线，有正有负；半正定时退化成平行直线，某个方向整条塌成 0。</figcaption></figure>
+<p>五个等价条件：</p>
+<ol>
+<li><code>A</code> 的全部特征值大于 0。</li>
+<li><code>A</code> 的各阶顺序主子式全大于 0。</li>
+<li>正惯性指数 <code>p=n</code>。</li>
+<li><code>A</code> 与 <code>E</code> 合同，即存在可逆 <code>C</code> 使 <code>CᵀAC=E</code>。</li>
+<li>存在可逆 <code>P</code> 使 <code>A=PᵀP</code>。</li>
+</ol>
+<p>顺序主子式是从左上角开始的 <code>1×1,2×2,…,n×n</code> 行列式，必须是"顺序"的，不能随便挑主子式。</p>
+<p>例：<code>A=[[2,2,−2],[2,5,−4],[−2,−4,5]]</code>。<code>D₁=2&gt;0</code>，<code>D₂=6&gt;0</code>，<code>D₃=det(A)=10&gt;0</code>，故正定。</p>
+<p>负定的判据是奇数阶顺序主子式为负、偶数阶为正。半正定是特征值非负，不定是有正有负。</p>
+<p>速判：若对角线上有非正元素，或 <code>det(A)≤0</code>，一定不正定。这两条能在一秒内排除大量错误选项。</p>
+<h4 id="例-5-8-用顺序主子式判正定" class="ex">例 5-8　用顺序主子式判正定</h4>
+<p>判断 <code>A = [[2,1,0],[1,2,1],[0,1,2]]</code> 是否正定。</p>
+<p><strong>解</strong>　计算各阶顺序主子式（从左上角开始的 <code>1×1,2×2,3×3</code>）：</p>
+<p><code>D₁ = 2 &gt; 0</code></p>
+<p><code>D₂ = det([[2,1],[1,2]]) = 4−1 = 3 &gt; 0</code></p>
+<p><code>D₃ = det(A) = 4 &gt; 0</code></p>
+<p>三阶顺序主子式全为正，故 <code>A</code> 正定。</p>
+<div class="note ok">速判：若对角线上有非正元素，或 <code>det(A)≤0</code>，一定不正定。这里对角元 2,2,2 全正、<code>det=4&gt;0</code>，先过了速判，再逐阶验主子式。注意必须验"顺序"主子式，不能随便挑。</div>
+<h2 id="5-12-相似-合同-等价">5.12 相似、合同、等价</h2>
+<table><thead><tr><th>关系</th><th>定义</th><th>保持什么</th></tr></thead><tbody>
+<tr><td>等价</td><td><code>B=PAQ</code>，<code>P,Q</code> 可逆</td><td>秩</td></tr>
+<tr><td>相似</td><td><code>B=P⁻¹AP</code></td><td>秩、特征值、行列式、迹</td></tr>
+<tr><td>合同</td><td><code>B=CᵀAC</code>，<code>C</code> 可逆</td><td>秩、正负惯性指数</td></tr>
+</tbody></table>
+<p>强弱关系：相似 ⇒ 等价，合同 ⇒ 等价。实对称矩阵相似 ⇒ 合同（因为可以正交对角化，此时 <code>P⁻¹=Pᵀ</code>），一般矩阵不成立。</p>
+<p>三句话记住区别：等价只保秩；相似是同一个变换换坐标系；合同是同一个二次型换变量。</p>
+<h2 id="5-13-易错清单">5.13 易错清单</h2>
+<table><thead><tr><th>#</th><th>错误</th><th>正解</th></tr></thead><tbody>
+<tr><td>1</td><td><code>det(λE−A)</code> 写成 <code>det(A−λE)</code></td><td>差 <code>(−1)ⁿ</code>，固定用一种</td></tr>
+<tr><td>2</td><td>二次型交叉项不除 2</td><td>必须除 2</td></tr>
+<tr><td>3</td><td>单根特征向量做施密特</td><td>不必，实对称不同特征值的向量天然正交</td></tr>
+<tr><td>4</td><td><code>P</code> 的列序与 <code>Λ</code> 不符</td><td>必须一一对应</td></tr>
+<tr><td>5</td><td>特征值相同就认为相似</td><td>还需可对角化或 Jordan 形相同</td></tr>
+<tr><td>6</td><td>用 <code>Aᵀ</code> 的特征向量当 <code>A</code> 的</td><td>一般不同</td></tr>
+<tr><td>7</td><td>正定判据用任意主子式</td><td>必须是顺序主子式</td></tr>
+<tr><td>8</td><td>忘记验算 <code>Σλ=tr(A)</code></td><td>必验</td></tr>
+<tr><td>9</td><td>正交矩阵忘记单位化</td><td><code>QᵀQ=E</code> 要验</td></tr>
+<tr><td>10</td><td>把 <code>‖β‖</code> 写成 <code>det(β)</code></td><td>模长不是行列式</td></tr>
+</tbody></table>
+<h1 id="第六章-线性空间与线性变换">第六章　线性空间与线性变换</h1>
+<h2 id="6-1-从箭头到向量">6.1 从箭头到向量</h2>
+<p>前面五章里的向量都是箭头，或者是一列数。现在把这两层外衣脱掉，只留下它们在运算中的行为。</p>
+<p>设 <code>V</code> 是一个集合，元素之间能相加，能与数相乘，且满足八条规则：加法交换、加法结合、有零元、有负元、数乘结合、数乘分配（两条）、<code>1·α=α</code>。满足这些的集合就叫<strong>线性空间</strong>，其中的元素统称<strong>向量</strong>。</p>
+<p>这样做的好处立刻显现：多项式全体、<code>n</code> 阶矩阵全体、连续函数全体，都满足这八条，于是关于箭头证明过的所有定理——相关无关、基、维数、秩——可以一字不改地搬到它们身上。定理的力量来自那八条规则，不来自"箭头"这个形象。</p>
+<p>八条规则里最容易被忽略的是最后一条 <code>1·α=α</code>。它排除了那些"看似能乘"的怪结构；有了它，<code>0·α=0</code>、<code>(−1)·α=−α</code> 都能推出来，不必另外规定。</p>
+<p>几个常见空间要认清：</p>
+<table><thead><tr><th>记号</th><th>元素</th><th>维数</th></tr></thead><tbody>
+<tr><td><code>ℝⁿ</code></td><td><code>n</code> 元有序数组</td><td><code>n</code></td></tr>
+<tr><td><code>M<sub>m×n</sub></code></td><td><code>m×n</code> 矩阵</td><td><code>mn</code></td></tr>
+<tr><td><code>Pₙ</code></td><td>次数不超过 <code>n</code> 的多项式（含零）</td><td><code>n+1</code></td></tr>
+<tr><td><code>C[a,b]</code></td><td>闭区间上的连续函数</td><td>无限维</td></tr>
+</tbody></table>
+<p><code>Pₙ</code> 的维数是 <code>n+1</code> 而不是 <code>n</code>，因为基是 <code>1,x,x²,…,xⁿ</code>，一共 <code>n+1</code> 个。这个数错一次就会连带错一片。</p>
+<h2 id="6-2-基与坐标">6.2 基与坐标</h2>
+<p>若 <code>α₁,…,αₙ</code> 线性无关，且 <code>V</code> 中每个向量都能由它们线性表示，则称它们是 <code>V</code> 的一组<strong>基</strong>，<code>n</code> 叫<strong>维数</strong>。</p>
+<p>基的作用是把抽象的向量变成一组数。取定基之后，每个 <code>α</code> 都有唯一的写法</p>
+<p><code>α = x₁α₁ + x₂α₂ + ⋯ + xₙαₙ</code></p>
+<p>系数 <code>(x₁,…,xₙ)</code> 就是 <code>α</code> 在这组基下的<strong>坐标</strong>。</p>
+<figure class="fig" data-fig="basis"><div class="svgbox"><svg viewBox="0 41.0 680 170.0" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><path d="M126.0 199.0L126.0 55.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M150.0 199.0L150.0 55.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M174.0 199.0L174.0 55.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M198.0 199.0L198.0 55.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M222.0 199.0L222.0 55.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M246.0 199.0L246.0 55.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M126.0 199.0L246.0 199.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M126.0 175.0L246.0 175.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M126.0 151.0L246.0 151.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M126.0 127.0L246.0 127.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M126.0 103.0L246.0 103.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M126.0 79.0L246.0 79.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M126.0 55.0L246.0 55.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M126.0 175.0L246.0 175.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M150.0 199.0L150.0 55.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M150.0 175.0L190.4 154.8" stroke="#8a5a2b" stroke-width="2" fill="none" stroke-linecap="round"/><polygon points="198.0,151.0 191.8,157.7 189.0,151.9" fill="#8a5a2b"/><path d="M150.0 175.0L132.0 157.0" stroke="#8a5a2b" stroke-width="2" fill="none" stroke-linecap="round"/><polygon points="126.0,151.0 134.3,154.7 129.7,159.3" fill="#8a5a2b"/><path d="M150.0 175.0L194.2 86.6" stroke="#3f6fa8" stroke-width="2.6" fill="none" stroke-linecap="round"/><polygon points="198.0,79.0 197.1,88.0 191.3,85.2" fill="#3f6fa8"/><rect x="201.0" y="139.5" width="25.8" height="18.5" rx="3" fill="#ffffff" opacity=".9"/><text x="204.0" y="153.0" fill="#8a5a2b" font-size="11.5" text-anchor="start" font-weight="600" opacity="1">b₁</text><rect x="97.2" y="139.5" width="25.8" height="18.5" rx="3" fill="#ffffff" opacity=".9"/><text x="120.0" y="153.0" fill="#8a5a2b" font-size="11.5" text-anchor="end" font-weight="600" opacity="1">b₂</text><rect x="201.0" y="66.5" width="14.9" height="19.5" rx="3" fill="#ffffff" opacity=".9"/><text x="204.0" y="81.0" fill="#3f6fa8" font-size="12.5" text-anchor="start" font-weight="600" opacity="1">v</text><text x="266.0" y="70.0" fill="#5b6672" font-size="11" text-anchor="start" font-weight="400" opacity="1">标准基：v = (2, 4)</text><text x="266.0" y="96.0" fill="#8a5a2b" font-size="11" text-anchor="start" font-weight="400" opacity="1">基 b₁=(2,1)、b₂=(−1,1)：</text><text x="266.0" y="118.0" fill="#8a5a2b" font-size="11" text-anchor="start" font-weight="400" opacity="1">v = 2b₁ + 2b₂，坐标 (2, 2)</text><text x="266.0" y="148.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">箭头没动，是刻度换了</text><text x="266.0" y="168.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">坐标是读数，不是向量本身</text></svg></div><figcaption><b>图 6-1</b>　同一个向量，不同的坐标。箭头 <code>v</code> 没有动，标准基下读作 <code>(2,4)</code>；换成 <code>b₁=(2,1)</code>、<code>b₂=(−1,1)</code>，同一个箭头读作 <code>(2,2)</code>。坐标是刻度下的读数，不是向量本身。</figcaption></figure>
+<p>这张图要点破一个常见的混淆：<code>(2,4)</code> 不是 <code>v</code>，它只是 <code>v</code> 在标准基下的读数。换一组基，读数就变了，向量还是那一根。所以"坐标"永远要跟着"哪组基"一起说。</p>
+<p>唯一性值得一证：若 <code>α</code> 有两种写法，相减得 <code>Σ(xᵢ−yᵢ)αᵢ=0</code>；基线性无关，故每个 <code>xᵢ−yᵢ=0</code>。唯一性完全来自无关性，这也是"基必须无关"的原因——若有多余向量，坐标就不唯一了。</p>
+<p>求坐标就是解方程：把基按列拼成矩阵 <code>P</code>，解 <code>Px=α</code>。<code>P</code> 可逆（基无关），所以坐标唯一存在。</p>
+<h4 id="例-6-1-求基下的坐标" class="ex">例 6-1　求基下的坐标</h4>
+<p>在 <code>ℝ²</code> 中取基 <code>β₁=(1,1)ᵀ</code>，<code>β₂=(1,−1)ᵀ</code>。求 <code>γ=(3,1)ᵀ</code> 在基 <code>β</code> 下的坐标。</p>
+<p><strong>解</strong>　求坐标就是解方程 <code>x₁β₁+x₂β₂=γ</code>：</p>
+<p><code>x₁ + x₂ = 3</code>，<code>x₁ − x₂ = 1</code></p>
+<p>相加得 <code>2x₁=4 ⇒ x₁=2</code>，相减得 <code>2x₂=2 ⇒ x₂=1</code>。故坐标为 <code>(2,1)</code>。</p>
+<div class="note ok">验算：<code>2β₁+1β₂ = (2,2)+(1,−1) = (3,1) = γ</code> ✓。坐标是刻度下的读数，不是向量本身——同一个 <code>γ</code> 在标准基下读作 <code>(3,1)</code>，在基 <code>β</code> 下读作 <code>(2,1)</code>。</div>
+<h2 id="6-3-过渡矩阵">6.3 过渡矩阵</h2>
+<p>同一空间有两组基 <code>α₁,…,αₙ</code> 与 <code>β₁,…,βₙ</code>。把新基用旧基表示：</p>
+<p><code>(β₁,…,βₙ) = (α₁,…,αₙ)P</code></p>
+<p>这个 <code>P</code> 叫从旧基到新基的<strong>过渡矩阵</strong>，它的第 <code>j</code> 列就是 <code>βⱼ</code> 在旧基下的坐标。</p>
+<p>同一个向量 <code>γ</code> 在两组基下的坐标 <code>x</code>（旧）与 <code>y</code>（新）满足</p>
+<p><code>γ = (α)P x = (β) y = (α) P y ⇒ x = P y</code>，即 <code>y = P⁻¹x</code></p>
+<p>注意方向：<strong>坐标变换用 <code>P⁻¹</code>，而基变换用 <code>P</code></strong>。两者互逆，这是最容易写反的地方。记住一句：基往哪边走，坐标就往反方向走——刻度变大了，读数就变小。</p>
+<div class="note warn">过渡矩阵必须"用旧基表示新基"，且按列排。若把新基按行写，得到的 <code>P</code> 是转置，后面的 <code>P⁻¹</code> 就全错。</div>
+<h4 id="例-6-2-求基变换与坐标变换" class="ex">例 6-2　求基变换与坐标变换</h4>
+<p>在 <code>ℝ³</code> 中取标准基 <code>α</code> 与 <code>β₁=(1,1,0)ᵀ, β₂=(0,1,1)ᵀ, β₃=(1,0,1)ᵀ</code>。</p>
+<p>(1) 求由基 <code>α</code> 到基 <code>β</code> 的过渡矩阵 <code>P</code>；(2) 求 <code>γ=(2,3,4)ᵀ</code>（标准坐标）在基 <code>β</code> 下的坐标。</p>
+<p><strong>解</strong>　(1) 过渡矩阵按列是"新基在旧基下的坐标"，旧基是标准基，故新基坐标就是自身：</p>
+<p><code>P = [[1,0,1],[1,1,0],[0,1,1]]</code></p>
+<p>(2) 坐标变换 <code>y=P⁻¹x</code>。<code>det(P)=2</code>，<code>P⁻¹=(1/2)[[1,1,−1],[−1,1,1],[1,−1,1]]</code>。</p>
+<p><code>y = P⁻¹(2,3,4)ᵀ = (1/2)(2+3−4, −2+3+4, 2−3+4)ᵀ = (1/2, 5/2, 3/2)ᵀ</code></p>
+<div class="note ok">验算：<code>(1/2)β₁+(5/2)β₂+(3/2)β₃ = (1/2+3/2, 1/2+5/2, 5/2+3/2) = (2,3,4)</code> ✓。基变换用 <code>P</code>、坐标变换用 <code>P⁻¹</code>，方向不能反。</div>
+<h2 id="6-4-线性变换的矩阵">6.4 线性变换的矩阵</h2>
+<p>映射 <code>T: V→V</code> 若满足</p>
+<p><code>T(α+β) = T(α)+T(β)</code>，<code>T(kα) = kT(α)</code></p>
+<p>就叫线性变换。这两条合起来等价于 <code>T(kα+lβ)=kT(α)+lT(β)</code>，也就是"保持线性组合"。</p>
+<p>线性变换的几何形象很硬：它把直线映成直线（或一点），把原点映到原点，把平行四边形映成平行四边形，网格线保持平行等距。</p>
+<figure class="fig" data-fig="transform"><div class="svgbox"><svg viewBox="0 15.7 680 212.9" xmlns="http://www.w3.org/2000/svg" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" role="img"><text x="96.0" y="40.0" fill="#5b6672" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">定义域</text><path d="M86.0 186.0L86.0 50.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M120.0 186.0L120.0 50.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M154.0 186.0L154.0 50.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M188.0 186.0L188.0 50.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M222.0 186.0L222.0 50.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M86.0 186.0L222.0 186.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M86.0 152.0L222.0 152.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M86.0 118.0L222.0 118.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M86.0 84.0L222.0 84.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M86.0 50.0L222.0 50.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M86.0 152.0L222.0 152.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><path d="M120.0 186.0L120.0 50.0" stroke="#7a8794" stroke-width="1.2" fill="none" opacity="1"/><polygon points="120.0,152.0 154.0,152.0 154.0,118.0 120.0,118.0" fill="rgba(63,111,168,.12)" stroke="#3f6fa8" stroke-width="1.8" opacity="1"/><path d="M246.0 100.0L283.5 100.0" stroke="#5b6672" stroke-width="1.6" fill="none" stroke-linecap="round"/><polygon points="292.0,100.0 283.5,103.2 283.5,96.8" fill="#5b6672"/><text x="252.0" y="88.0" fill="#5b6672" font-size="12" text-anchor="start" font-weight="600" opacity="1">A</text><text x="440.0" y="40.0" fill="#8a5a2b" font-size="10.5" text-anchor="start" font-weight="400" opacity="1">像空间</text><path d="M385.2 186.0L466.8 53.4" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M432.8 196.2L514.4 63.6" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M480.4 206.4L562.0 73.8" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M528.0 216.6L609.6 84.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M385.2 186.0L528.0 216.6" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M412.4 141.8L555.2 172.4" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M439.6 97.6L582.4 128.2" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><path d="M466.8 53.4L609.6 84.0" stroke="#d8dee6" stroke-width="1" fill="none" opacity="1"/><polygon points="460.0,152.0 507.6,162.2 534.8,118.0 487.2,107.8" fill="rgba(138,90,43,.10)" stroke="#8a5a2b" stroke-width="1.8" opacity="1"/><path d="M460.0 152.0L499.3 160.4" stroke="#3f6fa8" stroke-width="2.2" fill="none" stroke-linecap="round"/><polygon points="507.6,162.2 498.6,163.6 500.0,157.3" fill="#3f6fa8"/><path d="M460.0 152.0L482.7 115.0" stroke="#8a5a2b" stroke-width="2.2" fill="none" stroke-linecap="round"/><polygon points="487.2,107.8 485.5,116.7 480.0,113.3" fill="#8a5a2b"/><text x="524.0" y="196.0" fill="#3f6fa8" font-size="11" text-anchor="start" font-weight="400" opacity="1">列 1</text><text x="432.0" y="108.0" fill="#8a5a2b" font-size="11" text-anchor="end" font-weight="400" opacity="1">列 2</text><text x="24.0" y="206.0" fill="#5b6672" font-size="11" text-anchor="start" font-weight="400" opacity="1">网格线仍平行等距：线性变换把方格整体拉伸、旋转、剪切，不会弯折</text></svg></div><figcaption><b>图 6-2</b>　线性变换对网格做了什么。整个方格被拉伸、旋转、剪切，但网格线仍平行等距——这正是"线性"的全部含义。方格的四个角跟着走，格子内部的一切由线性组合决定。</figcaption></figure>
+<p>取定一组基 <code>α₁,…,αₙ</code>，<code>T</code> 完全由它在基上的像决定。把这些像的坐标按列排成矩阵 <code>A</code>，则</p>
+<p><code>T(x) 的坐标 = A x</code></p>
+<p>于是"线性变换"与"矩阵"在取定基之后是一一对应的。这也是为什么前面几章可以只谈矩阵：矩阵就是变换的记账单。</p>
+<p>换一组基，同一个变换的矩阵变成 <code>P⁻¹AP</code>。这正是 5.5 节相似的定义——<strong>相似矩阵不是两个不同的变换，是同一个变换的两份记账单</strong>。由此，特征值、行列式、迹这些量在相似下不变，也就说得通了：它们是变换本身的性质，与记账方式无关。</p>
+<p>为什么只有 <code>A</code> 的列那么重要：<code>T(αⱼ)</code> 落在哪里，整张网格就跟着定下来。基向量是骨架，其余向量都是它们的线性组合，线性变换保持组合关系，所以骨架的去向决定了一切。</p>
+<h4 id="例-6-3-线性变换的矩阵与核-像" class="ex">例 6-3　线性变换的矩阵与核、像</h4>
+<p>设 <code>T: ℝ²→ℝ²</code>，<code>T(x,y) = (x+y, x−y)</code>。(1) 求 <code>T</code> 在标准基下的矩阵 <code>A</code>；(2) 求核与像，验证维数定理。</p>
+<p><strong>解</strong>　(1) <code>T(e₁)=T(1,0)=(1,1)ᵀ</code>，<code>T(e₂)=T(0,1)=(1,−1)ᵀ</code>，按列排：</p>
+<p><code>A = [[1,1],[1,−1]]</code></p>
+<p>(2) 核：解 <code>Ax=0</code>，即 <code>x+y=0</code> 且 <code>x−y=0</code>，得 <code>x=y=0</code>，<code>dim ker T=0</code>。</p>
+<p>像：<code>A</code> 的两列 <code>(1,1)ᵀ</code> 与 <code>(1,−1)ᵀ</code> 线性无关，张成整个 <code>ℝ²</code>，<code>dim Im T=2</code>。</p>
+<p>维数定理：<code>0 + 2 = 2 = dim ℝ²</code> ✓。又 <code>det(A)=−2≠0</code>，<code>A</code> 可逆，与"核为零、像是全空间"一致。</p>
+<div class="note ok">这道题把三套语言串起来：变换 <code>T</code>、矩阵 <code>A</code>、方程组 <code>Ax=0</code>。可逆 ⇔ 核为零 ⇔ 像是全空间 ⇔ 行列式非零，四种说法指同一件事。</div>
+<h2 id="6-5-核与像">6.5 核与像</h2>
+<p>对线性变换 <code>T</code>，定义</p>
+<ul>
+<li><strong>核</strong> <code>ker T = {α : T(α)=0}</code>，即被压成零的那些向量；</li>
+<li><strong>像</strong> <code>Im T = {T(α) : α∈V}</code>，即所有可能的输出。</li>
+</ul>
+<p>两者都是子空间。核的维数叫<strong>零度</strong>，像的维数叫<strong>秩</strong>，并且</p>
+<p><code>dim ker T + dim Im T = dim V</code></p>
+<p>这条维数定理是整章的枢纽。它说的是：定义域被分成两块，一块被压没，一块被一一搬过去，两块加起来不多不少。矩阵语言里它就是 <code>n − r(A) + r(A) = n</code>，也就是"自由变量个数 + 主元个数 = 未知数个数"。</p>
+<p>0.7 节那张四子空间图讲的是同一件事，只是把"输入侧"和"输出侧"都画了出来：<code>A</code> 把行空间一一搬到列空间，把零空间压成一点。零空间越大，被压没的方向越多，像就越小，秩就越低。</p>
+<p>由此，"<code>A</code> 可逆"有了三种等价的说法：核只有零向量、像是整个空间、<code>det(A)≠0</code>。三者是同一件事的三个侧面。</p>
+<h2 id="6-6-同构">6.6 同构</h2>
+<p>两个线性空间若存在一一的线性映射，就叫同构。同构的空间维数必相同；反之，数域上维数相同的空间一定同构。</p>
+<p>所以 <code>Pₙ</code> 与 <code>ℝ<sup>n+1</sup></code> 是同构的：把 <code>a₀+a₁x+⋯+aₙxⁿ</code> 对应到 <code>(a₀,a₁,…,aₙ)</code>，加法和数乘完全对得上。多项式看着不像箭头，但它的代数行为与 <code>n+1</code> 维箭头毫无区别。</p>
+<p>同构的意义在于：<strong>只要维数相同，具体是什么元素无关紧要</strong>。所有关于基、坐标、线性变换的结论可以整体搬运。做题时若遇到陌生的空间，第一步就是找一组基，把它翻译成 <code>ℝⁿ</code>，剩下的都是熟题。</p>
+<h2 id="6-7-易错清单">6.7 易错清单</h2>
+<table><thead><tr><th>#</th><th>错误</th><th>正解</th></tr></thead><tbody>
+<tr><td>1</td><td><code>Pₙ</code> 的维数写成 <code>n</code></td><td>是 <code>n+1</code></td></tr>
+<tr><td>2</td><td>基变换与坐标变换用同一个矩阵</td><td>一个用 <code>P</code>，一个用 <code>P⁻¹</code></td></tr>
+<tr><td>3</td><td>过渡矩阵按行写</td><td>必须按列</td></tr>
+<tr><td>4</td><td>认为 <code>T(0)</code> 可以不是 0</td><td>线性变换必把 0 送到 0</td></tr>
+<tr><td>5</td><td>用 <code>T(α+β)=T(α)+T(β)</code> 单独判定线性</td><td>还要验数乘</td></tr>
+<tr><td>6</td><td>把"维数相同"当成"同一个空间"</td><td>是同构，不是相等</td></tr>
+<tr><td>7</td><td>忘记核是子空间</td><td>它含 0 且对加法数乘封闭</td></tr>
+</tbody></table>
+<h1 id="第七章-证明题的六种走法">第七章　证明题的六种走法</h1>
+<p>考试里的证明题看着千变万化，落到手法上其实只有六种。认清题目属于哪一种，比背结论有用。</p>
+<h2 id="7-1-证线性无关">7.1 证线性无关</h2>
+<p>固定套路：设 <code>k₁α₁+⋯+kₛαₛ=0</code>，用条件变形，推出所有 <code>kᵢ=0</code>。</p>
+<p>变形的四种武器：</p>
+<table><thead><tr><th>武器</th><th>适用信号</th></tr></thead><tbody>
+<tr><td>左乘某个矩阵</td><td>题中给了 <code>Aαᵢ</code> 之间的关系</td></tr>
+<tr><td>与某向量做内积</td><td>题中有正交、长度、实对称</td></tr>
+<tr><td>两边取行列式</td><td>题中给的是方阵、乘积</td></tr>
+<tr><td>反证</td><td>结论是"必无关"且条件抽象</td></tr>
+</tbody></table>
+<p>例：已知 <code>A</code> 为 <code>n</code> 阶方阵，<code>A²=A</code>，证明 <code>A</code> 的特征值只能是 0 或 1。</p>
+<p>证：设 <code>Aα=λα</code>，<code>α≠0</code>。则 <code>A²α=A(λα)=λ²α</code>；又 <code>A²α=Aα=λα</code>。两式相减得 <code>(λ²−λ)α=0</code>。因 <code>α≠0</code>，故 <code>λ²−λ=0</code>，<code>λ=0</code> 或 <code>1</code>。∎</p>
+<p>这个证明的形状值得记住：<strong>把定义式代进去，让同一个量出现两次，再相减</strong>。凡是题中给了矩阵等式（<code>A²=A</code>、<code>A²=E</code>、<code>A²=AᵀA</code>），几乎都是这个套路。</p>
+<h4 id="例-7-1-可逆变换保持无关性" class="ex">例 7-1　可逆变换保持无关性</h4>
+<p>设 <code>α₁,…,αₛ</code> 线性无关，<code>A</code> 为可逆矩阵。证明 <code>Aα₁,…,Aαₛ</code> 线性无关。</p>
+<p><strong>解</strong>　设 <code>k₁Aα₁+⋯+kₛAαₛ=0</code>，即 <code>A(k₁α₁+⋯+kₛαₛ)=0</code>。</p>
+<p>因 <code>A</code> 可逆，左乘 <code>A⁻¹</code> 得 <code>k₁α₁+⋯+kₛαₛ=0</code>。又 <code>α</code> 组无关，故 <code>k₁=⋯=kₛ=0</code>。所以 <code>Aα</code> 组也无关。∎</p>
+<div class="note ok">骨架是"把关系写成 <code>A(·)=0</code>，再用可逆消去 <code>A</code>"。凡见"可逆矩阵作用在向量组上"，先想到零空间只有零向量这一步。</div>
+<h2 id="7-2-证可逆">7.2 证可逆</h2>
+<p>四条路，按题目条件选：</p>
+<table><thead><tr><th>条件</th><th>走法</th></tr></thead><tbody>
+<tr><td>有 <code>AB=E</code></td><td>直接下结论，<code>B=A⁻¹</code></td></tr>
+<tr><td>能算出 <code>det(A)≠0</code></td><td>行列式判定</td></tr>
+<tr><td>齐次方程 <code>Ax=0</code> 只有零解</td><td>核为零</td></tr>
+<tr><td><code>A</code> 的特征值全不为 0</td><td>特征值判定</td></tr>
+</tbody></table>
+<p>例：设 <code>A</code> 满足 <code>A²−3A+2E=O</code>，证明 <code>A</code> 可逆并求 <code>A⁻¹</code>。</p>
+<p>证：由 <code>A²−3A+2E=O</code> 得 <code>A²−3A=−2E</code>，即 <code>A(A−3E)=−2E</code>，故 <code>A·[−(A−3E)/2]=E</code>。所以 <code>A</code> 可逆，<code>A⁻¹=(3E−A)/2</code>。∎</p>
+<p>这类题的通用手法叫<strong>凑因式</strong>：把等式整理成 <code>A·B=E</code> 的形状，<code>B</code> 就是逆。系数不为 1 就除掉，符号不对就提负号。</p>
+<h4 id="例-7-2-由多项式关系证可逆" class="ex">例 7-2　由多项式关系证可逆</h4>
+<p>设 <code>A</code> 满足 <code>A³−2A²+3A−E=O</code>。证明 <code>A</code> 可逆并求 <code>A⁻¹</code>。</p>
+<p><strong>解</strong>　把含 <code>A</code> 的项留在左边，常数项移到右边：</p>
+<p><code>A³−2A²+3A = E</code></p>
+<p>左边提出 <code>A</code>：<code>A(A²−2A+3E) = E</code>。</p>
+<p>由定义立得 <code>A⁻¹ = A²−2A+3E</code>。∎</p>
+<div class="note ok">这类题的通用手法叫"凑因式"：把等式整理成 <code>A·B=E</code> 的形状，<code>B</code> 就是逆。只要常数项非零（这里是 <code>−E</code>），就能除出逆来。</div>
+<h2 id="7-3-证秩相等">7.3 证秩相等</h2>
+<p>三个常用工具：</p>
+<ul>
+<li><code>r(AB) ≤ min{r(A), r(B)}</code>，配合两边夹。</li>
+<li><code>r(A)=r(AᵀA)=r(AAᵀ)</code>。</li>
+<li>若 <code>Ax=0</code> 与 <code>Bx=0</code> 同解，则 <code>r(A)=r(B)</code>。</li>
+</ul>
+<p>第三条最好用。同解意味着两个矩阵的零空间相同，由维数定理，秩就等于 <code>n</code> 减零度，自然相等。</p>
+<p>例：证明 <code>r(AᵀA)=r(A)</code>。</p>
+<p>证：只需证 <code>Ax=0</code> 与 <code>AᵀAx=0</code> 同解。若 <code>Ax=0</code>，左乘 <code>Aᵀ</code> 得 <code>AᵀAx=0</code>。反之若 <code>AᵀAx=0</code>，左乘 <code>xᵀ</code> 得 <code>xᵀAᵀAx=0</code>，即 <code>‖Ax‖²=0</code>，故 <code>Ax=0</code>。两方程同解，秩相等。∎</p>
+<p>关键一步是乘 <code>xᵀ</code> 造出 <code>‖Ax‖²</code>。看到 <code>AᵀA</code> 就想到范数，看到范数就想到"只有零向量的范数为 0"，这是固定反射。</p>
+<h2 id="7-4-证正定">7.4 证正定</h2>
+<p>判据按计算量排序：</p>
+<ol>
+<li>定义：对任意 <code>x≠0</code> 证 <code>xᵀAx&gt;0</code>。</li>
+<li>特征值全正。</li>
+<li>顺序主子式全正。</li>
+<li>存在可逆 <code>C</code> 使 <code>A=CᵀC</code>。</li>
+</ol>
+<p>抽象题多用第 4 条或第 1 条，具体矩阵用第 3 条。</p>
+<p>例：设 <code>A</code> 正定，证明 <code>A⁻¹</code> 也正定。</p>
+<p>证：<code>A</code> 正定故可逆，且存在正交 <code>Q</code> 使 <code>A=QΛQᵀ</code>，<code>λᵢ&gt;0</code>。于是 <code>A⁻¹=QΛ⁻¹Qᵀ</code>，其特征值为 <code>1/λᵢ&gt;0</code>，故正定。∎</p>
+<h2 id="7-5-证相似与合同">7.5 证相似与合同</h2>
+<p>相似的证明几乎都要<strong>构造出那个 <code>P</code></strong>：找出 <code>n</code> 个线性无关的特征向量，按列拼起来就是 <code>P</code>。若两个矩阵都能对角化到同一个 <code>Λ</code>，则它们相似——这是最省力的路径。</p>
+<p>合同的证明要构造可逆 <code>C</code> 使 <code>B=CᵀAC</code>。实对称矩阵用正交对角化最快：若 <code>A</code>、<code>B</code> 的特征值相同，则 <code>A=Q₁ΛQ₁ᵀ</code>、<code>B=Q₂ΛQ₂ᵀ</code>，取 <code>C=Q₁Q₂ᵀ</code> 即得 <code>B=CᵀAC</code>。</p>
+<div class="note warn">实对称矩阵相似一定合同，合同不一定相似。合同只看正负惯性指数，相似要看全部特征值。两个矩阵可能惯性指数相同而特征值不同，此时合同但不相似。</div>
+<h2 id="7-6-举反例">7.6 举反例</h2>
+<p>判断题里，"不成立"的题只能靠反例。反例库要备足，且要小——二阶、元素取 0 或 1 最好。</p>
+<table><thead><tr><th>命题</th><th>反例</th></tr></thead><tbody>
+<tr><td><code>AB=O ⇒ A=O</code> 或 <code>B=O</code></td><td><code>A=B=[[0,1],[0,0]]</code></td></tr>
+<tr><td><code>A²=O ⇒ A=O</code></td><td><code>[[0,1],[0,0]]</code></td></tr>
+<tr><td><code>AB=BA</code></td><td><code>A=[[1,1],[0,1]]</code>，<code>B=[[1,0],[1,1]]</code></td></tr>
+<tr><td>特征值相同 ⇒ 相似</td><td><code>E</code> 与 <code>[[1,1],[0,1]]</code></td></tr>
+<tr><td>特征值全为 0 ⇒ <code>A=O</code></td><td><code>[[0,1],[0,0]]</code></td></tr>
+<tr><td><code>(A+B)²=A²+2AB+B²</code></td><td>任意不可交换的 <code>A,B</code></td></tr>
+<tr><td><code>A≠O ⇒ A²≠O</code></td><td><code>[[0,1],[0,0]]</code></td></tr>
+</tbody></table>
+<p>这一个矩阵 <code>[[0,1],[0,0]]</code> 能推翻上面四条命题。它叫幂零矩阵，几何上是"把平面压成一条线"的最简模型——压一次还有线，压两次连点都不剩。理解了它，就不会再相信"<code>A²=O</code> 必有 <code>A=O</code>"这类直觉。</p>
+<h2 id="7-7-六种走法的选择">7.7 六种走法的选择</h2>
+<p>拿到题先问三个问题：</p>
+<ol>
+<li>结论是"无关/可逆/满秩"这类定性判断吗？→ 走定义法，凑出 <code>kᵢ=0</code> 或 <code>AB=E</code>。</li>
+<li>题中给了矩阵等式吗？→ 代进去、相减、凑因式。</li>
+<li>结论是"不成立"吗？→ 立刻找二阶反例，别证。</li>
+</ol>
+<p>证明题的时间应该花在读题上，而不是在写。看清条件是"给了等式"还是"给了不等式"，是"对任意"还是"存在"，走法基本就定了。</p>
+<h4 id="例-7-3-综合证明-由秩条件推出可对角化" class="ex">例 7-3　综合证明：由秩条件推出可对角化</h4>
+<p>设三阶矩阵 <code>A</code> 满足 <code>r(A−E)=1</code>，<code>r(A+2E)=2</code>。证明 <code>A</code> 可对角化。</p>
+<p><strong>解</strong>　由 <code>r(A−E)=1</code>，齐次方程 <code>(A−E)x=0</code> 的解空间维数为 <code>3−1=2</code>，即特征值 <code>1</code> 的几何重数为 2，代数重数 ≥ 2。</p>
+<p>由 <code>r(A+2E)=2</code>，解空间维数为 <code>3−2=1</code>，即特征值 <code>−2</code> 的几何重数为 1，代数重数 ≥ 1。</p>
+<p>两者代数重数之和至少 <code>2+1=3</code>，而矩阵是三阶，故恰好 <code>1</code> 重数 2、<code>−2</code> 重数 1，且各自几何重数等于代数重数。故 <code>A</code> 有 3 个线性无关的特征向量，<strong>可对角化</strong>。∎</p>
+<div class="note warn">推理链是"秩 → 几何重数 → 代数重数下界 → 总和恰为 n → 相等"。若题目只给一个秩条件，无法推出可对角化——必须把所有特征值的重数都凑齐。</div>
+<div class="foot">线性代数：从箭头到特征值</div>
+</main></div>
+<div class="top" id="top">↑</div>
+<script>
+var pg=document.getElementById('pg'),topBtn=document.getElementById('top');
+addEventListener('scroll',function(){
+  var h=document.documentElement.scrollHeight-innerHeight;
+  pg.style.width=(h>0?scrollY/h*100:0)+'%';
+  topBtn.classList.toggle('on',scrollY>800);
+});
+topBtn.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+</script></body></html>
