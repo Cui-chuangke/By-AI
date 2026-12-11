@@ -17,6 +17,13 @@
 | 07 | 线性代数技巧方法全集 | HTML 工具书 · 六章全覆盖 / 题型方法索引 | [阅读](./shelf_files/线性代数技巧方法全集.html) |
 | 08 | GitHub / VSCode 快速上手资源清单 | 资料库在线文档 | [访问](https://www.workbuddy.cn/space/d/ei2Jcb2RnqnWFM5DUi3BhK) |
 
+## AI Skills
+
+| Skill | 用途 | 文件 |
+|---|---|---|
+| 长文档高质量交付（Deep Deliverable） | 用于长文档和复杂交付：明确范围、标注资料可信度、分块撰写，并进行排版和质量检查，减少内容遗漏或交付不完整。 | [查看 Skill](skills/deep-deliverable/SKILL.md) |
+| 习题集生成（Problem Set Builder） | 将教材章节整理成按题型组织的习题集，提供识别判据与解答，并检查知识点覆盖和答案。 | [查看 Skill](skills/problem-set-builder/SKILL.md) |
+
 ## Shelf data
 
 `书架.html` 是单文件入口；`shelf.json` 是等价清单备份，可在书架的「⋯ → 导入备份」中恢复。
@@ -34,6 +41,7 @@ README.md                          仓库主页
 书架.html                           书架入口
 shelf.json                          书架清单备份
 shelf_files/                        5 本 HTML 工具书 + 2 本 PDF + 暗色阅读器
+skills/                             AI Skills、参考资料、脚本和模板
 ```
 
 ## 说明
