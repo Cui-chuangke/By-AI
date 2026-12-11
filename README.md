@@ -8,7 +8,7 @@
 
 - **作品首页**：[打开陈列馆](https://cui-chuangke.github.io/By-AI/)
 - **书架**：[打开书架](https://cui-chuangke.github.io/By-AI/%E4%B9%A6%E6%9E%B6.html) · 支持书籍/链接视图、搜索、分类、置顶，以及浏览器本地保存和 JSON 导入/导出。
-- **代表作品**：[《从一到无穷大》翻页阅读器](https://cui-chuangke.github.io/By-AI/%E4%BB%8E%E4%B8%80%E5%88%B0%E6%97%A0%E7%A9%B7%E5%A4%A7_%E7%BF%BB%E9%A1%B5%E9%98%85%E8%AF%BB%E5%99%A8.html) · [线性代数：从箭头到特征值](https://cui-chuangke.github.io/By-AI/shelf_files/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%EF%BC%9A%E4%BB%8E%E7%AE%AD%E5%A4%B4%E5%88%B0%E7%89%B9%E5%BE%81%E5%80%BC.html)
+- **代表作品**：[线性代数：从箭头到特征值](https://cui-chuangke.github.io/By-AI/shelf_files/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%EF%BC%9A%E4%BB%8E%E7%AE%AD%E5%A4%B4%E5%88%B0%E7%89%B9%E5%BE%81%E5%80%BC.html)
 - **源代码与文件**：[GitHub 仓库](https://github.com/Cui-chuangke/By-AI)
 
 ## 陈列内容
@@ -16,7 +16,6 @@
 | 作品 | 类型 | 在线入口 |
 |---|---|---|
 | 书架 Shelf | 单页书架应用 | [打开](https://cui-chuangke.github.io/By-AI/%E4%B9%A6%E6%9E%B6.html) |
-| 《从一到无穷大》 | HTML 翻页阅读器 | [阅读](https://cui-chuangke.github.io/By-AI/%E4%BB%8E%E4%B8%80%E5%88%B0%E6%97%A0%E7%A9%B7%E5%A4%A7_%E7%BF%BB%E9%A1%B5%E9%98%85%E8%AF%BB%E5%99%A8.html) |
 | VS Code 操作手册 | HTML 手册 | [查看](https://cui-chuangke.github.io/By-AI/shelf_files/VSCode_%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8C.html) |
 | GitHub 操作手册 | HTML 手册 | [查看](https://cui-chuangke.github.io/By-AI/shelf_files/GitHub_%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8C.html) |
 | 《读者》2025 言论汇编 | HTML 汇编 | [阅读](https://cui-chuangke.github.io/By-AI/shelf_files/%E8%AF%BB%E8%80%852025%E5%B9%B4%E8%A8%80%E8%AE%BA%E6%B1%87%E7%BC%96.html) |
