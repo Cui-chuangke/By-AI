@@ -22,6 +22,13 @@
 | 线性代数：从箭头到特征值 | 插图式 HTML 教材 | [阅读](https://cui-chuangke.github.io/By-AI/shelf_files/%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%EF%BC%9A%E4%BB%8E%E7%AE%AD%E5%A4%B4%E5%88%B0%E7%89%B9%E5%BE%81%E5%80%BC.html) |
 | GitHub / VS Code 快速上手资源清单 | 外部在线文档 | [访问](https://www.workbuddy.cn/space/d/ei2Jcb2RnqnWFM5DUi3BhK)（可能需要 WorkBuddy 登录） |
 
+## AI Skills
+
+| Skill | 用途 | 文件 |
+|---|---|---|
+| 长文档高质量交付（Deep Deliverable） | 用于长文档和复杂交付：明确范围、标注资料可信度、分块撰写，并进行排版和质量检查，减少内容遗漏或交付不完整。 | [查看 Skill](skills/deep-deliverable/SKILL.md) |
+| 习题集生成（Problem Set Builder） | 将教材章节整理成按题型组织的习题集，提供识别判据与解答，并检查知识点覆盖和答案。 | [查看 Skill](skills/problem-set-builder/SKILL.md) |
+
 ## 技术与使用
 
 - 静态 HTML、CSS、JavaScript；由 GitHub Pages 托管。
@@ -35,6 +42,7 @@
 shelf.json       书架数据备份
 images/          封面图片
 shelf_files/     手册、汇编、教材、PDF 与阅读器
+skills/          AI Skills 及其参考资料、脚本和模板
 ```
 
 GitHub Pages 当前从 `gh-pages` 分支根目录发布；在线作品集以页面链接为准。
