@@ -156,7 +156,7 @@
     <tr><th>项目</th><th>实测值</th><th>对手册的影响</th></tr>
     <tr><td>操作系统</td><td>Windows 11（内核 10.0.26200）</td><td>路径用 <code>E:\...</code>，命令按 PowerShell / Git Bash 给出</td></tr>
     <tr><td>Git</td><td>2.55.0.windows.3，装在 <code>E:\github\Git</code></td><td>已安装，<b>不需要再装</b>；同目录有 <code>git-bash.exe</code></td></tr>
-    <tr><td>Git 身份</td><td><code>Cui-chuangke</code> / <code>2487735616@qq.com</code></td><td>第 2.1 节只需<b>核对</b>，不必重新设置</td></tr>
+    <tr><td>Git 身份</td><td><code>your-github-name</code> / <code>you@example.com</code></td><td>第 2.1 节只需<b>核对</b>，不必重新设置</td></tr>
     <tr><td>认证状态</td><td>无 SSH 密钥、无凭据文件、未装 GitHub CLI</td><td><b>第 2.2 节是你目前唯一还没做的准备工作</b></td></tr>
     <tr><td>VS Code</td><td>1.145.2，装在 <code>E:\VScode\Microsoft VS Code</code></td><td>详见另一本手册</td></tr>
     <tr><td>已有练习目录</td><td><code>E:\VScode\try</code>（含 .cpp 源文件与 .exe）</td><td>第 11 节用它讲 .gitignore</td></tr>
@@ -213,7 +213,7 @@
   <figcaption>① 右上角是 <b>Sign up</b>（注册）与 <b>Sign in</b>（登录）。已有账号直接点 Sign in。</figcaption>
 </figure>
 <div class="faq"><b>常见问题：</b>注册时提示邮箱已存在？直接用 Sign in 登录；忘记密码点登录页的 Forgot password。</div>
-<div class="warn"><b>待你确认：</b>你本机 Git 身份里登记的名字是 <code>Cui-chuangke</code>，邮箱是 <code>2487735616@qq.com</code>。GitHub 账号用户名是否与之相同，请以网页右上角头像菜单显示的用户名为准——后面克隆地址里的「你的用户名」要换成它。</div>
+<div class="warn"><b>待你确认：</b>你本机 Git 身份里登记的名字是 <code>your-github-name</code>，邮箱是 <code>you@example.com</code>。GitHub 账号用户名是否与之相同，请以网页右上角头像菜单显示的用户名为准——后面克隆地址里的「你的用户名」要换成它。</div>
 </section>
 
 <section class="chapter" id="s2" data-title="配置 Git 身份与认证">
@@ -221,13 +221,13 @@
 <div class="goal"><b>目标：</b>确认 Git 知道你是谁，并让电脑有权限把代码推送到你的 GitHub 账号。</div>
 
 <h3>2.1 核对身份（你的机器已经配好了）</h3>
-<p>实测结果：全局 <code>user.name</code> = <code>Cui-chuangke</code>，<code>user.email</code> = <code>2487735616@qq.com</code>。<b>这一步你不需要重新设置</b>，只要核对：</p>
+<p>实测结果：全局 <code>user.name</code> = <code>your-github-name</code>，<code>user.email</code> = <code>you@example.com</code>。<b>这一步你不需要重新设置</b>，只要核对：</p>
 <div class="codewrap" data-shell="PowerShell / Git Bash 均可"><pre>git config --global user.name
 git config --global user.email
 git config --global --list</pre><button class="copy">复制</button></div>
 <p>如果显示为空或写错，再执行下面两行（把内容换成你自己的）：</p>
-<div class="codewrap" data-shell="PowerShell / Git Bash 均可"><pre>git config --global user.name "Cui-chuangke"
-git config --global user.email "2487735616@qq.com"</pre><button class="copy">复制</button></div>
+<div class="codewrap" data-shell="PowerShell / Git Bash 均可"><pre>git config --global user.name "your-github-name"
+git config --global user.email "you@example.com"</pre><button class="copy">复制</button></div>
 <div class="warn"><b>注意：</b>这里的邮箱必须是你注册 GitHub 时用的邮箱，否则 GitHub 网页上的提交记录不会关联到你的头像。</div>
 
 <h3>2.2 认证：你目前还没配置，请从这里开始</h3>
@@ -256,7 +256,7 @@ git config --global user.email "2487735616@qq.com"</pre><button class="copy">复
 
 <h3>方式 C：SSH 密钥（可选）</h3>
 <p>在 <b>Git Bash</b> 或 PowerShell 中执行（邮箱用你自己的）：</p>
-<div class="codewrap" data-shell="Git Bash / PowerShell"><pre>ssh-keygen -t ed25519 -C "2487735616@qq.com"</pre><button class="copy">复制</button></div>
+<div class="codewrap" data-shell="Git Bash / PowerShell"><pre>ssh-keygen -t ed25519 -C "you@example.com"</pre><button class="copy">复制</button></div>
 <p>一路按 Enter 即可。查看公钥内容：</p>
 <div class="codewrap" data-shell="PowerShell"><pre>type $env:USERPROFILE\.ssh\id_ed25519.pub</pre><button class="copy">复制</button></div>
 <div class="codewrap" data-shell="Git Bash"><pre>cat ~/.ssh/id_ed25519.pub</pre><button class="copy">复制</button></div>
@@ -534,8 +534,8 @@ git push origin main</pre><button class="copy">复制</button></div>
 <h2>13. 待确认项（需你核对）</h2>
 <div class="warn"><b>以下信息无法从本机探测确定，请按实际情况核对。</b>本手册不会替你编造这些内容；确认后可直接改正文里的对应位置。</div>
 <ul class="pending">
-  <li><input type="checkbox" id="p1">GitHub <b>账号用户名</b>是否为 <code>Cui-chuangke</code>？克隆地址 <code>https://github.com/你的用户名/my-first-repo.git</code> 中的「你的用户名」需替换为网页右上角头像菜单里显示的真实用户名。</li>
-  <li><input type="checkbox" id="p2">注册 GitHub 用的<b>邮箱</b>是否为 <code>2487735616@qq.com</code>（即本机 Git 配置的邮箱）？若不是，提交记录将无法关联到你的账号。</li>
+  <li><input type="checkbox" id="p1">GitHub <b>账号用户名</b>是否为 <code>your-github-name</code>？克隆地址 <code>https://github.com/你的用户名/my-first-repo.git</code> 中的「你的用户名」需替换为网页右上角头像菜单里显示的真实用户名。</li>
+  <li><input type="checkbox" id="p2">注册 GitHub 用的<b>邮箱</b>是否为 <code>you@example.com</code>（即本机 Git 配置的邮箱）？若不是，提交记录将无法关联到你的账号。</li>
   <li><input type="checkbox" id="p3"><b>认证方式</b>选哪一种：A 在 VS Code 登录（推荐）/ B 令牌 / C SSH 密钥。选定后可把第 2 节精简为只用一种。</li>
   <li><input type="checkbox" id="p4"><b>练习目录</b>：用建议新建的 <code>E:\GitHubProjects</code>，还是直接用现有的 <code>E:\VScode\try</code>？后者会生成 <code>.git</code> 文件夹，且需先配 .gitignore。</li>
   <li><input type="checkbox" id="p5"><b>仓库可见性</b>：Private 还是 Public？以及是否已有需要上传的现成仓库。</li>
