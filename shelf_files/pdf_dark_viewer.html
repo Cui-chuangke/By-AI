@@ -60,27 +60,6 @@ html[data-theme="light"] iframe{filter:none;background:#fff}
   var frame=document.getElementById("frame");
   var hint=document.getElementById("hint");
   var pdfUrl=encodeURI(name);           /* 相对本页目录，浏览器自动按当前 URL 解析 */
-  /* GitHub Pages 兼容：若仓库只提交文本，PDF 以同名 .b64 保存；此处还原为 Blob。
-     若仓库中同时存在真实 PDF，优先由 iframe 直接加载，随后 Blob 版本会无缝替换。 */
-  function b64ToBlob(s){
-    try{
-      var bin=atob(String(s||"").replace(/\s+/g,""));
-      var arr=new Uint8Array(bin.length);
-      for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
-      return new Blob([arr],{type:"application/pdf"});
-    }catch(e){ return null; }
-  }
-  fetch(encodeURI(name+".b64"),{cache:"force-cache"})
-    .then(function(r){ if(!r.ok) throw new Error("b64 missing"); return r.text(); })
-    .then(function(txt){
-      var blob=b64ToBlob(txt);
-      if(blob){
-        var u=URL.createObjectURL(blob);
-        pdfUrl=u;
-        frame.src=u;
-      }
-    })
-    .catch(function(){});
   frame.src=pdfUrl;
   frame.addEventListener("load",function(){ if(hint) hint.style.display="none"; });
   setTimeout(function(){

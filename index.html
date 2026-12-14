@@ -89,14 +89,14 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--acce
   <header class="hero">
     <span class="kicker">AI-built showcase</span>
     <h1>All did by <span class="dim">AI.</span></h1>
-    <p class="lede">一个由 AI 整理、转换、重组并搭建的产品陈列馆。当前陈列品是一个离线书架，以及书架里的七本书/工具书与一条资料库链接。</p>
+    <p class="lede">一个由 AI 从零搭建的离线书架：入口是单文件 HTML，架上 4 本读物与 4 张封面全部自制，双击即开，断网可读。</p>
     <div class="actions">
       <a class="btn primary" href="./书架.html">打开书架 <span>→</span></a>
       <a class="btn" href="#products">浏览陈列品</a>
     </div>
     <div class="stats">
-      <div><b>07</b>books in shelf</div>
-      <div><b>01</b>curated link</div>
+      <div><b>04</b>books in shelf</div>
+      <div><b>02</b>curated links</div>
       <div><b>02</b>mutually exclusive views</div>
       <div><b>100%</b>AI assembled</div>
     </div>
@@ -105,93 +105,69 @@ code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--acce
   <section class="section" id="products">
     <div class="section-head">
       <div><h2>Products</h2><p>按产品卡片陈列，点击即可打开。</p></div>
-      <span class="badge">7 books · 1 link</span>
+      <span class="badge">4 books · 2 links</span>
     </div>
     <div class="grid">
       <a class="card feature" href="./书架.html">
         <span class="num">01</span><span class="ico">▦</span>
         <h3>书架 Shelf</h3>
-        <p class="desc">自包含的双视图书架：书籍与链接严格互斥切换，支持搜索、分类、置顶、本地存储与 JSON 备份。卡片一点即开。</p>
-        <div class="meta"><span class="tag">single HTML</span><span class="tag">dark UI</span><span class="tag">localStorage</span></div>
+        <p class="desc">自包含的双视图书架：书籍与链接严格互斥切换，支持搜索、分类、置顶、本地存储与 JSON 备份；点「浏览文件」从「此电脑」逐级点选即可加书，不用记路径。</p>
+        <div class="meta"><span class="tag">single HTML</span><span class="tag">dark UI</span><span class="tag">localStorage</span><span class="tag">File System Access API</span></div>
         <span class="open">打开书架 →</span>
       </a>
 
-      <a class="card" href="./从一到无穷大_翻页阅读器.html">
-        <span class="num">02</span><span class="ico">∞</span>
-        <h3>从一到无穷大</h3>
-        <p class="desc">乔治·伽莫夫经典科普。20 章、约 15.5 万字，双页对开、脚注、插图、搜索与进度记忆。</p>
-        <div class="meta"><span class="tag">EPUB → HTML</span><span class="tag">711 pages</span></div>
-        <span class="open">阅读 →</span>
-      </a>
-
       <a class="card" href="./shelf_files/VSCode_操作手册.html">
-        <span class="num">03</span><span class="ico">V</span>
+        <span class="num">02</span><span class="ico">V</span>
         <h3>VS Code 操作手册</h3>
-        <p class="desc">由资料整理而成的编辑器操作手册，已注入暗色主题，适合长时间查阅。</p>
-        <div class="meta"><span class="tag">manual</span><span class="tag">dark</span></div>
+        <p class="desc">自制手册：安装、键位、插件与常见故障，以官方文档为依据整理，统一暗色排版。</p>
+        <div class="meta"><span class="tag">manual</span><span class="tag">dark</span><span class="tag">self-written</span></div>
         <span class="open">查看 →</span>
       </a>
 
       <a class="card" href="./shelf_files/GitHub_操作手册.html">
-        <span class="num">04</span><span class="ico">G</span>
+        <span class="num">03</span><span class="ico">G</span>
         <h3>GitHub 操作手册</h3>
-        <p class="desc">仓库、分支、提交与协作流程的快速参考，已注入暗色主题。</p>
-        <div class="meta"><span class="tag">manual</span><span class="tag">dark</span></div>
+        <p class="desc">自制手册：仓库、分支、提交、协作与 Pages 的快速参考，统一暗色排版。</p>
+        <div class="meta"><span class="tag">manual</span><span class="tag">dark</span><span class="tag">self-written</span></div>
         <span class="open">查看 →</span>
       </a>
 
-      <a class="card" href="./shelf_files/读者2025年言论汇编.html">
-        <span class="num">05</span><span class="ico">读</span>
-        <h3>《读者》2025 言论汇编</h3>
-        <p class="desc">年度言论汇编网页版，已补上暗色主题，保留原有章节与检索结构。</p>
-        <div class="meta"><span class="tag">archive</span><span class="tag">2025</span></div>
-        <span class="open">阅读 →</span>
-      </a>
-
-      <a class="card" href="./shelf_files/读者2024年言论汇编(1).html">
-        <span class="num">06</span><span class="ico">读</span>
-        <h3>《读者》2024 言论汇编</h3>
-        <p class="desc">2024 年度言论汇编网页版，同一套暗色阅读体验。</p>
-        <div class="meta"><span class="tag">archive</span><span class="tag">2024</span></div>
-        <span class="open">阅读 →</span>
-      </a>
-
-      <a class="card" href="./shelf_files/pdf_dark_viewer.html?f=%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E6%96%B9%E6%B3%95%E4%B8%8E%E6%8A%80%E5%B7%A7%E5%85%A8%E4%B9%A6.pdf&amp;t=%E9%AB%98%E7%AD%89%E6%95%B0%E5%AD%A6%E6%96%B9%E6%B3%95%E4%B8%8E%E6%8A%80%E5%B7%A7%E5%85%A8%E4%B9%A6">
-        <span class="num">07</span><span class="ico">∑</span>
-        <h3>高等数学方法与技巧全书</h3>
-        <p class="desc">数学工具书 PDF。通过暗色包装页阅读，可切换原色与反色，也可调起浏览器原生 PDF 阅读器。</p>
-        <div class="meta"><span class="tag">PDF</span><span class="tag">dark viewer</span></div>
-        <span class="open">阅读 →</span>
-      </a>
-
       <a class="card" href="./shelf_files/线性代数：从箭头到特征值.html">
-        <span class="num">08</span><span class="ico">A</span>
+        <span class="num">04</span><span class="ico">A</span>
         <h3>线性代数：从箭头到特征值</h3>
-        <p class="desc">从箭头、张成、秩一路讲到特征值与二次型；白底印刷风格，21 幅几何插图，40 道例题跟着知识点走。</p>
-        <div class="meta"><span class="tag">HTML</span><span class="tag">六章全覆盖</span><span class="tag">题型索引</span></div>
+        <p class="desc">自撰讲义：从箭头、张成、秩讲到特征值与二次型；21 幅 SVG 几何插图，40 道例题跟着知识点分布。</p>
+        <div class="meta"><span class="tag">HTML</span><span class="tag">21 SVG</span><span class="tag">40 examples</span></div>
         <span class="open">阅读 →</span>
       </a>
 
-      <a class="card" href="./shelf_files/pdf_dark_viewer.html?f=%E6%9E%81%E9%99%90%E4%B8%8E%E5%BE%AE%E7%A7%AF%E5%88%86%E6%8A%80%E5%B7%A7%E9%A2%98%E5%9E%8B%E9%9B%86.pdf&amp;t=%E6%9E%81%E9%99%90%E4%B8%8E%E5%BE%AE%E7%A7%AF%E5%88%86%E6%8A%80%E5%B7%A7%E9%A2%98%E5%9E%8B%E9%9B%86">
-        <span class="num">09</span><span class="ico">∫</span>
-        <h3>极限与微积分技巧题型集</h3>
-        <p class="desc">极限与微积分题型工具书 PDF。通过暗色包装页阅读，可切换原色与反色，也可调起浏览器原生 PDF 阅读器。</p>
-        <div class="meta"><span class="tag">PDF</span><span class="tag">dark viewer</span></div>
+      <a class="card" href="./shelf_files/数学分析全书题型与例题精讲.html">
+        <span class="num">05</span><span class="ico">∫</span>
+        <h3>数学分析：题型与例题精讲</h3>
+        <p class="desc">自撰讲义：23 章题型与例题，693 个公式走浏览器原生 MathML 排版，不依赖任何联网公式引擎。</p>
+        <div class="meta"><span class="tag">HTML</span><span class="tag">23 chapters</span><span class="tag">MathML</span></div>
         <span class="open">阅读 →</span>
       </a>
 
-      <a class="card" href="https://www.workbuddy.cn/space/d/ei2Jcb2RnqnWFM5DUi3BhK" target="_blank" rel="noopener">
-        <span class="num">10</span><span class="ico">↗</span>
-        <h3>GitHub / VSCode 资源清单</h3>
-        <p class="desc">资料库中的在线文档，汇总 GitHub 与 VS Code 快速上手资源。新标签页打开。</p>
-        <div class="meta"><span class="tag">link</span><span class="tag">resource list</span></div>
+      <a class="card" href="https://code.visualstudio.com/docs" target="_blank" rel="noopener">
+        <span class="num">06</span><span class="ico">↗</span>
+        <h3>VS Code 官方文档</h3>
+        <p class="desc">手册的上游依据；需要查最新键位与插件行为时看这里。新标签页打开。</p>
+        <div class="meta"><span class="tag">link</span><span class="tag">official docs</span></div>
+        <span class="open">访问 →</span>
+      </a>
+
+      <a class="card" href="https://docs.github.com/zh" target="_blank" rel="noopener">
+        <span class="num">07</span><span class="ico">↗</span>
+        <h3>GitHub Docs</h3>
+        <p class="desc">手册的上游依据；Pages 与鉴权章节最常查。新标签页打开。</p>
+        <div class="meta"><span class="tag">link</span><span class="tag">official docs</span></div>
         <span class="open">访问 →</span>
       </a>
     </div>
   </section>
 
   <footer class="foot">
-    BY AI · All did by AI. 内容由 AI 从既有 HTML / PDF / 资料链接重组为产品陈列馆。<br>
+    BY AI · All did by AI. 书架、读物、插图与封面均在 AI 协作下从零生成；架上不含第三方扫描件或整本转载。<br>
     本地使用：打开 <code>书架.html</code>；在线陈列：当前页 <code>index.html</code>。
   </footer>
 </div>

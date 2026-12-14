@@ -194,30 +194,24 @@ const OLD_KEYS=["workbuddy_shelf_v6","workbuddy_shelf_v5","workbuddy_shelf_v4","
 const DIR="shelf_files/";
 const DEFAULT={
   view:"books",
-  pathPrefix:"file:///E:/workbuddy/2026-11-22-18-07-55/book/",
+  pathPrefix:""  /* 相对路径：书架与书籍同目录，整体搬走仍可用 */,
   books:[
-    {id:"book-gamow",title:"从一到无穷大",file:"从一到无穷大_翻页阅读器.html",
-     cover:"images/cov001_1.jpg",note:"乔治·伽莫夫 · 离线翻页版 · 20 章 / 711 页",pinned:true,created:1},
-    {id:"book-vscode",title:"VS Code 操作手册",file:DIR+"VSCode_操作手册.html",cover:"",
-     note:"适配本机环境版 · 本地 HTML 手册",pinned:false,created:2},
-    {id:"book-github",title:"GitHub 操作手册",file:DIR+"GitHub_操作手册.html",cover:"",
-     note:"适配本机环境版 · 本地 HTML 手册",pinned:false,created:3},
-    {id:"book-reader2025",title:"《读者》2025 年言论汇编",file:DIR+"读者2025年言论汇编.html",cover:"",
-     note:"第 1—24 期全汇编 · 本地 HTML",pinned:false,created:4},
-    {id:"book-reader2024",title:"《读者》2024 年言论汇编",file:DIR+"读者2024年言论汇编(1).html",cover:"",
-     note:"第 1—24 期全汇编 · 微信接收文件（已收入书架目录）",pinned:false,created:5},
-    {id:"book-math",title:"高等数学方法与技巧全书",file:DIR+"高等数学方法与技巧全书.pdf",cover:"",
-     note:"PDF 工具书 · 浏览器内置阅读器打开",pinned:false,created:6},
-    {id:"book-linalg",title:"线性代数：从箭头到特征值",file:DIR+"线性代数：从箭头到特征值.html",cover:"",
-     note:"插图讲解版 · 向量、行列式、方程组、相关性与特征值 · 21 幅几何插图",pinned:false,created:7},
-    {id:"book-limit",title:"极限与微积分技巧题型集",file:DIR+"极限与微积分技巧题型集.pdf",cover:"",
-     note:"PDF 工具书 · 暗色阅读器打开（可切原色 / 原版）",pinned:false,created:8}
+    {id:"book-vscode",title:"VS Code 操作手册",file:DIR+"VSCode_操作手册.html",cover:"covers/vscode.jpg",
+     note:"自制手册 · 安装、键位、插件与常见故障",pinned:false,created:2},
+    {id:"book-github",title:"GitHub 操作手册",file:DIR+"GitHub_操作手册.html",cover:"covers/github.jpg",
+     note:"自制手册 · 从仓库、提交到协作与 Pages",pinned:false,created:3},
+    {id:"book-linalg",title:"线性代数：从箭头到特征值",file:DIR+"线性代数：从箭头到特征值.html",cover:"covers/linalg.jpg",
+     note:"自撰讲义 · 21 幅几何插图 + 40 道例题",pinned:false,created:4},
+    {id:"book-mathml",title:"数学分析：题型与例题精讲",file:DIR+"数学分析全书题型与例题精讲.html",cover:"covers/mathml.jpg",
+     note:"自撰讲义 · 23 章 · 693 个原生公式排版",pinned:false,created:5}
   ],
   links:[
-    {id:"link-gh-vscode",title:"GitHub / VSCode 快速上手资源清单",
-     url:"https://www.workbuddy.cn/space/d/ei2Jcb2RnqnWFM5DUi3BhK",
-     category:"资料库",tags:["GitHub","VS Code"],
-     note:"我的资料 · 在线文档，点开后需登录 WorkBuddy",pinned:false,created:1}
+    {id:"link-vscode-doc",title:"VS Code 官方文档",
+     url:"https://code.visualstudio.com/docs",category:"官方文档",tags:["VS Code"],
+     note:"手册的上游依据 · 需要查最新键位时看这里",pinned:false,created:1},
+    {id:"link-github-doc",title:"GitHub Docs",
+     url:"https://docs.github.com/zh",category:"官方文档",tags:["GitHub"],
+     note:"手册的上游依据 · Pages 与鉴权章节最常查",pinned:false,created:2}
   ]
 };
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -502,11 +496,11 @@ function openForm(type,id){
   const isBook=type==="books";
   const item=id?(isBook?S.books:S.links).find(x=>x.id===id):null;
   const body=isBook
-    ? field("书名","fTitle",item&&item.title,"例如：从一到无穷大")
+    ? field("书名","fTitle",item&&item.title,"例如：线性代数讲义")
       +'<label class="fld"><span>书籍文件（点「浏览文件」从电脑逐级点选，或粘贴完整路径）</span>'
         +'<div class="pathrow"><input id="fPath" value="'+esc(item&&item.file||"")+'" placeholder="点右侧按钮从电脑选，或填文件名 / 完整路径">'
         +'<button type="button" class="btn" id="btnPickFile" title="打开系统文件对话框，逐级点选">📁 浏览文件</button></div></label>'
-      +field("封面（可选）","fCover",item&&item.cover,"images/cov001_1.jpg")
+      +field("封面（可选）","fCover",item&&item.cover,"covers/自定义封面.jpg")
       +field("备注（可选）","fNote",item&&item.note,"一句话说明")
       +'<label class="chk"><input type="checkbox" id="fPin" '+(item&&item.pinned?"checked":"")+'> 置顶</label>'
       +'<p class="tip">点 <b>📁 浏览文件</b> 会打开系统文件对话框，可从「此电脑 → E 盘」一路点下去选中文件，路径会自动填好。'

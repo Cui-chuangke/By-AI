@@ -158,12 +158,12 @@
     <tr><th>项目</th><th>实测值</th><th>对手册的影响</th></tr>
     <tr><td>操作系统</td><td>Windows 11（内核 10.0.26200）</td><td>路径用 <code>E:\...</code>，终端默认 PowerShell</td></tr>
     <tr><td>VS Code</td><td>1.145.2，装在 <code>E:\VScode\Microsoft VS Code</code></td><td><b>不在 C 盘默认位置</b>；<code>code</code> 命令在 <code>E:\VScode\Microsoft VS Code\bin</code></td></tr>
-    <tr><td>用户配置</td><td><code>C:\Users\Cui13\AppData\Roaming\Code\User\settings.json</code></td><td>已配置 C/C++ 编译器路径（见下）</td></tr>
+    <tr><td>用户配置</td><td><code>C:\Users\&lt;用户名&gt;\AppData\Roaming\Code\User\settings.json</code></td><td>已配置 C/C++ 编译器路径（见下）</td></tr>
     <tr><td>界面语言</td><td>未安装中文语言包（英文界面）</td><td>本手册菜单名按英文标注，与屏幕一致</td></tr>
     <tr><td>已装扩展</td><td>C/C++、C/C++ Extension Pack、CMake Tools、C/C++ DevTools、C/C++ Themes（共 5 项）</td><td><b>第 3 节按「你已经装了什么」重写</b>；GitLens / GitHub PR 尚未安装</td></tr>
     <tr><td>编译器</td><td><code>e:\qqdownload\codeblocks-25.03mingw-nosetup\MinGW\bin\g++.exe</code></td><td>来自 settings.json 的 <code>C_Cpp.default.compilerPath</code>，第 11 节会用到</td></tr>
     <tr><td>Git</td><td>2.55.0.windows.3，装在 <code>E:\github\Git</code></td><td>已安装且已识别；同目录有 <code>git-bash.exe</code> 可切换终端</td></tr>
-    <tr><td>Git 身份</td><td><code>Cui-chuangke</code> / <code>2487735616@qq.com</code></td><td>已配置，无需重设</td></tr>
+    <tr><td>Git 身份</td><td><code>your-github-name</code> / <code>you@example.com</code></td><td>已配置，无需重设</td></tr>
     <tr><td>认证状态</td><td>无 SSH 密钥、无凭据文件、未装 GitHub CLI</td><td><b>第 5.1 节是你目前唯一还没做的准备工作</b></td></tr>
     <tr><td>练习目录</td><td><code>E:\VScode\try</code>（含 0.01.cpp、copy.cpp、work.cpp 及两个 .exe）</td><td>本手册所有示例路径基于它</td></tr>
   </table>
@@ -587,7 +587,7 @@ g++ 0.01.cpp -o 0.01.exe
 <h2>14. 待确认项（需你核对）</h2>
 <div class="warn"><b>以下信息无法从本机探测确定，请按实际情况核对。</b>本手册不会替你编造这些内容。</div>
 <ul class="pending">
-  <li><input type="checkbox" id="p1">GitHub <b>账号用户名</b>是否为 <code>Cui-chuangke</code>？克隆地址中的「你的用户名」需替换为网页右上角显示的真实用户名。</li>
+  <li><input type="checkbox" id="p1">GitHub <b>账号用户名</b>是否为 <code>your-github-name</code>？克隆地址中的「你的用户名」需替换为网页右上角显示的真实用户名。</li>
   <li><input type="checkbox" id="p2">是否已在 <b>Edge 浏览器登录 GitHub</b>？5.1 的授权流程依赖这一点。</li>
   <li><input type="checkbox" id="p3"><b>认证方式</b>选哪一种：A 在 VS Code 登录（推荐）/ B 令牌 / C SSH 密钥。</li>
   <li><input type="checkbox" id="p4">是否把界面改成<b>中文</b>？本手册按英文界面撰写；若装了中文语言包，菜单名需自行对照。</li>
